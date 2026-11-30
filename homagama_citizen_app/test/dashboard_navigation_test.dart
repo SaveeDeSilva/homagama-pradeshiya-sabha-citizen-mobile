@@ -1,9 +1,118 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:homagama_citizen_app/applications_page.dart';
+import 'package:homagama_citizen_app/complaints_page.dart';
+import 'package:homagama_citizen_app/language_selection_page.dart';
 import 'package:homagama_citizen_app/main.dart' show HomePage;
+import 'package:homagama_citizen_app/payments_page.dart';
 
 void main() {
+  testWidgets('English language card opens English dashboard and bookings', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: LanguageSelectionPage()));
+
+    await tester.tap(find.text('English').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Quick Citizen Services'), findsOneWidget);
+    expect(find.text('Appointments & Reservations'), findsOneWidget);
+
+    final appointmentsCard = find.text('Appointments & Reservations');
+    await tester.ensureVisible(appointmentsCard);
+    await tester.tap(appointmentsCard);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('My Bookings').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('My Bookings & Tracking Passes'), findsOneWidget);
+    expect(find.text('Officer Consultations (6)'), findsOneWidget);
+    expect(find.text('Facility Reservations (4)'), findsOneWidget);
+  });
+
+  testWidgets('English My Applications records use English permit names', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ApplicationsPage(languageCode: 'en')),
+    );
+
+    await tester.tap(find.text('My Applications').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Advertising and Signboard Permit'), findsOneWidget);
+    expect(
+      find.text('ප්‍රචාරක දැන්වීම් සහ ප්‍රදර්ශන පුවරු අවසර පත්‍රය'),
+      findsNothing,
+    );
+    expect(
+      find.text('Commercial and Emergency Waste Removal Permit'),
+      findsOneWidget,
+    );
+
+    final details = find.text('View details').first;
+    await tester.ensureVisible(details);
+    await tester.tap(details);
+    await tester.pumpAndSettle();
+    expect(find.text('Application details'), findsOneWidget);
+    expect(find.text('Application type'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Advertising and Signboard Permit'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('English application catalog opens an English form', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ApplicationsPage(languageCode: 'en')),
+    );
+
+    await tester.tap(find.text('Advertising and Signboard Permit').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Applicant Information (01 - 04)'), findsOneWidget);
+    expect(find.text('Advertising Location Details (05 - 06)'), findsOneWidget);
+  });
+
+  testWidgets('English payments page opens utility payment services', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: PaymentsPage(languageCode: 'en')),
+    );
+
+    await tester.tap(find.text('Utility Bills').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Utility Bills Payments'), findsOneWidget);
+    expect(find.text('Water Supply & Utility Bills'), findsOneWidget);
+    expect(find.text('Property Assessment & Tax'), findsOneWidget);
+  });
+
+  testWidgets('English complaints page opens an English complaint form', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ComplaintsPage(languageCode: 'en')),
+    );
+
+    expect(find.text('Citizen Complaints'), findsOneWidget);
+    expect(
+      find.text('Cracked municipal retaining wall near bus halt'),
+      findsOneWidget,
+    );
+    final submitComplaint = find.text('Submit a Complaint').first;
+    await tester.ensureVisible(submitComplaint);
+    await tester.tap(submitComplaint);
+    await tester.pumpAndSettle();
+    expect(find.byType(ComplaintForm), findsOneWidget);
+    expect(find.text('INCIDENT SPECIFICATION'), findsOneWidget);
+    expect(find.byType(TextFormField), findsWidgets);
+  });
+
   testWidgets('Dashboard menu opens the Sinhala applications page', (
     tester,
   ) async {
@@ -16,9 +125,9 @@ void main() {
     await tester.tap(find.text('අයදුම්පත්'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Permit Catalog'), findsNothing);
+    expect(find.text('නව අයදුම්පත් (Permit Catalog)'), findsOneWidget);
     expect(
-      find.text('විවිධ ප්‍රාදේශීය අයදුම්පත් හා බලපත්‍ර නාමාවලිය'),
+      find.text('ඩිජිටල් පුරවැසි අයදුම්පත් හා බලපත්‍ර පැනලය'),
       findsOneWidget,
     );
   });
@@ -33,8 +142,87 @@ void main() {
     await tester.tap(find.text('ගෙවීම්'));
     await tester.pumpAndSettle();
 
-    expect(find.text('ගෙවීම් කරන්න'), findsOneWidget);
+    expect(find.text('ගෙවීමක් කරන්න'), findsOneWidget);
     expect(find.text('පොදු සේවා බිල්පත්'), findsOneWidget);
+  });
+
+  testWidgets('Applications catalog opens a localized application form', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ApplicationsPage(languageCode: 'si')),
+    );
+
+    await tester.tap(
+      find.text('ප්‍රචාරක දැන්වීම් සහ ප්‍රදර්ශන පුවරු අවසර පත්‍රය').first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('අයදුම්කරුගේ තොරතුරු (01 - 04)'), findsOneWidget);
+    expect(
+      find.text(
+        'ප්‍රචාරක දැන්වීම් ප්‍රදර්ශනය කරන ස්ථානය පිළිබඳ විස්තර (05 - 06)',
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('ආදර්ශ දත්ත'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextFormField), findsWidgets);
+  });
+
+  testWidgets('My applications can be filtered and opened', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ApplicationsPage(languageCode: 'si')),
+    );
+
+    await tester.tap(find.text('මගේ අයදුම්පත්').first);
+    await tester.pumpAndSettle();
+    expect(find.text('APP-2026-042'), findsWidgets);
+    expect(find.text('WM-2026-019'), findsOneWidget);
+
+    final details = find.text('විස්තර පරීක්ෂා කරන්න').first;
+    await tester.scrollUntilVisible(
+      details,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(details);
+    await tester.pumpAndSettle();
+    expect(find.text('අයදුම්පත් විස්තරය'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('APP-2026-042'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Roshan K. Gunawardena'), findsOneWidget);
+    expect(find.text('තාක්ෂණික ක්ෂේත්‍ර පරීක්ෂණය'), findsOneWidget);
+    expect(find.text('EXHIBITION_BANNER_FINAL_2026.PNG'), findsOneWidget);
+  });
+
+  testWidgets('Payments flow offers services and payment history', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: PaymentsPage(languageCode: 'si')),
+    );
+
+    await tester.tap(find.text('පොදු සේවා බිල්පත්'));
+    await tester.pumpAndSettle();
+    expect(find.text('1. අදාළ සේවාව තෝරන්න'), findsOneWidget);
+    expect(find.text('ජල සම්පාදන හා පොදු සේවා බිල්පත්'), findsOneWidget);
+
+    await tester.tap(find.text('දේපළ තක්සේරු සහ බදු'));
+    await tester.pumpAndSettle();
+    expect(find.text('දේපළ අංකය ඇතුළත් කරන්න (උදා: ASM-4421)'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'ASM-4421');
+    final payButton = find.text('ගෙවීම් කරන්න • LKR 4,800.00');
+    await tester.ensureVisible(payButton);
+    await tester.tap(payButton);
+    await tester.pumpAndSettle();
+    expect(find.text('ගෙවීම් ද්වාරය'), findsOneWidget);
+    expect(find.textContaining('කිසිදු ගෙවීමක් සිදු කර නොමැත'), findsOneWidget);
   });
 
   testWidgets('Appointments card opens the Sinhala bookings page', (
@@ -193,7 +381,7 @@ void main() {
     await tester.tap(detailsLink);
     await tester.pumpAndSettle();
 
-    expect(find.text('විවිධ ප්‍රාදේශීය සේවාවන්'), findsOneWidget);
+    expect(find.text('ඩිජිටල් පුරවැසි සේවාවන්'), findsOneWidget);
   });
 
   testWidgets('Complaint card opens the Sinhala complaints flow', (

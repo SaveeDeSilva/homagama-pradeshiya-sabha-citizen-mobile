@@ -111,6 +111,62 @@ class PortalHeader extends StatelessWidget {
 
   const PortalHeader({super.key, this.languageCode = 'en'});
 
+  void _showHelp(BuildContext context) {
+    final isSinhala = languageCode == 'si';
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(isSinhala ? 'උදව් සහ නිතර අසන ප්‍රශ්න' : 'Help & FAQ'),
+        content: Text(
+          isSinhala
+              ? 'පුරවැසි සේවා, අයදුම්පත් හෝ ගෙවීම් පිළිබඳ සහාය සඳහා +94 11 285 5230 අමතන්න.'
+              : 'For support with citizen services, applications or payments, call +94 11 285 5230.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isSinhala ? 'වසන්න' : 'Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showProfile(BuildContext context) {
+    final isSinhala = languageCode == 'si';
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(isSinhala ? 'සත්‍යාපිත පුරවැසියා' : 'Verified Citizen'),
+        content: Text(
+          isSinhala
+              ? 'ජාතික හැඳුනුම්පත් අංකය: 199012345678\nදුරකථන අංකය: +94 71 234 5678'
+              : 'NIC: 199012345678\n+94 71 234 5678',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute<void>(builder: (_) => const LoginPage()),
+                (_) => false,
+              );
+            },
+            child: Text(
+              isSinhala
+                  ? 'ඉවත් වන්න / ගිණුම මාරු කරන්න'
+                  : 'Sign Out / Switch Account',
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isSinhala ? 'වසන්න' : 'Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final labels = {
@@ -183,11 +239,11 @@ class PortalHeader extends StatelessWidget {
                 ),
               ),
               IconButton(
-                onPressed: () {},
+                onPressed: () => _showHelp(context),
                 icon: const Icon(Icons.help_outline, color: maroon),
               ),
               IconButton(
-                onPressed: () {},
+                onPressed: () => _showProfile(context),
                 icon: const Icon(Icons.account_circle_outlined, color: maroon),
               ),
             ],
@@ -203,7 +259,13 @@ class PortalHeader extends StatelessWidget {
                 child: Text('+94 11 285 5230', style: TextStyle(fontSize: 11)),
               ),
               PopupMenuButton<String>(
-                onSelected: (value) {},
+                onSelected: (value) {
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute<void>(
+                      builder: (_) => HomePage(languageCode: value),
+                    ),
+                  );
+                },
                 child: Row(
                   children: [
                     const Icon(Icons.language, color: maroon, size: 17),
@@ -316,7 +378,7 @@ class HeroBanner extends StatelessWidget {
           },
           'si': {
             'greeting': 'සාදරයෙන් පිළිගනිමු, Verified Citizen',
-            'description': 'ඔබගේ පරිපාලන අවශ්‍යතා කළමනාකරණය කරන්න, සක්‍රිය අයදුම්පත් නිරීක්ෂණය කරන්න සහ හෝමාගම ප්‍රජාවට දායක වන්න.',
+            'description': 'අපගේ ඒකාබද්ධ ඩිජිටල් ද්වාරය වෙත සාදරයෙන් පිළිගනිමු. සියලුම පුරවැසියන් සඳහා විනිවිදභාවයෙන් යුත් කාර්යක්ෂම පරිපාලන සේවාවක් ලබා දීමට අපි කැපවී සිටිමු.',
             'active': 'සක්‍රිය පැමිණිලි',
             'pending': 'පොරොත්තු හමුවීම',
           },
@@ -508,25 +570,25 @@ class DigitalServicesSection extends StatelessWidget {
     final copy =
         {
           'en': {
-            'title': 'Digital Services',
+            'title': 'Quick Citizen Services',
             'viewAll': 'View All Services',
             'complaints': 'Complaints',
             'complaintsDesc': 'Street lights, waste, or roads.',
             'appointments': 'Appointments & Reservations',
             'appointmentsDesc': 'Schedule a meet with officials.',
-            'letters': 'Letters',
-            'lettersDesc': 'Real-time application tracking.',
+            'letters': 'Letters & Certificates',
+            'lettersDesc': 'Apply for official documents and certificates.',
           },
           'si': {
-            'title': 'ඩිජිටල් සේවා',
+            'title': 'ක්ෂණික පුරවැසි සේවාවන්',
             'viewAll': 'විස්තර බලන්න',
             'complaints': 'පුරවැසි පැමිණිලි',
-            'complaintsDesc': 'වීදි පහන්, කසළ එකතු කිරීම හෝ මාර්ග සම්බන්ධ ගැටලු වාර්තා කරන්න.',
+            'complaintsDesc': 'මාර්ග අලුත්වැඩියා, වීදි පහන් හෝ කසළ ගැටලු සෘජුවම ප්‍රාදේශීය සභාව වෙත දැනුම් දෙන්න.',
             'appointments': 'පහසුකම් වෙන්කරවා ගැනීම',
             'appointmentsDesc':
                 'නිලධාරීන් සමඟ හමුවීම් සහ සභාවේ පහසුකම් වෙන්කරවා ගන්න.',
-            'letters': 'ලිපි',
-            'lettersDesc': 'ඔබගේ අයදුම්පත් තත්‍ය කාලීනව නිරීක්ෂණය කරන්න.',
+            'letters': 'ලිපි සහ සහතික ඉල්ලීම්',
+            'lettersDesc': 'චරිත සහතික, පදිංචිය තහවුරු කිරීමේ සහතික සහ නිල ලේඛන සඳහා අයදුම් කරන්න.',
           },
           'ta': {
             'title': 'டிஜிட்டல் சேவைகள்',
@@ -620,6 +682,7 @@ class DigitalServicesSection extends StatelessWidget {
                   description: copy['lettersDesc']!,
                   languageCode: languageCode,
                   isComplaint: false,
+                  isApplication: true,
                 ),
               ],
             );
@@ -638,6 +701,7 @@ class ServiceCard extends StatelessWidget {
   final String languageCode;
   final bool isComplaint;
   final bool isAppointment;
+  final bool isApplication;
 
   const ServiceCard({
     super.key,
@@ -647,6 +711,7 @@ class ServiceCard extends StatelessWidget {
     required this.languageCode,
     required this.isComplaint,
     this.isAppointment = false,
+    this.isApplication = false,
   });
 
   @override
@@ -663,6 +728,8 @@ class ServiceCard extends StatelessWidget {
                   ? complaints.ComplaintsPage(languageCode: languageCode)
                   : isAppointment
                   ? appointments.AppointmentsPage(languageCode: languageCode)
+                  : isApplication
+                  ? applications.ApplicationsPage(languageCode: languageCode)
                   : services.ServicesPage(languageCode: languageCode),
             ),
           );
@@ -758,7 +825,7 @@ class StatusUpdatesSection extends StatelessWidget {
             'history': 'View Notification History',
           },
           'si': {
-            'title': 'වර්තමාන තත්ත්ව යාවත්කාලීන',
+            'title': 'මගේ මෑතකාලීන ක්‍රියාකාරකම්',
             'history': 'සියලු දැනුම්දීම් බලන්න',
           },
           'ta': {
@@ -963,7 +1030,7 @@ class NewsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final title = {
       'en': 'Civic News & Announcements',
-      'si': 'පුරවැසි පුවත් සහ නිවේදන',
+      'si': 'නවීනතම නිවේදන',
       'ta': 'குடிமக்கள் செய்திகள் மற்றும் அறிவிப்புகள்',
     }[languageCode]!;
     return Column(

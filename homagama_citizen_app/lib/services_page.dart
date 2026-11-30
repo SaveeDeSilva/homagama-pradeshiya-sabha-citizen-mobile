@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'applications_page.dart';
 import 'appointments_page.dart';
 import 'complaints_page.dart';
 
@@ -22,30 +23,26 @@ class _ServicesPageState extends State<ServicesPage> {
 
   Map<String, String> get copy => widget.languageCode == 'si'
       ? {
-          'title': 'විවිධ ප්‍රාදේශීය සේවාවන්',
-          'description':
-              'අපගේ ප්‍රාදේශීය සභාව විසින් සපයනු ලබන සේවාවන් වෙත ප්‍රවේශ වන්න.',
-          'searchLabel': 'සේවාවක් සොයන්න',
+          'title': 'ඩිජිටල් පුරවැසි සේවාවන්',
+          'description': 'අපගේ ඒකාබද්ධ ද්වාරය හරහා අත්‍යවශ්‍ය නාගරික සේවාවන් වෙත පිවිසෙන්න, අයදුම්පත් නිරීක්ෂණය කරන්න සහ ප්‍රාදේශීය සභාව සමඟ සම්බන්ධ වන්න.',
+          'searchLabel': 'සේවාවන් පෙරහන',
           'searchHint': 'සේවාවන් සොයන්න...',
           'noServices': 'සේවාවන් හමු නොවීය',
           'trySearch': 'වෙනත් වචනයක් භාවිතයෙන් සොයන්න.',
           'complaints': 'පුරවැසි පැමිණිලි',
-          'complaintsDescription':
-              'වීදි පහන්, කසළ එකතු කිරීම සහ මාර්ග සම්බන්ධ ගැටලු වාර්තා කරන්න.',
+          'complaintsDescription': 'මාර්ග අලුත්වැඩියා, වීදි පහන් හෝ කසළ ගැටලු සෘජුවම ප්‍රාදේශීය සභාව වෙත දැනුම් දෙන්න.',
           'appointments': 'පහසුකම් වෙන්කරවා ගැනීම',
           'appointmentsDescription':
               'නිලධාරීන් සමඟ හමුවීම් සහ සභාවේ පහසුකම් වෙන්කරවා ගන්න.',
           'letters': 'ලිපි සහ සහතික ඉල්ලීම්',
-          'lettersDescription':
-              'නිල ලිපි සහ සහතික සඳහා අයදුම් කර ඔබගේ ඉල්ලීම නිරීක්ෂණය කරන්න.',
+          'lettersDescription': 'චරිත සහතික, පදිංචිය තහවුරු කිරීමේ සහතික සහ නිල ලේඛන සඳහා අයදුම් කරන්න.',
           'services': 'සේවාවන්',
           'selected': 'තෝරා ගන්නා ලදී',
         }
       : {
           'title': 'Digital Citizen Services',
-          'description':
-              'Access the services provided by Homagama Pradeshiya Sabha.',
-          'searchLabel': 'Search services',
+          'description': 'Access essential municipal services, track applications and connect with Homagama Pradeshiya Sabha.',
+          'searchLabel': 'Filter services',
           'searchHint': 'Search services...',
           'noServices': 'No services found',
           'trySearch': 'Try searching with a different keyword.',
@@ -54,7 +51,7 @@ class _ServicesPageState extends State<ServicesPage> {
           'appointments': 'Appointments & Reservations',
           'appointmentsDescription': 'Schedule appointments with officials and reserve facilities offered by the Pradeshiya Sabha.',
           'letters': 'Letters',
-          'lettersDescription': 'Apply for official letters and certificates with real-time application tracking.',
+          'lettersDescription': 'Apply for character certificates, proof of residence and official documents.',
           'services': 'Services',
           'selected': 'selected',
         };
@@ -111,6 +108,14 @@ class _ServicesPageState extends State<ServicesPage> {
         MaterialPageRoute(
           builder: (context) =>
               AppointmentsPage(languageCode: widget.languageCode),
+        ),
+      );
+    } else if (service['category'] == 'Letters') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>
+              ApplicationsPage(languageCode: widget.languageCode),
         ),
       );
     } else {
