@@ -29,6 +29,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       date: 'Jul 14, 2026',
       titleEn: 'Advertising and Signboard Permit',
       titleSi: 'ප්‍රචාරක දැන්වීම් සහ ප්‍රදර්ශන පුවරු අවසර පත්‍රය',
+      titleTa: 'விளம்பர பலகை காட்சி அனுமதிப்பத்திரம்',
       status: 'IN PROGRESS',
       applicant: 'Roshan K. Gunawardena',
       nationalId: '198731402281',
@@ -41,24 +42,31 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
         _ApplicationTimelineStep(
           title: 'අයදුම්පත් ඉදිරිපත් කිරීම',
           englishTitle: 'Application submitted',
+          tamilTitle: 'விண்ணப்பம் சமர்ப்பிக்கப்பட்டது',
           date: 'Jul 14, 2026',
           description: 'අයදුම්පත්‍රය සාර්ථකව හෝමාගම ප්‍රාදේශීය සභා ඩිජිටල් පද්ධතියේ ලියාපදිංචි විය.',
           englishDescription: 'The application was successfully registered in the Homagama Pradeshiya Sabha digital system.',
+          tamilDescription: 'விண்ணப்பம் பெறப்பட்டு பிரதேச சபை டிஜிட்டல் பதிவேட்டில் பதிவு செய்யப்பட்டது.',
         ),
         _ApplicationTimelineStep(
           title: 'තාක්ෂණික ක්ෂේත්‍ර පරීක්ෂණය',
           englishTitle: 'Technical field inspection',
+          tamilTitle: 'தொழில்நுட்ப கள ஆய்வு',
           date: 'Jul 15, 2026',
           description: 'අදාළ අංශයේ තාක්ෂණික නිලධාරී වෙත ක්ෂේත්‍ර පරීක්ෂාව සහ ලේඛන සත්‍යාපනය සඳහා යොමු කර ඇත.',
           englishDescription: 'Referred to the relevant technical officer for a site inspection and document verification.',
+          tamilDescription: 'கள ஆய்வு மற்றும் சட்டப்பூர்வ சரிபார்ப்புக்காக உரிய துறை தொழில்நுட்ப உத்தியோகத்தருக்கு ஒதுக்கப்பட்டுள்ளது.',
         ),
         _ApplicationTimelineStep(
           title: 'අවසන් අනුමැතිය සහ බලපත්‍ර නිකුතුව',
           englishTitle: 'Final approval and permit issuance',
+          tamilTitle: 'இறுதி ஒப்புதல் மற்றும் அனுமதிப்பத்திரம்',
           description:
               'අවසන් විධායක අනුමැතිය සහ සහතික නිකුතුව සඳහා බලාපොරොත්තු වේ.',
           englishDescription:
               'Awaiting final executive approval and certificate issuance.',
+          tamilDescription:
+              'செயலாளர்/தலைவரிடமிருந்து இறுதி நிர்வாக ஒப்புதல் மற்றும் சான்றிதழ் உருவாக்கத்திற்காக காத்திருக்கிறது.',
         ),
       ],
     ),
@@ -67,6 +75,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       date: 'Jul 08, 2026',
       titleEn: 'Commercial and Emergency Waste Removal Permit',
       titleSi: 'වාණිජ හා හදිසි කසළ ඉවත් කිරීමේ අවසර පත්‍රය',
+      titleTa: 'வர்த்தக மற்றும் அவசர கழிவு அகற்றுதல் அனுமதிப்பத்திரம்',
       status: 'APPROVED',
       applicant: 'Nimal Jayatilleke',
       nationalId: '198123456789',
@@ -79,23 +88,29 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
         _ApplicationTimelineStep(
           title: 'අයදුම්පත් ඉදිරිපත් කිරීම',
           englishTitle: 'Application submitted',
+          tamilTitle: 'விண்ணப்பம் சமர்ப்பிக்கப்பட்டது',
           date: 'Jul 08, 2026',
           description: 'අයදුම්පත්‍රය සාර්ථකව හෝමාගම ප්‍රාදේශීය සභා ඩිජිටල් පද්ධතියේ ලියාපදිංචි විය.',
           englishDescription: 'The application was successfully registered in the Homagama Pradeshiya Sabha digital system.',
+          tamilDescription: 'விண்ணப்பம் பெறப்பட்டு பிரதேச சபை டிஜிட்டல் பதிவேட்டில் பதிவு செய்யப்பட்டது.',
         ),
         _ApplicationTimelineStep(
           title: 'තාක්ෂණික ක්ෂේත්‍ර පරීක්ෂණය',
           englishTitle: 'Technical field inspection',
+          tamilTitle: 'தொழில்நுட்ப கள ஆய்வு',
           date: 'Jul 09, 2026',
           description: 'අදාළ අංශයේ තාක්ෂණික නිලධාරී වෙත ක්ෂේත්‍ර පරීක්ෂාව සහ ලේඛන සත්‍යාපනය සඳහා යොමු කර ඇත.',
           englishDescription: 'Referred to the relevant technical officer for a site inspection and document verification.',
+          tamilDescription: 'கள ஆய்வு மற்றும் சட்டப்பூர்வ சரிபார்ப்புக்காக உரிய துறை தொழில்நுட்ப உத்தியோகத்தருக்கு ஒதுக்கப்பட்டுள்ளது.',
         ),
         _ApplicationTimelineStep(
           title: 'අවසන් අනුමැතිය සහ බලපත්‍ර නිකුතුව',
           englishTitle: 'Final approval and permit issuance',
+          tamilTitle: 'இறுதி ஒப்புதல் மற்றும் அனுமதிப்பத்திரம்',
           date: 'Jul 11, 2026',
           description: 'සභාපති/ලේකම්තුමාගේ අවසන් අනුමැතිය ලැබී ඇති අතර නිල ඩිජිටල් අවසර පත්‍රය නිකුත් කර ඇත.',
           englishDescription: 'Final approval was granted and the official digital permit was issued.',
+          tamilDescription: 'பிரதேச சபை செயலாளர்/தலைவரால் விண்ணப்பம் அங்கீகரிக்கப்பட்டு டிஜிட்டல் அனுமதிப்பத்திரம் வழங்கப்பட்டது.',
         ),
       ],
     ),
@@ -104,6 +119,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       date: 'Jun 28, 2026',
       titleEn: 'Road Excavation Permit for Water Connections',
       titleSi: 'ජල සම්බන්ධතා සඳහා මාර්ග කැණීම් අවසර පත්‍රය',
+      titleTa: 'நீர் இணைப்புக்கான வீதி அகழ்வு அனுமதிப்பத்திரம்',
       status: 'PENDING',
       applicant: 'Chaminda Perera',
       nationalId: '199012345678',
@@ -116,23 +132,30 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
         _ApplicationTimelineStep(
           title: 'අයදුම්පත් ඉදිරිපත් කිරීම',
           englishTitle: 'Application submitted',
+          tamilTitle: 'விண்ணப்பம் சமர்ப்பிக்கப்பட்டது',
           date: 'Jun 28, 2026',
           description: 'අයදුම්පත්‍රය සාර්ථකව හෝමාගම ප්‍රාදේශීය සභා ඩිජිටල් පද්ධතියේ ලියාපදිංචි විය.',
           englishDescription: 'The application was successfully registered in the Homagama Pradeshiya Sabha digital system.',
+          tamilDescription: 'விண்ணப்பம் பெறப்பட்டு பிரதேச சபை டிஜிட்டல் பதிவேட்டில் பதிவு செய்யப்பட்டது.',
         ),
         _ApplicationTimelineStep(
           title: 'තාක්ෂණික ක්ෂේත්‍ර පරීක්ෂණය',
           englishTitle: 'Technical field inspection',
+          tamilTitle: 'தொழில்நுட்ப கள ஆய்வு',
           description: 'තාක්ෂණික නිලධාරියෙකු වෙත යොමු වන තෙක් පවතී.',
           englishDescription: 'Pending assignment to a technical officer.',
+          tamilDescription: 'கள மதிப்பீட்டிற்காக ஒரு துறை தொழில்நுட்ப உத்தியோகத்தரின் ஒதுக்கீட்டிற்காக காத்திருக்கிறது.',
         ),
         _ApplicationTimelineStep(
           title: 'අවසන් අනුමැතිය සහ බලපත්‍ර නිකුතුව',
           englishTitle: 'Final approval and permit issuance',
+          tamilTitle: 'இறுதி ஒப்புதல் மற்றும் அனுமதிப்பத்திரம்',
           description:
               'අවසන් විධායක අනුමැතිය සහ සහතික නිකුතුව සඳහා බලාපොරොත්තු වේ.',
           englishDescription:
               'Awaiting final executive approval and certificate issuance.',
+          tamilDescription:
+              'செயலாளர்/தலைவரிடமிருந்து இறுதி நிர்வாக ஒப்புதல் மற்றும் சான்றிதழ் உருவாக்கத்திற்காக காத்திருக்கிறது.',
         ),
       ],
     ),
@@ -141,6 +164,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       date: 'Jun 15, 2026',
       titleEn: 'Gully Bowser Service Request',
       titleSi: 'ගලි බවුසරය ලබා ගැනීමේ ඉල්ලුම්පත්‍රය',
+      titleTa: 'கல்லி பௌசர் சேவைக்கான விண்ணப்பம்',
       status: 'APPROVED',
       applicant: 'Sujith Fernando',
       nationalId: '198544332211',
@@ -152,23 +176,29 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
         _ApplicationTimelineStep(
           title: 'අයදුම්පත් ඉදිරිපත් කිරීම',
           englishTitle: 'Application submitted',
+          tamilTitle: 'விண்ணப்பம் சமர்ப்பிக்கப்பட்டது',
           date: 'Jun 15, 2026',
           description: 'අයදුම්පත්‍රය සාර්ථකව හෝමාගම ප්‍රාදේශීය සභා ඩිජිටල් පද්ධතියේ ලියාපදිංචි විය.',
           englishDescription: 'The application was successfully registered in the Homagama Pradeshiya Sabha digital system.',
+          tamilDescription: 'விண்ணப்பம் பெறப்பட்டு பிரதேச சபை டிஜிட்டல் பதிவேட்டில் பதிவு செய்யப்பட்டது.',
         ),
         _ApplicationTimelineStep(
           title: 'තාක්ෂණික ක්ෂේත්‍ර පරීක්ෂණය',
           englishTitle: 'Technical field inspection',
+          tamilTitle: 'தொழில்நுட்ப கள ஆய்வு',
           date: 'Jun 16, 2026',
           description: 'අදාළ අංශයේ තාක්ෂණික නිලධාරී වෙත ක්ෂේත්‍ර පරීක්ෂාව සහ ලේඛන සත්‍යාපනය සඳහා යොමු කර ඇත.',
           englishDescription: 'Referred to the relevant technical officer for a site inspection and document verification.',
+          tamilDescription: 'கள ஆய்வு மற்றும் சட்டப்பூர்வ சரிபார்ப்புக்காக உரிய துறை தொழில்நுட்ப உத்தியோகத்தருக்கு ஒதுக்கப்பட்டுள்ளது.',
         ),
         _ApplicationTimelineStep(
           title: 'අවසන් අනුමැතිය සහ බලපත්‍ර නිකුතුව',
           englishTitle: 'Final approval and permit issuance',
+          tamilTitle: 'இறுதி ஒப்புதல் மற்றும் அனுமதிப்பத்திரம்',
           date: 'Jun 16, 2026',
           description: 'සභාපති/ලේකම්තුමාගේ අවසන් අනුමැතිය ලැබී ඇති අතර නිල ඩිජිටල් අවසර පත්‍රය නිකුත් කර ඇත.',
           englishDescription: 'Final approval was granted and the official digital permit was issued.',
+          tamilDescription: 'பிரதேச சபை செயலாளர்/தலைவரால் விண்ணப்பம் அங்கீகரிக்கப்பட்டு டிஜிட்டல் அனுமதிப்பத்திரம் வழங்கப்பட்டது.',
         ),
       ],
     ),
@@ -177,6 +207,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       date: 'May 20, 2026',
       titleEn: 'Street Line, Non-Vesting and Municipal Certificates',
       titleSi: 'වීදි රේඛා, නොපවරා ගැනීමේ සහ නාගරික සහතික',
+      titleTa: 'வீதி கோடு மற்றும் பிரதேச சபை சான்றிதழ்கள்',
       status: 'REJECTED',
       applicant: 'K. Premadasa',
       nationalId: '197855667788',
@@ -189,34 +220,90 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
         _ApplicationTimelineStep(
           title: 'අයදුම්පත් ඉදිරිපත් කිරීම',
           englishTitle: 'Application submitted',
+          tamilTitle: 'விண்ணப்பம் சமர்ப்பிக்கப்பட்டது',
           date: 'May 20, 2026',
           description: 'අයදුම්පත්‍රය සාර්ථකව හෝමාගම ප්‍රාදේශීය සභා ඩිජිටල් පද්ධතියේ ලියාපදිංචි විය.',
           englishDescription: 'The application was successfully registered in the Homagama Pradeshiya Sabha digital system.',
+          tamilDescription: 'விண்ணப்பம் பெறப்பட்டு பிரதேச சபை டிஜிட்டல் பதிவேட்டில் பதிவு செய்யப்பட்டது.',
         ),
         _ApplicationTimelineStep(
           title: 'තාක්ෂණික ක්ෂේත්‍ර පරීක්ෂණය',
           englishTitle: 'Technical field inspection',
+          tamilTitle: 'தொழில்நுட்ப கள ஆய்வு',
           date: 'May 22, 2026',
           description: 'අදාළ අංශයේ තාක්ෂණික නිලධාරී වෙත ක්ෂේත්‍ර පරීක්ෂාව සහ ලේඛන සත්‍යාපනය සඳහා යොමු කර ඇත.',
           englishDescription: 'Referred to the relevant technical officer for a site inspection and document verification.',
+          tamilDescription: 'கள ஆய்வு மற்றும் சட்டப்பூர்வ சரிபார்ப்புக்காக உரிய துறை தொழில்நுட்ப உத்தியோகத்தருக்கு ஒதுக்கப்பட்டுள்ளது.',
         ),
         _ApplicationTimelineStep(
           title: 'අවසන් තීරණය (නැවත යොමු කිරීම/ප්‍රතික්ෂේප කිරීම)',
           englishTitle: 'Final decision (returned/rejected)',
+          tamilTitle: 'இறுதி முடிவு (நிராகரிக்கப்பட்டது)',
           date: 'May 24, 2026',
           description: 'තාක්ෂණික පරීක්ෂාවෙන් පසු විස්තර අසම්පූර්ණ බැවින් අයදුම්පත්‍රය නැවත යොමු කර හෝ ප්‍රතික්ෂේප කර ඇත.',
           englishDescription: 'The application was returned or rejected after technical review because information was incomplete.',
+          tamilDescription: 'தொழில்நுட்ப மதிப்பீட்டின் போது கருத்துகளுடன் விண்ணப்பம் நிராகரிக்கப்பட்டது/திருப்பி அனுப்பப்பட்டது.',
         ),
       ],
     ),
   ];
 
   bool get _isSinhala => widget.languageCode == 'si';
+  bool get _isTamil => widget.languageCode == 'ta';
 
-  String _applicationTitle(_ApplicationRecord record) =>
-      _isSinhala ? record.titleSi : record.titleEn;
+  String _text(String english, String sinhala, [String? tamil]) =>
+      _isTamil ? (tamil ?? english) : (_isSinhala ? sinhala : english);
 
-  List<_ApplicationItem> get _catalog => _isSinhala
+  String _applicationTitle(_ApplicationRecord record) => _isTamil
+      ? (record.titleTa ?? record.titleEn)
+      : (_isSinhala ? record.titleSi : record.titleEn);
+
+  List<_ApplicationItem> get _catalog => _isTamil
+      ? const [
+          _ApplicationItem(
+            title: 'விளம்பர பலகை காட்சி அனுமதிப்பத்திரம்',
+            description: 'பிரதேச சபை எல்லைக்குள் விளம்பர பதாகைகள் மற்றும் வர்த்தக பலகைகளை காட்சிப்படுத்துவதற்கான அனுமதிப்பத்திரம்.',
+            code: 'HO/PS/3/3',
+            icon: Icons.campaign_outlined,
+            formType: 'advertising',
+          ),
+          _ApplicationItem(
+            title: 'வர்த்தக மற்றும் அவசர கழிவு அகற்றுதல் அனுமதிப்பத்திரம்',
+            description: 'நிறுவனங்களுக்கான மாதாந்த அல்லது அவசர கழிவு அகற்றுதல் சேவைகளுக்கான விண்ணப்பம்.',
+            code: 'WM-SWM-02',
+            icon: Icons.delete_outline,
+            formType: 'waste',
+          ),
+          _ApplicationItem(
+            title: 'நீர் இணைப்புக்கான வீதி அகழ்வு அனுமதிப்பத்திரம்',
+            description: 'நீர் வழங்கல் இணைப்புக்காக வீதிகளை தோண்டுவதற்கான பிரதேச சபை அனுமதி.',
+            code: 'HO/PS/3/8/ROAD EXCAVATION',
+            icon: Icons.construction_outlined,
+            formType: 'road',
+          ),
+          _ApplicationItem(
+            title: 'கல்லி பௌசர் சேவைக்கான விண்ணப்பம்',
+            description: 'செப்டிக் டேங்குகளை சுத்தம் செய்வதற்கான பிரதேச சபை கல்லி பௌசர் சேவை.',
+            code: 'GULLY BOWSER REQUEST',
+            icon: Icons.local_shipping_outlined,
+            formType: 'gully',
+          ),
+          _ApplicationItem(
+            title: 'தொழில் / வியாபார வரி விண்ணப்பம் (பகுதி A)',
+            description: 'வருடாந்த தொழில் மற்றும் வர்த்தக வரி மதிப்பீட்டு விண்ணப்பம் (பகுதி A) சமர்ப்பித்தல்.',
+            code: 'BUSINESS TAX - PART A',
+            icon: Icons.account_balance_outlined,
+            formType: 'businessTax',
+          ),
+          _ApplicationItem(
+            title: 'வீதி கோடு மற்றும் பிரதேச சபை சான்றிதழ்கள்',
+            description: 'வீதி கோடு, கட்டிட எல்லை மற்றும் பிரதேச சபை சான்றிதழ்களுக்கான விண்ணப்பம்.',
+            code: 'SL-NVC-01',
+            icon: Icons.description_outlined,
+            formType: 'certificates',
+          ),
+        ]
+      : _isSinhala
       ? const [
           _ApplicationItem(
             title: 'ප්‍රචාරක දැන්වීම් සහ ප්‍රදර්ශන පුවරු අවසර පත්‍රය',
@@ -374,9 +461,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                             onChanged: (value) =>
                                 setState(() => _searchQuery = value.trim()),
                             decoration: InputDecoration(
-                              hintText: _isSinhala
-                                  ? 'අයදුම්පත් සොයන්න...'
-                                  : 'Search applications...',
+                              hintText: _text(
+                                'Search applications...',
+                                'අයදුම්පත් සොයන්න...',
+                                'விண்ணப்பங்களைத் தேடுங்கள்...',
+                              ),
                               prefixIcon: const Icon(
                                 Icons.search,
                                 color: _textGrey,
@@ -427,6 +516,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                     _ApplicationCard(
                                       application: _filteredCatalog[index],
                                       isSinhala: _isSinhala,
+                                      isTamil: _isTamil,
                                       onTap: () => _startApplication(
                                         _filteredCatalog[index],
                                       ),
@@ -473,9 +563,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Text(
-                    'Homagama Pradeshiya Sabha',
-                    style: TextStyle(
+                  Text(
+                    _isTamil
+                        ? 'ஹோமகம பிரதேச சபை'
+                        : 'Homagama Pradeshiya Sabha',
+                    style: const TextStyle(
                       color: _textDark,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -509,9 +601,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
               ),
               Expanded(
                 child: Text(
-                  _isSinhala
-                      ? 'හෝමාගම ප්‍රාදේශීය සභාව'
-                      : 'Homagama Pradeshiya Sabha',
+                  _text(
+                    'Homagama Pradeshiya Sabha',
+                    'හෝමාගම ප්‍රාදේශීය සභාව',
+                    'ஹோமகம பிரதேச சபை',
+                  ),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14,
@@ -537,12 +631,16 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
   }
 
   Widget _buildTitleAndTabs() {
-    final title = _isSinhala
-        ? 'ඩිජිටල් පුරවැසි අයදුම්පත් හා බලපත්‍ර පැනලය'
-        : 'Digital Citizen Applications and Permits';
-    final description = _isSinhala
-        ? 'හෝමාගම ප්‍රාදේශීය සභාවේ නිල අයදුම්පත් හා අවසර පත්‍ර මාර්ගගතව ඉදිරිපත් කරන්න හෝ ඉදිරිපත් කළ අයදුම්පත් වල ප්‍රගතිය නිරීක්ෂණය කරන්න.'
-        : 'Submit official applications and permits online or track the progress of applications you have already submitted.';
+    final title = _text(
+      'Digital Citizen Applications and Permits',
+      'ඩිජිටල් පුරවැසි අයදුම්පත් හා බලපත්‍ර පැනලය',
+      'டிஜிட்டல் குடிமக்கள் விண்ணப்பங்கள்',
+    );
+    final description = _text(
+      'Submit official applications and permits online or track the progress of applications you have already submitted.',
+      'හෝමාගම ප්‍රාදේශීය සභාවේ නිල අයදුම්පත් හා අවසර පත්‍ර මාර්ගගතව ඉදිරිපත් කරන්න හෝ ඉදිරිපත් කළ අයදුම්පත් වල ප්‍රගතිය නිරීක්ෂණය කරන්න.',
+      'ஹோமகம பிரதேச சபைக்கு உத்தியோகபூர்வ விண்ணப்பங்கள் மற்றும் அனுமதிப்பத்திரங்களை சமர்ப்பிக்கவும்.',
+    );
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -572,15 +670,21 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             _PageTab(
-              label: _isSinhala
-                  ? 'නව අයදුම්පත් (Permit Catalog)'
-                  : 'New Applications (Permit Catalog)',
+              label: _text(
+                'New Applications (Permit Catalog)',
+                'නව අයදුම්පත් (Permit Catalog)',
+                'விண்ணப்பங்கள்',
+              ),
               selected: !_showMyApplications,
               onTap: () => setState(() => _showMyApplications = false),
             ),
             const SizedBox(width: 8),
             _PageTab(
-              label: _isSinhala ? 'මගේ අයදුම්පත්' : 'My Applications',
+              label: _text(
+                'My Applications',
+                'මගේ අයදුම්පත්',
+                'எனது விண்ணப்பங்கள்',
+              ),
               count: '5',
               selected: _showMyApplications,
               onTap: () => setState(() => _showMyApplications = true),
@@ -629,7 +733,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _isSinhala ? 'පුරවැසි අයදුම්පත් පැනලය' : 'Citizen Applications',
+          _text(
+            'Citizen Applications',
+            'පුරවැසි අයදුම්පත් පැනලය',
+            'குடிமக்கள் விண்ணப்பப் பலகை',
+          ),
           style: const TextStyle(
             color: _textDark,
             fontSize: 24,
@@ -638,9 +746,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
         ),
         const SizedBox(height: 8),
         Text(
-          _isSinhala
-              ? 'ඔබ විසින් ඉදිරිපත් කරන ලද අයදුම්පත් කළමනාකරණය කර ඒවායේ ප්‍රගතිය තත්‍ය කාලීනව නිරීක්ෂණය කරන්න.'
-              : 'Manage submitted applications and track their progress.',
+          _text(
+            'Manage submitted applications and track their progress.',
+            'ඔබ විසින් ඉදිරිපත් කරන ලද අයදුම්පත් කළමනාකරණය කර ඒවායේ ප්‍රගතිය තත්‍ය කාලීනව නිරීක්ෂණය කරන්න.',
+            'உங்கள் சமர்ப்பிக்கப்பட்ட விண்ணப்பங்களை நிர்வகிக்கவும் மற்றும் நிகழ்நேர முன்னேற்றத்தைக் கண்காணிக்கவும்.',
+          ),
           style: const TextStyle(color: _textGrey, fontSize: 13, height: 1.5),
         ),
         const SizedBox(height: 18),
@@ -648,17 +758,25 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
           builder: (context, constraints) {
             final cards = [
               _ApplicationSummaryCard(
-                title: _isSinhala ? 'මුළු අයදුම්පත්' : 'Total Applications',
+                title: _text(
+                  'Total Applications',
+                  'මුළු අයදුම්පත්',
+                  'மொத்த விண்ணப்பங்கள்',
+                ),
                 value: '05',
                 note: '▲ Dynamic tracking enabled',
               ),
               _ApplicationSummaryCard(
-                title: _isSinhala ? 'පරීක්ෂණ මට්ටමේ (Active)' : 'Active',
+                title: _text('Active', 'පරීක්ෂණ මට්ටමේ (Active)', 'மதிப்பாய்வில்'),
                 value: '02',
                 note: 'Currently under review',
               ),
               _ApplicationSummaryCard(
-                title: _isSinhala ? 'අනුමත කළ බලපත්‍ර' : 'Approved Permits',
+                title: _text(
+                  'Approved Permits',
+                  'අනුමත කළ බලපත්‍ර',
+                  'அங்கீகரிக்கப்பட்டவை',
+                ),
                 value: '02',
                 note: '✓ Live permit issuance',
               ),
@@ -701,7 +819,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                 runSpacing: 10,
                 children: [
                   Text(
-                    _isSinhala ? 'මගේ අයදුම්පත්' : 'My Applications',
+                    _text(
+                      'My Applications',
+                      'මගේ අයදුම්පත්',
+                      'எனது விண்ணப்பங்கள்',
+                    ),
                     style: const TextStyle(
                       color: _textDark,
                       fontSize: 16,
@@ -748,7 +870,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                       onChanged: (value) =>
                           setState(() => _searchQuery = value.trim()),
                       decoration: InputDecoration(
-                        hintText: _isSinhala ? 'සොයන්න...' : 'Search...',
+                        hintText: _text('Search...', 'සොයන්න...', 'தேடு...'),
                         prefixIcon: const Icon(Icons.search),
                         isDense: true,
                         border: const OutlineInputBorder(),
@@ -763,7 +885,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                     }),
                     icon: const Icon(Icons.add, size: 17),
                     label: Text(
-                      _isSinhala ? 'නව අයදුම්පත්‍රයක්' : 'New Application',
+                      _text(
+                        'New Application',
+                        'නව අයදුම්පත්‍රයක්',
+                        'புதிய விண்ணப்பம்',
+                      ),
                     ),
                     style: FilledButton.styleFrom(backgroundColor: _maroon),
                   ),
@@ -836,9 +962,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                       onPressed: () =>
                                           _showApplicationDetails(record),
                                       child: Text(
-                                        _isSinhala
-                                            ? 'විස්තර පරීක්ෂා කරන්න'
-                                            : 'View details',
+                                        _text(
+                                          'View details',
+                                          'විස්තර පරීක්ෂා කරන්න',
+                                          'விவரங்களை காண்க',
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -857,22 +985,32 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                         columns: [
                           DataColumn(
                             label: Text(
-                              _isSinhala ? 'අයදුම්පත් අංකය' : 'Application ID',
+                              _text(
+                                'Application ID',
+                                'අයදුම්පත් අංකය',
+                                'விண்ணப்ப எண்',
+                              ),
                             ),
                           ),
-                          DataColumn(label: Text(_isSinhala ? 'දිනය' : 'Date')),
+                          DataColumn(
+                            label: Text(_text('Date', 'දිනය', 'திகதி')),
+                          ),
                           DataColumn(
                             label: Text(
-                              _isSinhala
-                                  ? 'අයදුම්පත් වර්ගය / සහතිකය'
-                                  : 'Application / Certificate',
+                              _text(
+                                'Application / Certificate',
+                                'අයදුම්පත් වර්ගය / සහතිකය',
+                                'வகை',
+                              ),
                             ),
                           ),
                           DataColumn(
-                            label: Text(_isSinhala ? 'තත්ත්වය' : 'Status'),
+                            label: Text(_text('Status', 'තත්ත්වය', 'நிலை')),
                           ),
                           DataColumn(
-                            label: Text(_isSinhala ? 'ක්‍රියාකාරකම' : 'Action'),
+                            label: Text(
+                              _text('Action', 'ක්‍රියාකාරකම', 'செயல்'),
+                            ),
                           ),
                         ],
                         rows: [
@@ -901,9 +1039,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                     onPressed: () =>
                                         _showApplicationDetails(record),
                                     child: Text(
-                                      _isSinhala
-                                          ? 'විස්තර පරීක්ෂා කරන්න'
-                                          : 'View details',
+                                      _text(
+                                        'View details',
+                                        'විස්තර පරීක්ෂා කරන්න',
+                                        'விவரங்களை காண்க',
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -934,7 +1074,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _isSinhala ? 'අයදුම්පත් විස්තරය' : 'Application details',
+              _text(
+                'Application details',
+                'අයදුම්පත් විස්තරය',
+                'விண்ணப்ப விவரங்கள்',
+              ),
               style: const TextStyle(fontSize: 14, color: _textGrey),
             ),
             const SizedBox(height: 4),
@@ -980,11 +1124,15 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                 ),
                 const SizedBox(height: 18),
                 _detailField(
-                  _isSinhala ? 'අයදුම්කරුගේ නම' : 'Applicant name',
+                  _text('Applicant name', 'අයදුම්කරුගේ නම', 'பெயர்'),
                   record.applicant,
                 ),
                 _detailField(
-                  _isSinhala ? 'ජාතික හැඳුනුම්පත් අංකය' : 'National ID',
+                  _text(
+                    'National ID',
+                    'ජාතික හැඳුනුම්පත් අංකය',
+                    'தேசிய அடையாள அட்டை',
+                  ),
                   record.nationalId,
                 ),
                 _detailField(
@@ -992,35 +1140,54 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                   record.phone,
                 ),
                 _detailField(
-                  _isSinhala ? 'ඉදිරිපත් කළ දිනය' : 'Submitted date',
+                  _text('Submitted date', 'ඉදිරිපත් කළ දිනය', 'திகதி'),
                   record.date,
                 ),
-                _detailField(_isSinhala ? 'ලිපිනය' : 'Address', record.address),
+                _detailField(
+                  _text('Address', 'ලිපිනය', 'முகவரி'),
+                  record.address,
+                ),
                 if (record.location != null)
                   _detailField(
-                    _isSinhala ? 'සේවා/ප්‍රදර්ශන ස්ථානය' : 'Service location',
+                    _text(
+                      'Service location',
+                      'සේවා/ප්‍රදර්ශන ස්ථානය',
+                      'இடம்',
+                    ),
                     record.location!,
                   ),
                 _detailField(
-                  _isSinhala ? 'අයදුම්පත් වර්ගය' : 'Application type',
+                  _text('Application type', 'අයදුම්පත් වර්ගය', 'வகை'),
                   _applicationTitle(record),
                 ),
                 const SizedBox(height: 6),
                 _detailSectionTitle(
-                  _isSinhala ? 'විශේෂ විස්තර සහ නියමයන්' : 'Special details',
+                  _text(
+                    'Special details',
+                    'විශේෂ විස්තර සහ නියමයන්',
+                    'விவரங்கள்',
+                  ),
                 ),
                 const SizedBox(height: 5),
                 Text(record.notes),
                 const SizedBox(height: 18),
                 _detailSectionTitle(
-                  _isSinhala ? 'ප්‍රගති කාලරේඛාව' : 'Progress timeline',
+                  _text(
+                    'Progress timeline',
+                    'ප්‍රගති කාලරේඛාව',
+                    'முன்னேற்ற காலவரிசை',
+                  ),
                 ),
                 const SizedBox(height: 8),
                 for (final step in record.timeline)
                   _buildApplicationTimelineStep(step),
                 const SizedBox(height: 10),
                 _detailSectionTitle(
-                  _isSinhala ? 'අමුණා ඇති ලේඛනය' : 'Attached document',
+                  _text(
+                    'Attached document',
+                    'අමුණා ඇති ලේඛනය',
+                    'இணைக்கப்பட்ட ஆவணம்',
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Container(
@@ -1131,7 +1298,9 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        _isSinhala ? step.title : step.englishTitle,
+                        _isTamil
+                            ? (step.tamilTitle ?? step.englishTitle)
+                            : (_isSinhala ? step.title : step.englishTitle),
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -1149,7 +1318,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  _isSinhala ? step.description : step.englishDescription,
+                  _isTamil
+                      ? (step.tamilDescription ?? step.englishDescription)
+                      : (_isSinhala
+                            ? step.description
+                            : step.englishDescription),
                   style: const TextStyle(color: _textGrey, fontSize: 11),
                 ),
               ],
@@ -1162,22 +1335,26 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
 
   String _applicationStatusDescription(String status) {
     return switch (status) {
-      'IN PROGRESS' =>
-        _isSinhala
-            ? 'අදාළ තාක්ෂණික නිලධාරීන් විසින් ඔබගේ අයදුම්පත්‍රය සහ ස්ථානය දැනට පරීක්ෂා කරමින් පවතී.'
-            : 'Your application and location are currently being reviewed by the relevant technical officers.',
-      'APPROVED' =>
-        _isSinhala
-            ? 'ඔබගේ අයදුම්පත්‍රය අනුමත කර ඇති අතර අදාළ අවසර පත්‍රය/සහතිකය නිකුත් කර ඇත.'
-            : 'Your application has been approved and the relevant permit or certificate has been issued.',
-      'PENDING' =>
-        _isSinhala
-            ? 'ඔබගේ ඉල්ලුම්පත්‍රය සාර්ථකව පද්ධතියට ලැබී ඇති අතර තාක්ෂණික පරීක්ෂණ අංශයට යොමු කෙරෙමින් පවතී.'
-            : 'Your application was received and is being referred to the technical inspection division.',
-      'REJECTED' =>
-        _isSinhala
-            ? 'අවශ්‍ය ලිපිලේඛන හෝ තාක්ෂණික නිර්ණායක සපුරා නොමැති බැවින් මෙම අයදුම්පත්‍රය ප්‍රතික්ෂේප වී හෝ නැවත යොමු කර ඇත.'
-            : 'This application was rejected or returned because required documents or technical criteria were not met.',
+      'IN PROGRESS' => _text(
+        'Your application and location are currently being reviewed by the relevant technical officers.',
+        'අදාළ තාක්ෂණික නිලධාරීන් විසින් ඔබගේ අයදුම්පත්‍රය සහ ස්ථානය දැනට පරීක්ෂා කරමින් පවතී.',
+        'உங்கள் விண்ணப்பம் தற்போது தொழில்நுட்ப கள ஆய்வு மற்றும் துறை சரிபார்ப்புக்கு உட்பட்டுள்ளது.',
+      ),
+      'APPROVED' => _text(
+        'Your application has been approved and the relevant permit or certificate has been issued.',
+        'ඔබගේ අයදුම්පත්‍රය අනුමත කර ඇති අතර අදාළ අවසර පත්‍රය/සහතිකය නිකුත් කර ඇත.',
+        'உங்கள் விண்ணப்பம் அங்கீகரிக்கப்பட்டுள்ளது மற்றும் அதிகாரப்பூர்வ அனுமதிப்பத்திரம் வழங்கப்பட்டுள்ளது.',
+      ),
+      'PENDING' => _text(
+        'Your application was received and is being referred to the technical inspection division.',
+        'ඔබගේ ඉල්ලුම්පත්‍රය සාර්ථකව පද්ධතියට ලැබී ඇති අතර තාක්ෂණික පරීක්ෂණ අංශයට යොමු කෙරෙමින් පවතී.',
+        'உங்கள் விண்ணப்பம் பெறப்பட்டுள்ளது மற்றும் தொழில்நுட்ப சரிபார்ப்பு பிரிவின் ஒதுக்கீட்டிற்காக காத்திருக்கிறது.',
+      ),
+      'REJECTED' => _text(
+        'This application was rejected or returned because required documents or technical criteria were not met.',
+        'අවශ්‍ය ලිපිලේඛන හෝ තාක්ෂණික නිර්ණායක සපුරා නොමැති බැවින් මෙම අයදුම්පත්‍රය ප්‍රතික්ෂේප වී හෝ නැවත යොමු කර ඇත.',
+        'தேவையான ஆவணங்கள் அல்லது தொழில்நுட்ப அளவுகோல்கள் பூர்த்தி செய்யப்படாததால் இந்த விண்ணப்பம் நிராகரிக்கப்பட்டுள்ளது.',
+      ),
       _ => status,
     };
   }
@@ -1213,6 +1390,7 @@ class _ApplicationRecord {
   final String date;
   final String titleEn;
   final String titleSi;
+  final String? titleTa;
   final String status;
   final String applicant;
   final String nationalId;
@@ -1228,6 +1406,7 @@ class _ApplicationRecord {
     required this.date,
     required this.titleEn,
     required this.titleSi,
+    this.titleTa,
     required this.status,
     required this.applicant,
     required this.nationalId,
@@ -1243,16 +1422,20 @@ class _ApplicationRecord {
 class _ApplicationTimelineStep {
   final String title;
   final String englishTitle;
+  final String? tamilTitle;
   final String? date;
   final String description;
   final String englishDescription;
+  final String? tamilDescription;
 
   const _ApplicationTimelineStep({
     required this.title,
     required this.englishTitle,
+    this.tamilTitle,
     this.date,
     required this.description,
     required this.englishDescription,
+    this.tamilDescription,
   });
 }
 
@@ -1278,14 +1461,16 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
   PlatformFile? _attachment;
 
   bool get _isSinhala => widget.languageCode == 'si';
+  bool get _isTamil => widget.languageCode == 'ta';
 
-  String _text(String english, String sinhala) =>
-      _isSinhala ? sinhala : english;
+  String _text(String english, String sinhala, [String? tamil]) =>
+      _isTamil ? (tamil ?? english) : (_isSinhala ? sinhala : english);
 
   String get _formTitle => switch (widget.application.formType) {
     'advertising' => _text(
       'Application for Displaying Advertisements',
       'ප්‍රචාරක දැන්වීම් ප්‍රදර්ශනය කිරීම සම්බන්ධ අයදුම් පත්‍රය',
+      'விளம்பரங்கள் மற்றும் பதாகைகள் காட்சிப்படுத்துவதற்கான விண்ணப்பம்',
     ),
     'waste' => _text(
       'Waste Removal Service Application',
@@ -1294,10 +1479,12 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
     'road' => _text(
       'Road Excavation Permit for Water Connection',
       'ජලනළ සම්බන්ධය සඳහා මාර්ග කැණීම් අවසර පත්‍රය',
+      'குழாய் நீர் இணைப்புக்கான வீதி அகழ்வு அனுமதி',
     ),
     'gully' => _text(
       'Gully Bowser Service Request',
       'ගලි බවුසරය ලබා ගැනීමේ ඉල්ලුම්පත්‍රය',
+      'கல்லி பௌசர் சேவைக்கான விண்ணப்பம்',
     ),
     'businessTax' => _text(
       '2026 Industry / Business Tax Application - Part A',
@@ -1306,6 +1493,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
     _ => _text(
       'Application for Street Line and Non-Vesting Certificates',
       'වීථි රේඛා හා නොපවරා ගැනීමේ සහතික ඉල්ලුම් කිරීම',
+      'வீதி எல்லை மற்றும் சுவீகரிப்பு அல்லாத சான்றிதழ்களுக்கான விண்ணப்பம்',
     ),
   };
 
@@ -1314,12 +1502,20 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
     const _ApplicationFormSection(
       titleEn: 'Declaration and Signature',
       titleSi: 'ප්‍රකාශය සහ අත්සන',
+      titleTa: 'உறுதிமொழி மற்றும் கையொப்பம்',
       fields: [
-        _ApplicationFormField('date', 'Date', 'දිනය', required: true),
+        _ApplicationFormField(
+          'date',
+          'Date',
+          'දිනය',
+          labelTa: 'திகதி',
+          required: true,
+        ),
         _ApplicationFormField(
           'signature',
           'Applicant signature',
           'අයදුම්කරුගේ අත්සන',
+          labelTa: 'விண்ணப்பதாரரின் கையொப்பம்',
           required: true,
         ),
       ],
@@ -1374,6 +1570,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                 'nic',
                 'National Identity Card number',
                 'ජාතික හැඳුනුම්පත් අංකය',
+                labelTa: 'தேசிய அடையாள அட்டை',
                 required: true,
               ),
               _ApplicationFormField(
@@ -1387,6 +1584,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Advertising Location Details (05 - 06)',
             titleSi: 'ප්‍රචාරක දැන්වීම් ප්‍රදර්ශනය කරන ස්ථානය පිළිබඳ විස්තර (05 - 06)',
+            titleTa: 'விளம்பரம் காட்சிப்படுத்தும் இடத்தின் விவரங்கள் (05 - 06)',
             fields: [
               _ApplicationFormField(
                 'site',
@@ -1424,6 +1622,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                 'length',
                 'Length (feet)',
                 'දිග (අඩි වලින්)',
+                labelTa: 'நீளம் (அடியில்)',
                 required: true,
                 numeric: true,
               ),
@@ -1431,6 +1630,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                 'width',
                 'Width (feet)',
                 'පළල (අඩි වලින්)',
+                labelTa: 'அகலம் (அடியில்)',
                 required: true,
                 numeric: true,
               ),
@@ -1442,6 +1642,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Applicant and Organization Information (01 - 04)',
             titleSi: 'ඉල්ලුම්කරු සහ ආයතන තොරතුරු (01 - 04)',
+            titleTa: 'விண்ணப்பதாரர் மற்றும் நிறுவன தகவல்கள் (1 - 4)',
             fields: [
               _ApplicationFormField(
                 'name',
@@ -1504,23 +1705,27 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Letter Reference Details',
             titleSi: 'ලිපි යොමු තොරතුරු',
+            titleTa: 'கடித குறிப்பு தகவல்கள்',
             fields: [
               _ApplicationFormField(
                 'letterNo',
                 'NWSDB letter reference number',
                 'උක්ත කරුණ සඳහා වූ ලිපි අංකය',
+                labelTa: 'கடித இலக்கம்',
                 required: true,
               ),
               _ApplicationFormField(
                 'letterDate',
                 'Date of letter',
                 'ලිපියේ දිනය',
+                labelTa: 'கடித திகதி',
                 required: true,
               ),
               _ApplicationFormField(
                 'location',
                 'Location within Homagama Pradeshiya Sabha',
                 'හෝමාගම ප්‍රාදේශීය සභා බල ප්‍රදේශයට අයත් අංක / ස්ථානය',
+                labelTa: 'மதிப்பீட்டு இலக்கம் / இடம்',
                 required: true,
               ),
             ],
@@ -1528,11 +1733,13 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Road Type and Excavation Quantity',
             titleSi: 'මාර්ග වර්ගය සහ කැණීම් ප්‍රමාණය',
+            titleTa: 'வீதி வகை மற்றும் அகழ்வு அளவு',
             fields: [
               _ApplicationFormField(
                 'roadType',
                 'Road type',
                 'මාර්ගයේ වර්ගය තෝරන්න',
+                labelTa: 'வீதி வகையை தேர்ந்தெடுக்கவும்',
                 required: true,
                 optionsEn: [
                   'Tar road',
@@ -1548,11 +1755,19 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                   'කොන්ක්‍රීට් ගල් අතුරන ලද මාර්ගයේ',
                   'බොරළු මාර්ගයේ',
                 ],
+                optionsTa: [
+                  'தார் வீதி',
+                  'காபட் வீதி',
+                  'கொங்கிரீட் வீதி',
+                  'கற்கள் பதிக்கப்பட்ட வீதி',
+                  'கிரவல் வீதி',
+                ],
               ),
               _ApplicationFormField(
                 'area',
                 'Excavation area (square metres)',
                 'කැණීම් සඳහා වර්ග මීටර් ප්‍රමාණය',
+                labelTa: 'அகழ்வு பரப்பளவு (சதுர மீட்டர்)',
                 required: true,
                 numeric: true,
               ),
@@ -1560,12 +1775,14 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                 'fee',
                 'Fee paid (LKR)',
                 'ගෙවන ලද ගාස්තුව (රු.)',
+                labelTa: 'செலுத்தப்பட்ட கட்டணம் (ரூ.)',
                 numeric: true,
               ),
               _ApplicationFormField(
                 'applicant',
                 'Applicant / Organization',
                 'අයදුම්කරු / ආයතනය',
+                labelTa: 'விண்ணப்பதாரர் / நிறுவனம்',
                 required: true,
               ),
             ],
@@ -1582,12 +1799,14 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                 'nic',
                 'National Identity Card number',
                 'ජාතික හැඳුනුම්පත් අංකය',
+                labelTa: 'தேசிய அடையாள அட்டை',
                 required: true,
               ),
               _ApplicationFormField(
                 'address',
                 'Address',
                 'ලිපිනය',
+                labelTa: 'முகவரி',
                 required: true,
               ),
               _ApplicationFormField(
@@ -1601,6 +1820,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Site Information and Number of Loads (05 - 08)',
             titleSi: 'ස්ථානයේ තොරතුරු සහ ලෝඩ් ගණන (05 - 08)',
+            titleTa: 'இடம் மற்றும் சேவை தேவைகள் (05 - 08)',
             fields: [
               _ApplicationFormField(
                 'site',
@@ -1625,6 +1845,12 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                   'කර්මාන්ත',
                   'රාජ්‍ය ආයතනයක්',
                 ],
+                optionsTa: [
+                  'குடியிருப்பு',
+                  'வணிகம்',
+                  'தொழிற்சாலை',
+                  'அரசாங்க நிறுவனம்',
+                ],
               ),
               _ApplicationFormField(
                 'loads',
@@ -1648,6 +1874,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Business Information (01 - 03)',
             titleSi: 'ව්‍යාපාරයේ මූලික තොරතුරු (01 - 03)',
+            titleTa: 'வியாபார அடிப்படை தகவல்கள் (01 - 03)',
             fields: [
               _ApplicationFormField(
                 'businessType',
@@ -1672,6 +1899,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Address and Contact Information (04 - 07)',
             titleSi: 'ලිපිනය හා සම්බන්ධතා තොරතුරු (04 - 07)',
+            titleTa: 'முகவரி மற்றும் தொடர்பு விவரங்கள் (04 - 07)',
             fields: [
               _ApplicationFormField(
                 'businessAddress',
@@ -1702,6 +1930,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Building and Assessment Information (08 - 10)',
             titleSi: 'ගොඩනැගිලි හා වරිපනම් තොරතුරු (08 - 10)',
+            titleTa: 'கட்டிடம் மற்றும் மதிப்பீட்டு விவரங்கள் (08 - 10)',
             fields: [
               _ApplicationFormField(
                 'buildingOwner',
@@ -1730,17 +1959,20 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Applicant Information (01 - 02)',
             titleSi: 'අයදුම්කරුගේ තොරතුරු (01 - 02)',
+            titleTa: 'விண்ணப்பதாரரின் தகவல்கள் (01 - 02)',
             fields: [
               _ApplicationFormField(
                 'name',
                 'Applicant name',
                 'අයදුම්කරුගේ නම',
+                labelTa: 'பெயர்',
                 required: true,
               ),
               _ApplicationFormField(
                 'address',
                 'Address',
                 'ලිපිනය',
+                labelTa: 'முகவரி',
                 required: true,
               ),
             ],
@@ -1748,6 +1980,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
           _ApplicationFormSection(
             titleEn: 'Property Information (03 - 04)',
             titleSi: 'ඉඩම පිළිබඳ තොරතුරු (03 - 04)',
+            titleTa: 'காணி பற்றிய தகவல்கள் (03 - 04)',
             fields: [
               _ApplicationFormField(
                 'property',
@@ -1814,6 +2047,11 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                   'වීථි රේඛා නොපැවරීම / ගොඩනැගිලි සීමාව',
                   'ප්‍රාදේශීය සභාව නඩත්තු කරන / නොකරන පොදු පාරක් බව',
                 ],
+                optionsTa: [
+                  'வரிப்பண செலுத்துதல் / செலுத்தாதது சான்றிதழ்',
+                  'வீதி எல்லை மற்றும் சுவீகரிப்பு அல்லாத சான்றிதழ்',
+                  'பிரதேச சபை பராமரிக்கும் பொது வீதி சான்றிதழ்',
+                ],
               ),
             ],
           ),
@@ -1868,9 +2106,9 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
     for (final section in _sections) {
       for (final field in section.fields) {
         if (field.optionsEn.isNotEmpty) {
-          _selections[field.id] = _isSinhala
-              ? field.optionsSi.first
-              : field.optionsEn.first;
+          _selections[field.id] = _isTamil
+              ? (field.optionsTa ?? field.optionsEn).first
+              : (_isSinhala ? field.optionsSi.first : field.optionsEn.first);
         }
       }
     }
@@ -1913,7 +2151,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(_text('Close', 'වසන්න')),
+            child: Text(_text('Close', 'වසන්න', 'மூடு')),
           ),
         ],
       ),
@@ -1943,9 +2181,11 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                   ),
                   Expanded(
                     child: Text(
-                      _isSinhala
-                          ? 'හෝමාගම ප්‍රාදේශීය සභාව'
-                          : 'Homagama Pradeshiya Sabha',
+                      _text(
+                        'Homagama Pradeshiya Sabha',
+                        'හෝමාගම ප්‍රාදේශීය සභාව',
+                        'ஹோமகம பிரதேச சபை',
+                      ),
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
@@ -1955,7 +2195,7 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                   TextButton(
                     onPressed: _fillSampleData,
                     child: Text(
-                      _text('Sample Data', 'ආදර්ශ දත්ත'),
+                      _text('Sample Data', 'ආදර්ශ දත්ත', 'மாதிரி தரவு'),
                       style: const TextStyle(color: Colors.white),
                     ),
                   ),
@@ -2006,7 +2246,14 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                               _buildMaintenanceAgreement(),
                             if (widget.application.formType == 'road')
                               _buildConditions(
-                                _isSinhala
+                                _isTamil
+                                    ? [
+                                        'வீதி அகழ்வு பணிகளை ஒரு மாதத்திற்குள் முடிக்க வேண்டும்.',
+                                        'வீதி அகழ்வுக்கு அஸ்பால்ட் வெட்டும் இயந்திரத்தை பயன்படுத்த வேண்டும்.',
+                                        'கொங்கிரீட் மற்றும் கல் வீதிகளை மீளமைப்பது விண்ணப்பதாரரால் செய்யப்பட வேண்டும்.',
+                                        'Fees paid for carpet and tar roads are non-refundable.',
+                                      ]
+                                    : _isSinhala
                                     ? [
                                         'මාර්ග කැණීම් කටයුතු මාසයක් ඇතුළත අවසන් කළ යුතුය.',
                                         'මාර්ග කැණීමට ඇස්ෆෝල්ට් කපන යන්ත්‍රය භාවිතා කළ යුතුය.',
@@ -2022,7 +2269,14 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
                               ),
                             if (widget.application.formType == 'certificates')
                               _buildConditions(
-                                _isSinhala
+                                _isTamil
+                                    ? [
+                                        'சான்றிதழுக்கான கட்டணம் ரூ. 800/=',
+                                        'விண்ணப்பதாரரின் தேசிய அடையாள அட்டை நகல்',
+                                        'சம்பந்தப்பட்ட ஆண்டிற்கான வரிப்பண பற்றுச்சீட்டு நகல்',
+                                        'காணியின் அங்கீகரிக்கப்பட்ட அளவை வரைபட நகல்',
+                                      ]
+                                    : _isSinhala
                                     ? [
                                         'අදාළ ගාස්තුව රු: 800/= කි.',
                                         'ඉල්ලුම්කරුගේ/ අයිතිකරුගේ ජාතික හැඳුනුම්පතෙහි පිටපතක්',
@@ -2121,7 +2375,9 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  _isSinhala ? section.titleSi : section.titleEn,
+                  _isTamil
+                      ? (section.titleTa ?? section.titleEn)
+                      : (_isSinhala ? section.titleSi : section.titleEn),
                   style: const TextStyle(
                     color: _textDark,
                     fontSize: 14,
@@ -2142,9 +2398,13 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
   }
 
   Widget _buildField(_ApplicationFormField field) {
-    final label = _isSinhala ? field.labelSi : field.labelEn;
+    final label = _isTamil
+        ? (field.labelTa ?? field.labelEn)
+        : (_isSinhala ? field.labelSi : field.labelEn);
     if (field.optionsEn.isNotEmpty) {
-      final options = _isSinhala ? field.optionsSi : field.optionsEn;
+      final options = _isTamil
+          ? (field.optionsTa ?? field.optionsEn)
+          : (_isSinhala ? field.optionsSi : field.optionsEn);
       return DropdownButtonFormField<String>(
         value: _selections[field.id],
         decoration: InputDecoration(
@@ -2174,7 +2434,9 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
       maxLines: field.multiline ? 4 : 1,
       decoration: InputDecoration(
         labelText: field.required ? '$label *' : label,
-        hintText: _isSinhala ? field.hintSi : field.hintEn,
+        hintText: _isTamil
+            ? (field.hintTa ?? field.hintEn)
+            : (_isSinhala ? field.hintSi : field.hintEn),
         border: const OutlineInputBorder(),
         isDense: true,
       ),
@@ -2266,11 +2528,13 @@ class _ApplicationFormPageState extends State<_ApplicationFormPage> {
 class _ApplicationFormSection {
   final String titleEn;
   final String titleSi;
+  final String? titleTa;
   final List<_ApplicationFormField> fields;
 
   const _ApplicationFormSection({
     required this.titleEn,
     required this.titleSi,
+    this.titleTa,
     required this.fields,
   });
 }
@@ -2279,25 +2543,31 @@ class _ApplicationFormField {
   final String id;
   final String labelEn;
   final String labelSi;
+  final String? labelTa;
   final String hintEn;
   final String hintSi;
+  final String? hintTa;
   final bool required;
   final bool numeric;
   final bool multiline;
   final List<String> optionsEn;
   final List<String> optionsSi;
+  final List<String>? optionsTa;
 
   const _ApplicationFormField(
     this.id,
     this.labelEn,
     this.labelSi, {
+    this.labelTa,
     this.hintEn = '',
     this.hintSi = '',
+    this.hintTa,
     this.required = false,
     this.numeric = false,
     this.multiline = false,
     this.optionsEn = const [],
     this.optionsSi = const [],
+    this.optionsTa,
   });
 }
 
@@ -2375,11 +2645,13 @@ class _ApplicationStatusBadge extends StatelessWidget {
 class _ApplicationCard extends StatelessWidget {
   final _ApplicationItem application;
   final bool isSinhala;
+  final bool isTamil;
   final VoidCallback onTap;
 
   const _ApplicationCard({
     required this.application,
     required this.isSinhala,
+    this.isTamil = false,
     required this.onTap,
   });
 
@@ -2430,7 +2702,13 @@ class _ApplicationCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        isSinhala
+                        isTamil
+                            ? application.formType == 'businessTax'
+                                  ? 'வருடாந்தம் • அதிகாரப்பூர்வ படிவம்'
+                                  : application.formType == 'certificates'
+                                  ? 'அதிகாரப்பூர்வ படிவம்'
+                                  : 'புதிய • அதிகாரப்பூர்வ படிவம்'
+                            : isSinhala
                             ? application.formType == 'businessTax'
                                   ? 'වාර්ෂික • නිල ෆෝරමය'
                                   : application.formType == 'certificates'
