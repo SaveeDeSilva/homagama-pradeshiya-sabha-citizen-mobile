@@ -113,6 +113,7 @@ class PortalHeader extends StatelessWidget {
 
   void _showHelp(BuildContext context) {
     final isSinhala = languageCode == 'si';
+    final isTamil = languageCode == 'ta';
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -125,7 +126,7 @@ class PortalHeader extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(isSinhala ? 'වසන්න' : 'Close'),
+            child: Text(isTamil ? 'மூடு' : (isSinhala ? 'වසන්න' : 'Close')),
           ),
         ],
       ),
@@ -134,6 +135,7 @@ class PortalHeader extends StatelessWidget {
 
   void _showProfile(BuildContext context) {
     final isSinhala = languageCode == 'si';
+    final isTamil = languageCode == 'ta';
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -160,7 +162,7 @@ class PortalHeader extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(isSinhala ? 'වසන්න' : 'Close'),
+            child: Text(isTamil ? 'மூடு' : (isSinhala ? 'වසන්න' : 'Close')),
           ),
         ],
       ),
@@ -169,7 +171,7 @@ class PortalHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = {
+    final labelsByLang = {
       'en': {
         'portal': 'Citizen Portal',
         'verified': 'Verified Citizen',
@@ -197,7 +199,8 @@ class PortalHeader extends StatelessWidget {
         'applications': 'விண்ணப்பங்கள்',
         'payments': 'கொடுப்பனவுகள்',
       },
-    }[languageCode]!;
+    };
+    final labels = labelsByLang[languageCode] ?? labelsByLang['en']!;
 
     return Column(
       children: [
@@ -384,7 +387,7 @@ class HeroBanner extends StatelessWidget {
           },
           'ta': {
             'greeting': 'வணக்கம், Verified Citizen',
-            'description': 'உங்கள் நிர்வாக தேவைகளை நிர்வகிக்கவும், செயலில் உள்ள விண்ணப்பங்களைக் கண்காணிக்கவும், ஹோமாகம சமூகத்திற்கு பங்களிக்கவும்.',
+            'description': 'எங்கள் ஒருங்கிணைந்த டிஜிட்டல் சேவைத் தளத்திற்கு உங்களை வரவேற்கிறோம். அனைத்து குடிமக்களுக்கும் வெளிப்படையான மற்றும் திறமையான நிர்வாக அனுபவத்தை வழங்க நாங்கள் உறுதிபூண்டுள்ளோம்.',
             'active': 'செயலில் உள்ள புகார்கள்',
             'pending': 'நிலுவை சந்திப்பு',
           },
@@ -446,14 +449,16 @@ class HeroBanner extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(color: const Color(0x268C1538)),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.verified_user, size: 14, color: maroon),
-                        SizedBox(width: 5),
+                        const Icon(Icons.verified_user, size: 14, color: maroon),
+                        const SizedBox(width: 5),
                         Text(
-                          'Verified Citizen',
-                          style: TextStyle(
+                          languageCode == 'ta'
+                              ? 'சரிபார்க்கப்பட்ட குடிமகன்'
+                              : 'Verified Citizen',
+                          style: const TextStyle(
                             fontSize: 11,
                             color: maroon,
                             fontWeight: FontWeight.w600,
@@ -591,14 +596,14 @@ class DigitalServicesSection extends StatelessWidget {
             'lettersDesc': 'චරිත සහතික, පදිංචිය තහවුරු කිරීමේ සහතික සහ නිල ලේඛන සඳහා අයදුම් කරන්න.',
           },
           'ta': {
-            'title': 'டிஜிட்டல் சேவைகள்',
-            'viewAll': 'அனைத்து சேவைகள்',
-            'complaints': 'புகார்கள்',
-            'complaintsDesc': 'தெரு விளக்குகள், கழிவு அல்லது சாலைகள்.',
+            'title': 'விரைவான குடிமக்கள் சேவைகள்',
+            'viewAll': 'விவரங்களைப் பார்க்க',
+            'complaints': 'குடிமக்கள் முறைப்பாடுகள்',
+            'complaintsDesc': 'சாலை பழுதுபார்க்கும் பணிகள், தெரு விளக்குகள் அல்லது கழிவுப் பிரச்சினைகளை நேரடியாக பிரதேச சபைக்குத் தெரியப்படுத்துங்கள்.',
             'appointments': 'சந்திப்புகள் & முன்பதிவுகள்',
             'appointmentsDesc': 'அதிகாரிகளுடன் சந்திப்பை திட்டமிடுங்கள்.',
-            'letters': 'கடிதங்கள்',
-            'lettersDesc': 'நிகழ்நேர விண்ணப்ப கண்காணிப்பு.',
+            'letters': 'கடிதக் கோரிக்கைகள்',
+            'lettersDesc': 'நன்னடத்தைச் சான்றிதழ்கள், வசிப்பிடச் சான்றிதழ்கள் மற்றும் அதிகாரபூர்வ ஆவணங்களுக்கு விண்ணப்பிக்கவும்.',
           },
         }[languageCode] ??
         {
@@ -829,7 +834,7 @@ class StatusUpdatesSection extends StatelessWidget {
             'history': 'සියලු දැනුම්දීම් බලන්න',
           },
           'ta': {
-            'title': 'நிலை புதுப்பிப்புகள்',
+            'title': 'எனது சமீபத்திய செயல்பாடுகள்',
             'history': 'அறிவிப்பு வரலாற்றைக் காண்க',
           },
         }[languageCode] ??
@@ -1031,8 +1036,8 @@ class NewsSection extends StatelessWidget {
     final title = {
       'en': 'Civic News & Announcements',
       'si': 'නවීනතම නිවේදන',
-      'ta': 'குடிமக்கள் செய்திகள் மற்றும் அறிவிப்புகள்',
-    }[languageCode]!;
+      'ta': 'சமீபத்திய அறிவிப்புகள்',
+    }[languageCode] ?? 'Civic News & Announcements';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

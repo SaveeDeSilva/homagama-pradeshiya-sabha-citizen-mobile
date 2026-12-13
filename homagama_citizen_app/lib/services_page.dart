@@ -21,7 +21,25 @@ class _ServicesPageState extends State<ServicesPage> {
 
   String searchQuery = '';
 
-  Map<String, String> get copy => widget.languageCode == 'si'
+  Map<String, String> get copy => widget.languageCode == 'ta'
+      ? {
+          'title': 'டிஜிட்டல் குடிமக்கள் சேவைகள்',
+          'description': 'எங்கள் ஒருங்கிணைந்த நுழைவாயில் மூலம் அத்தியாவசிய நகராட்சி சேவைகளை அணுகுங்கள், விண்ணப்பங்களை கண்காணியுங்கள் மற்றும் பிரதேச சபையுடன் இணையுங்கள்.',
+          'searchLabel': 'சேவைகளை வடிகட்டு',
+          'searchHint': 'சேவைகளைத் தேடுங்கள்...',
+          'noServices': 'No services found',
+          'trySearch': 'Try searching with a different keyword.',
+          'complaints': 'குடிமக்கள் முறைப்பாடுகள்',
+          'complaintsDescription': 'சாலை பழுதுபார்க்கும் பணிகள், தெரு விளக்குகள் அல்லது கழிவுப் பிரச்சினைகளை நேரடியாக பிரதேச சபைக்குத் தெரியப்படுத்துங்கள்.',
+          'appointments': 'Appointments & Reservations',
+          'appointmentsDescription':
+              'Schedule appointments with officials and reserve facilities offered by the Pradeshiya Sabha.',
+          'letters': 'கடிதக் கோரிக்கைகள்',
+          'lettersDescription': 'நன்னடத்தைச் சான்றிதழ்கள், வசிப்பிடச் சான்றிதழ்கள் மற்றும் அதிகாரபூர்வ ஆவணங்களுக்கு விண்ணப்பிக்கவும்.',
+          'services': 'சேவைகள்',
+          'selected': 'selected',
+        }
+      : widget.languageCode == 'si'
       ? {
           'title': 'ඩිජිටල් පුරවැසි සේවාවන්',
           'description': 'අපගේ ඒකාබද්ධ ද්වාරය හරහා අත්‍යවශ්‍ය නාගරික සේවාවන් වෙත පිවිසෙන්න, අයදුම්පත් නිරීක්ෂණය කරන්න සහ ප්‍රාදේශීය සභාව සමඟ සම්බන්ධ වන්න.',
@@ -299,9 +317,11 @@ class _ServicesPageState extends State<ServicesPage> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Text(
-                    'Homagama Pradeshiya Sabha',
-                    style: TextStyle(
+                  Text(
+                    widget.languageCode == 'ta'
+                        ? 'ஹோமகம பிரதேச சபை'
+                        : 'Homagama Pradeshiya Sabha',
+                    style: const TextStyle(
                       color: Color(0xFF374151),
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -343,9 +363,11 @@ class _ServicesPageState extends State<ServicesPage> {
               ),
               const Icon(Icons.verified_user, color: Colors.white, size: 18),
               const SizedBox(width: 8),
-              const Text(
-                'Verified Citizen',
-                style: TextStyle(
+              Text(
+                widget.languageCode == 'ta'
+                    ? 'சரிபார்க்கப்பட்ட குடிமகன்'
+                    : 'Verified Citizen',
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
