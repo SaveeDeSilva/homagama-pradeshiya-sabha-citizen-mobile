@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'appointments_page.dart' as appointments;
 import 'applications_page.dart' as applications;
 import 'complaints_page.dart' as complaints;
+import 'letters_page.dart' as letters;
 import 'login_page.dart';
 import 'payments_page.dart' as payments;
 import 'services_page.dart' as services;
@@ -50,53 +51,60 @@ class HomePage extends StatelessWidget {
           child: Column(
             children: [
               PortalHeader(languageCode: languageCode),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    HeroBanner(languageCode: languageCode),
-                    const SizedBox(height: 28),
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        if (constraints.maxWidth >= 700) {
-                          return Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                flex: 8,
-                                child: DigitalServicesSection(
-                                  languageCode: languageCode,
-                                ),
-                              ),
-                              const SizedBox(width: 24),
-                              Expanded(
-                                flex: 4,
-                                child: StatusUpdatesSection(
-                                  languageCode: languageCode,
-                                ),
-                              ),
-                            ],
-                          );
-                        }
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 900),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 22, 20, 30),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        HeroBanner(languageCode: languageCode),
+                        const SizedBox(height: 22),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            if (constraints.maxWidth >= 720) {
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    flex: 8,
+                                    child: DigitalServicesSection(
+                                      languageCode: languageCode,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 22),
+                                  Expanded(
+                                    flex: 4,
+                                    child: StatusUpdatesSection(
+                                      languageCode: languageCode,
+                                    ),
+                                  ),
+                                ],
+                              );
+                            }
 
-                        return Column(
-                          children: [
-                            DigitalServicesSection(languageCode: languageCode),
-                            const SizedBox(height: 28),
-                            StatusUpdatesSection(languageCode: languageCode),
-                          ],
-                        );
-                      },
+                            return Column(
+                              children: [
+                                DigitalServicesSection(
+                                  languageCode: languageCode,
+                                ),
+                                const SizedBox(height: 24),
+                                StatusUpdatesSection(
+                                  languageCode: languageCode,
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 28),
+                        NewsSection(languageCode: languageCode),
+                      ],
                     ),
-                    const SizedBox(height: 32),
-                    NewsSection(languageCode: languageCode),
-                  ],
+                  ),
                 ),
               ),
+              FooterSection(languageCode: languageCode),
             ],
           ),
         ),
@@ -202,164 +210,346 @@ class PortalHeader extends StatelessWidget {
     };
     final labels = labelsByLang[languageCode] ?? labelsByLang['en']!;
 
-    return Column(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth >= 880;
+        return Column(
+          children: [
+            Container(
+              color: Colors.white,
+              width: double.infinity,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isWide ? 24 : 16,
+                  vertical: 8,
+                ),
+                child: isWide
+                    ? Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 14,
+                        runSpacing: 8,
+                        children: [
+                          Image.asset(
+                            'assets/logo.png',
+                            width: 250,
+                            height: 52,
+                            fit: BoxFit.contain,
+                          ),
+                          _buildHeaderUtilities(context, labels),
+                        ],
+                      )
+                    : Column(
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Image.asset(
+                                  'assets/logo.png',
+                                  alignment: Alignment.centerLeft,
+                                  width: 210,
+                                  height: 46,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: 'Help & FAQ',
+                                onPressed: () => _showHelp(context),
+                                icon: const Icon(
+                                  Icons.help_outline,
+                                  color: textGrey,
+                                  size: 20,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: labels['verified'],
+                                onPressed: () => _showProfile(context),
+                                icon: const Icon(
+                                  Icons.account_circle_outlined,
+                                  color: textGrey,
+                                  size: 20,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: _buildHeaderUtilities(context, labels),
+                          ),
+                        ],
+                      ),
+              ),
+            ),
+            if (isWide)
+              _buildDesktopNavigation(context, labels)
+            else
+              _buildCompactNavigation(context, labels),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildHeaderUtilities(
+    BuildContext context,
+    Map<String, String> labels,
+  ) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
-            children: [
-              Image.asset(
-                'assets/logo.png',
-                width: 42,
-                height: 38,
-                fit: BoxFit.contain,
-              ),
-              const SizedBox(width: 9),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      labels['portal']!,
-                      style: const TextStyle(
-                        color: maroon,
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 3),
-                    Row(
-                      children: [
-                        Icon(Icons.verified, color: maroon, size: 13),
-                        SizedBox(width: 4),
-                        Text(
-                          labels['verified']!,
-                          style: const TextStyle(fontSize: 10, color: textGrey),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                onPressed: () => _showHelp(context),
-                icon: const Icon(Icons.help_outline, color: maroon),
-              ),
-              IconButton(
-                onPressed: () => _showProfile(context),
-                icon: const Icon(Icons.account_circle_outlined, color: maroon),
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-          child: Row(
-            children: [
-              const Icon(Icons.phone, color: maroon, size: 16),
-              const SizedBox(width: 6),
-              const Expanded(
-                child: Text('+94 11 285 5230', style: TextStyle(fontSize: 11)),
-              ),
-              PopupMenuButton<String>(
-                onSelected: (value) {
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute<void>(
-                      builder: (_) => HomePage(languageCode: value),
-                    ),
-                  );
-                },
-                child: Row(
-                  children: [
-                    const Icon(Icons.language, color: maroon, size: 17),
-                    const SizedBox(width: 4),
-                    Text(
-                      labels['language']!,
-                      style: const TextStyle(fontSize: 11),
-                    ),
-                    const Icon(Icons.arrow_drop_down, color: maroon),
-                  ],
-                ),
-                itemBuilder: (context) => [
-                  PopupMenuItem(value: 'en', child: Text('English')),
-                  PopupMenuItem(value: 'si', child: Text('සිංහල')),
-                  PopupMenuItem(value: 'ta', child: Text('தமிழ்')),
-                ],
-              ),
-            ],
-          ),
-        ),
+        _socialIcon(Icons.facebook),
+        const SizedBox(width: 6),
+        _socialIcon(Icons.smart_display_outlined),
+        const SizedBox(width: 6),
+        _socialIcon(Icons.camera_alt_outlined),
+        const SizedBox(width: 12),
+        Container(width: 1, height: 24, color: borderGrey),
+        const SizedBox(width: 8),
+        _languageButton(context, 'English', 'en'),
+        const Text('|', style: TextStyle(color: borderGrey)),
+        _languageButton(context, 'සිංහල', 'si'),
+        const Text('|', style: TextStyle(color: borderGrey)),
+        _languageButton(context, 'தமிழ்', 'ta'),
+        const SizedBox(width: 10),
         Container(
-          width: double.infinity,
-          color: maroon,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-          child: Row(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF3F4F6),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              PopupMenuButton<String>(
-                icon: const Icon(Icons.menu, color: Colors.white),
-                onSelected: (value) {
-                  if (value == 'Services') {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            services.ServicesPage(languageCode: languageCode),
-                      ),
-                    );
-                  } else if (value == 'Applications') {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => applications.ApplicationsPage(
-                          languageCode: languageCode,
-                        ),
-                      ),
-                    );
-                  } else if (value == 'Payments') {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            payments.PaymentsPage(languageCode: languageCode),
-                      ),
-                    );
-                  }
-                },
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    value: 'Dashboard',
-                    child: Text(labels['dashboard']!),
-                  ),
-                  PopupMenuItem(
-                    value: 'Services',
-                    child: Text(labels['services']!),
-                  ),
-                  PopupMenuItem(
-                    value: 'Applications',
-                    child: Text(labels['applications']!),
-                  ),
-                  PopupMenuItem(
-                    value: 'Payments',
-                    child: Text(labels['payments']!),
-                  ),
-                ],
-              ),
-              Expanded(
-                child: Text(
-                  labels['dashboard']!,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
+              Icon(Icons.chat_outlined, color: textGrey, size: 16),
+              SizedBox(width: 5),
+              Text(
+                '+94 11 285 5230',
+                style: TextStyle(
+                  color: textDark,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-              const Icon(Icons.notifications_none, color: Colors.white),
             ],
           ),
         ),
       ],
     );
+  }
+
+  Widget _socialIcon(IconData icon) {
+    return Container(
+      width: 28,
+      height: 28,
+      decoration: const BoxDecoration(
+        color: Color(0xFF6B7280),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, color: Colors.white, size: 16),
+    );
+  }
+
+  Widget _languageButton(BuildContext context, String label, String code) {
+    return InkWell(
+      onTap: () => Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(builder: (_) => HomePage(languageCode: code)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 6),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: languageCode == code ? textDark : textGrey,
+            fontSize: 10,
+            fontWeight: languageCode == code
+                ? FontWeight.w700
+                : FontWeight.w400,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDesktopNavigation(
+    BuildContext context,
+    Map<String, String> labels,
+  ) {
+    final linkLabels = [
+      labels['dashboard']!,
+      labels['services']!,
+      labels['applications']!,
+      labels['payments']!,
+    ];
+    const destinations = ['Dashboard', 'Services', 'Applications', 'Payments'];
+
+    return Container(
+      width: double.infinity,
+      color: maroon,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 3),
+        child: Row(
+          children: [
+            Flexible(
+              flex: 2,
+              child: Text(
+                'Homagama Pradeshiya Sabha',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              flex: 3,
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                runSpacing: 1,
+                children: [
+                  for (var index = 0; index < linkLabels.length; index++)
+                    TextButton(
+                      onPressed: () =>
+                          _openDestination(context, destinations[index]),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 7),
+                        minimumSize: const Size(0, 34),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      child: Text(linkLabels[index]),
+                    ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.verified_user,
+                          color: textDark,
+                          size: 13,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          labels['verified']!,
+                          style: const TextStyle(
+                            color: textDark,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Help & FAQ',
+                    onPressed: () => _showHelp(context),
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(
+                      Icons.help_outline,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: labels['verified'],
+                    onPressed: () => _showProfile(context),
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(
+                      Icons.account_circle_outlined,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCompactNavigation(
+    BuildContext context,
+    Map<String, String> labels,
+  ) {
+    return Container(
+      width: double.infinity,
+      color: maroon,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      child: Row(
+        children: [
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.menu, color: Colors.white),
+            onSelected: (value) => _openDestination(context, value),
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: 'Dashboard',
+                child: Text(labels['dashboard']!),
+              ),
+              PopupMenuItem(
+                value: 'Services',
+                child: Text(labels['services']!),
+              ),
+              PopupMenuItem(
+                value: 'Applications',
+                child: Text(labels['applications']!),
+              ),
+              PopupMenuItem(
+                value: 'Payments',
+                child: Text(labels['payments']!),
+              ),
+            ],
+          ),
+          Expanded(
+            child: Text(
+              labels['dashboard']!,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          const Icon(Icons.notifications_none, color: Colors.white),
+        ],
+      ),
+    );
+  }
+
+  void _openDestination(BuildContext context, String destination) {
+    final page = switch (destination) {
+      'Dashboard' => HomePage(languageCode: languageCode),
+      'Services' => services.ServicesPage(languageCode: languageCode),
+      'Applications' => applications.ApplicationsPage(
+        languageCode: languageCode,
+      ),
+      'Payments' => payments.PaymentsPage(languageCode: languageCode),
+      _ => null,
+    };
+    if (page == null) return;
+
+    final route = MaterialPageRoute<void>(builder: (_) => page);
+    if (destination == 'Dashboard') {
+      Navigator.of(context).pushReplacement(route);
+    } else {
+      Navigator.of(context).push(route);
+    }
   }
 }
 
@@ -374,8 +564,8 @@ class HeroBanner extends StatelessWidget {
     final copy =
         {
           'en': {
-            'greeting': 'Ayubowan, Chaminda Perera',
-            'description': 'Manage your administrative requirements, track active applications, and contribute to the Homagama community from your digital dashboard.',
+            'greeting': 'Welcome, Verified Citizen',
+            'description': 'Welcome to our Unified Digital Gateway. We are committed to providing a seamless, transparent, and efficient administrative experience for all citizens.',
             'active': 'Active Complaints',
             'pending': 'Pending Appointment',
           },
@@ -449,16 +639,14 @@ class HeroBanner extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(color: const Color(0x268C1538)),
                     ),
-                    child: Row(
+                    child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.verified_user, size: 14, color: maroon),
-                        const SizedBox(width: 5),
+                        Icon(Icons.verified_user, size: 14, color: maroon),
+                        SizedBox(width: 5),
                         Text(
-                          languageCode == 'ta'
-                              ? 'சரிபார்க்கப்பட்ட குடிமகன்'
-                              : 'Verified Citizen',
-                          style: const TextStyle(
+                          'Verified Citizen',
+                          style: TextStyle(
                             fontSize: 11,
                             color: maroon,
                             fontWeight: FontWeight.w600,
@@ -518,18 +706,20 @@ class HeroBanner extends StatelessWidget {
 class HeroStatisticCard extends StatelessWidget {
   final String number;
   final String label;
+  final VoidCallback? onTap;
 
   const HeroStatisticCard({
     super.key,
     required this.number,
     required this.label,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(minHeight: 94),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13),
+    final card = Container(
+      constraints: const BoxConstraints(minHeight: 62),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
@@ -542,7 +732,7 @@ class HeroStatisticCard extends StatelessWidget {
           Text(
             number,
             style: const TextStyle(
-              fontSize: 29,
+              fontSize: 23,
               fontWeight: FontWeight.w800,
               color: maroon,
             ),
@@ -552,13 +742,23 @@ class HeroStatisticCard extends StatelessWidget {
             label.toUpperCase(),
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 9,
+              fontSize: 8,
               fontWeight: FontWeight.bold,
               color: textGrey,
               letterSpacing: 0.6,
             ),
           ),
         ],
+      ),
+    );
+    if (onTap == null) return card;
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: card,
       ),
     );
   }
@@ -576,13 +776,13 @@ class DigitalServicesSection extends StatelessWidget {
         {
           'en': {
             'title': 'Quick Citizen Services',
-            'viewAll': 'View All Services',
-            'complaints': 'Complaints',
-            'complaintsDesc': 'Street lights, waste, or roads.',
-            'appointments': 'Appointments & Reservations',
-            'appointmentsDesc': 'Schedule a meet with officials.',
-            'letters': 'Letters & Certificates',
-            'lettersDesc': 'Apply for official documents and certificates.',
+            'viewAll': 'View Details',
+            'complaints': 'Citizen Complaints',
+            'complaintsDesc': 'Report local issues, road repairs, street lighting, or waste problems directly to municipal authorities.',
+            'appointments': 'Facility Booking',
+            'appointmentsDesc': 'Reserve public grounds, town halls, sports complexes, and community centers online.',
+            'letters': 'Letter Requests',
+            'lettersDesc': 'Apply for character certificates, residency proofs, valuation reports, and official documents.',
           },
           'si': {
             'title': 'ක්ෂණික පුරවැසි සේවාවන්',
@@ -656,40 +856,47 @@ class DigitalServicesSection extends StatelessWidget {
         const SizedBox(height: 10),
         LayoutBuilder(
           builder: (context, constraints) {
-            final columns = constraints.maxWidth >= 600 ? 3 : 1;
+            final columns = constraints.maxWidth >= 520 ? 3 : 1;
+            final cards = [
+              ServiceCard(
+                icon: Icons.warning_amber_rounded,
+                title: copy['complaints']!,
+                description: copy['complaintsDesc']!,
+                languageCode: languageCode,
+                isComplaint: true,
+                compact: columns == 3,
+              ),
+              ServiceCard(
+                icon: Icons.calendar_month_outlined,
+                title: copy['appointments']!,
+                description: copy['appointmentsDesc']!,
+                languageCode: languageCode,
+                isComplaint: false,
+                isAppointment: true,
+                compact: columns == 3,
+              ),
+              ServiceCard(
+                icon: Icons.description_outlined,
+                title: copy['letters']!,
+                description: copy['lettersDesc']!,
+                languageCode: languageCode,
+                isComplaint: false,
+                isLetterRequest: true,
+                compact: columns == 3,
+              ),
+            ];
 
-            return GridView.count(
-              crossAxisCount: columns,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: columns == 1 ? 2.6 : 0.95,
+            return GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              children: [
-                ServiceCard(
-                  icon: Icons.warning_amber_rounded,
-                  title: copy['complaints']!,
-                  description: copy['complaintsDesc']!,
-                  languageCode: languageCode,
-                  isComplaint: true,
-                ),
-                ServiceCard(
-                  icon: Icons.calendar_month_outlined,
-                  title: copy['appointments']!,
-                  description: copy['appointmentsDesc']!,
-                  languageCode: languageCode,
-                  isComplaint: false,
-                  isAppointment: true,
-                ),
-                ServiceCard(
-                  icon: Icons.description_outlined,
-                  title: copy['letters']!,
-                  description: copy['lettersDesc']!,
-                  languageCode: languageCode,
-                  isComplaint: false,
-                  isApplication: true,
-                ),
-              ],
+              itemCount: cards.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                mainAxisExtent: columns == 3 ? 136 : 116,
+              ),
+              itemBuilder: (context, index) => cards[index],
             );
           },
         ),
@@ -706,7 +913,8 @@ class ServiceCard extends StatelessWidget {
   final String languageCode;
   final bool isComplaint;
   final bool isAppointment;
-  final bool isApplication;
+  final bool isLetterRequest;
+  final bool compact;
 
   const ServiceCard({
     super.key,
@@ -716,7 +924,8 @@ class ServiceCard extends StatelessWidget {
     required this.languageCode,
     required this.isComplaint,
     this.isAppointment = false,
-    this.isApplication = false,
+    this.isLetterRequest = false,
+    this.compact = false,
   });
 
   @override
@@ -733,8 +942,8 @@ class ServiceCard extends StatelessWidget {
                   ? complaints.ComplaintsPage(languageCode: languageCode)
                   : isAppointment
                   ? appointments.AppointmentsPage(languageCode: languageCode)
-                  : isApplication
-                  ? applications.ApplicationsPage(languageCode: languageCode)
+                  : isLetterRequest
+                  ? letters.LettersPage(languageCode: languageCode)
                   : services.ServicesPage(languageCode: languageCode),
             ),
           );
@@ -746,46 +955,89 @@ class ServiceCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: borderGrey),
           ),
-          child: Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFEF2F2),
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: Icon(icon, color: maroon, size: 25),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+          child: compact
+              ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFEF2F2),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: Icon(icon, color: maroon, size: 18),
+                    ),
+                    const SizedBox(height: 8),
                     Text(
                       title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: textDark,
                       ),
                     ),
-                    const SizedBox(height: 5),
-                    Text(
-                      description,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        height: 1.4,
-                        color: textGrey,
+                    const SizedBox(height: 4),
+                    Expanded(
+                      child: Text(
+                        description,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 9,
+                          height: 1.35,
+                          color: textGrey,
+                        ),
                       ),
                     ),
                   ],
+                )
+              : Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFEF2F2),
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: Icon(icon, color: maroon, size: 25),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: textDark,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            description,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              height: 1.4,
+                              color: textGrey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(
+                      Icons.arrow_forward_ios,
+                      color: textGrey,
+                      size: 13,
+                    ),
+                  ],
                 ),
-              ),
-              const Icon(Icons.arrow_forward_ios, color: textGrey, size: 13),
-            ],
-          ),
         ),
       ),
     );
@@ -826,7 +1078,7 @@ class StatusUpdatesSection extends StatelessWidget {
     final labels =
         {
           'en': {
-            'title': 'Status Updates',
+            'title': 'My Recent Activities',
             'history': 'View Notification History',
           },
           'si': {
@@ -863,7 +1115,7 @@ class StatusUpdatesSection extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Text('⏱️', style: TextStyle(fontSize: 19)),
+                const Icon(Icons.history, color: textGrey, size: 20),
               ],
             ),
           ),
@@ -938,53 +1190,42 @@ class StatusTimelineItem extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Column(
-            children: [
-              Container(
-                width: 10,
-                height: 10,
-                decoration: const BoxDecoration(
-                  color: maroon,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              if (!isLast)
-                Expanded(
-                  child: Container(width: 2, color: const Color(0xFFE5D4DB)),
-                ),
-            ],
+          Container(
+            width: 2,
+            margin: EdgeInsets.only(bottom: isLast ? 0 : 17),
+            color: maroon,
           ),
-          const SizedBox(width: 13),
+          const SizedBox(width: 11),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 21),
+              padding: EdgeInsets.only(bottom: isLast ? 0 : 17),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     time.toUpperCase(),
                     style: const TextStyle(
-                      fontSize: 10,
+                      fontSize: 9,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF9CA3AF),
                       letterSpacing: 0.5,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 3),
                   Text(
                     title,
                     style: const TextStyle(
-                      fontSize: 13,
+                      fontSize: 11,
                       fontWeight: FontWeight.bold,
                       color: textDark,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 4),
                   Text(
                     description,
                     style: const TextStyle(
-                      fontSize: 11,
-                      height: 1.5,
+                      fontSize: 10,
+                      height: 1.4,
                       color: Color(0xFF4B5563),
                     ),
                   ),
@@ -999,12 +1240,19 @@ class StatusTimelineItem extends StatelessWidget {
 }
 
 // NEWS SECTION
-class NewsSection extends StatelessWidget {
+class NewsSection extends StatefulWidget {
   final String languageCode;
 
   const NewsSection({super.key, this.languageCode = 'en'});
 
-  static const List<NewsItemData> news = [
+  @override
+  State<NewsSection> createState() => _NewsSectionState();
+}
+
+class _NewsSectionState extends State<NewsSection> {
+  int _newsOffset = 0;
+
+  static const List<NewsItemData> _news = [
     NewsItemData(
       tag: 'Development',
       title: 'New Community Center Opening',
@@ -1034,10 +1282,10 @@ class NewsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = {
-      'en': 'Civic News & Announcements',
+      'en': 'Latest Announcements',
       'si': 'නවීනතම නිවේදන',
-      'ta': 'சமீபத்திய அறிவிப்புகள்',
-    }[languageCode] ?? 'Civic News & Announcements';
+      'ta': 'குடிமக்கள் செய்திகள் மற்றும் அறிவிப்புகள்',
+    }[languageCode]!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1053,38 +1301,67 @@ class NewsSection extends StatelessWidget {
                 ),
               ),
             ),
-            IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.chevron_left, color: textGrey),
+            _newsNavigationButton(
+              icon: Icons.chevron_left,
+              onPressed: () => setState(() {
+                _newsOffset = (_newsOffset - 1 + _news.length) % _news.length;
+              }),
             ),
-            IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.chevron_right, color: textGrey),
+            const SizedBox(width: 4),
+            _newsNavigationButton(
+              icon: Icons.chevron_right,
+              onPressed: () => setState(() {
+                _newsOffset = (_newsOffset + 1) % _news.length;
+              }),
             ),
           ],
         ),
         const SizedBox(height: 10),
         LayoutBuilder(
           builder: (context, constraints) {
-            final columns = constraints.maxWidth >= 800 ? 3 : 1;
+            final columns = constraints.maxWidth >= 700 ? 3 : 1;
 
             return GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: news.length,
+              itemCount: _news.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: columns,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
-                mainAxisExtent: columns == 1 ? 380 : 430,
+                mainAxisExtent: columns == 1 ? 350 : 276,
               ),
               itemBuilder: (context, index) {
-                return NewsCard(item: news[index]);
+                return NewsCard(
+                  item: _news[(_newsOffset + index) % _news.length],
+                );
               },
             );
           },
         ),
       ],
+    );
+  }
+
+  Widget _newsNavigationButton({
+    required IconData icon,
+    required VoidCallback onPressed,
+  }) {
+    return Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF9FAFB),
+        border: Border.all(color: borderGrey),
+        borderRadius: BorderRadius.circular(7),
+      ),
+      child: IconButton(
+        onPressed: onPressed,
+        padding: EdgeInsets.zero,
+        iconSize: 18,
+        color: textGrey,
+        icon: Icon(icon),
+      ),
     );
   }
 }
@@ -1128,7 +1405,7 @@ class NewsCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            height: 165,
+            height: 130,
             width: double.infinity,
             child: Stack(
               fit: StackFit.expand,
@@ -1140,8 +1417,8 @@ class NewsCard extends StatelessWidget {
                   left: 15,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
+                      horizontal: 10,
+                      vertical: 5,
                     ),
                     decoration: BoxDecoration(
                       color: item.tagColor,
@@ -1151,7 +1428,7 @@ class NewsCard extends StatelessWidget {
                       item.tag,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: 9,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -1162,25 +1439,25 @@ class NewsCard extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.all(17),
+              padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     item.title,
                     style: const TextStyle(
-                      fontSize: 17,
+                      fontSize: 13,
                       fontWeight: FontWeight.bold,
                       color: textDark,
                     ),
                   ),
-                  const SizedBox(height: 9),
+                  const SizedBox(height: 6),
                   Expanded(
                     child: Text(
                       item.description,
                       style: const TextStyle(
-                        fontSize: 12,
-                        height: 1.6,
+                        fontSize: 10,
+                        height: 1.45,
                         color: Color(0xFF4B5563),
                       ),
                     ),
@@ -1197,15 +1474,15 @@ class NewsCard extends StatelessWidget {
                         Text(
                           item.linkText,
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 9,
                             fontWeight: FontWeight.bold,
                             color: maroon,
                           ),
                         ),
-                        const SizedBox(width: 7),
+                        const SizedBox(width: 4),
                         const Icon(
                           Icons.arrow_forward,
-                          size: 15,
+                          size: 13,
                           color: maroon,
                         ),
                       ],
@@ -1217,6 +1494,218 @@ class NewsCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class FooterSection extends StatelessWidget {
+  final String languageCode;
+
+  const FooterSection({super.key, required this.languageCode});
+
+  @override
+  Widget build(BuildContext context) {
+    final isSinhala = languageCode == 'si';
+    final headingColor = Colors.white;
+    final detailColor = const Color(0xFFD1D5DB);
+    final headings = isSinhala
+        ? const ['සම්බන්ධීකරණ තොරතුරු', 'ක්ෂණික පිවිසුම්', 'වැදගත් සබැඳි']
+        : const ['Contact Information', 'Quick Links', 'Important Links'];
+
+    return Container(
+      width: double.infinity,
+      color: const Color(0xFF171717),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 980),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(28, 28, 28, 18),
+            child: Column(
+              children: [
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final isWide = constraints.maxWidth >= 700;
+                    final sections = [
+                      _footerContact(
+                        context,
+                        title: headings[0],
+                        headingColor: headingColor,
+                        detailColor: detailColor,
+                      ),
+                      _footerLinkColumn(
+                        context,
+                        title: headings[1],
+                        links: const [
+                          'Home',
+                          'Introduction',
+                          'RTI Officers',
+                          'Gallery',
+                          'Downloads',
+                          'Contact Us',
+                        ],
+                        headingColor: headingColor,
+                        detailColor: detailColor,
+                      ),
+                      _footerLinkColumn(
+                        context,
+                        title: headings[2],
+                        links: const [
+                          'ශ්‍රී ලංකා රජයේ නිල අන්තර්ජාල බිහිදොර',
+                          'නාගරික සංවර්ධන අධිකාරිය',
+                          'රාජ්‍ය තොරතුරු කේන්ද්‍රය',
+                          'ආරක්ෂක අමාත්‍යාංශය',
+                          'පළාත් පාලන හා පළාත් සභා අමාත්‍යාංශය',
+                          'රාජ්‍ය පරිපාලන, පළාත් පාලන හා ප්‍රජාතන්ත්‍රීය පාලනය පිළිබඳ අමාත්‍යාංශය',
+                        ],
+                        headingColor: headingColor,
+                        detailColor: detailColor,
+                      ),
+                    ];
+
+                    if (isWide) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (var index = 0; index < sections.length; index++)
+                            Expanded(
+                              flex: index == 0 ? 1 : 1,
+                              child: Padding(
+                                padding: EdgeInsets.only(
+                                  right: index == sections.length - 1 ? 0 : 32,
+                                ),
+                                child: sections[index],
+                              ),
+                            ),
+                        ],
+                      );
+                    }
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (var index = 0; index < sections.length; index++)
+                          Padding(
+                            padding: EdgeInsets.only(
+                              bottom: index == sections.length - 1 ? 0 : 24,
+                            ),
+                            child: sections[index],
+                          ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 22),
+                const Divider(color: Color(0xFF303030), height: 1),
+                const SizedBox(height: 14),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 18,
+                  runSpacing: 8,
+                  children: [
+                    Text(
+                      isSinhala
+                          ? 'හිමිකම් © 2025 හෝමාගම ප්‍රාදේශීය සභාව. සියලුම හිමිකම් ඇවිරිණි. පුරවැසි බලගැන්වීම සහ ඩිජිටල් පරිවර්තනය වෙනුවෙන් නිර්මාණය කර ඇත.'
+                          : 'Copyright © 2025 Homagama Pradeshiya Sabha. All rights reserved. Designed for Citizen Empowerment & Digital Transformation.',
+                      style: TextStyle(color: detailColor, fontSize: 9),
+                    ),
+                    Text(
+                      'Concept, Design & Development by SLT',
+                      style: TextStyle(color: detailColor, fontSize: 9),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _footerContact(
+    BuildContext context, {
+    required String title,
+    required Color headingColor,
+    required Color detailColor,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _footerHeading(title, headingColor),
+        const SizedBox(height: 12),
+        Text(
+          'හෝමාගම ප්‍රාදේශීය සභාව,\nඋසාවිය පාර,\nහෝමාගම',
+          style: TextStyle(color: detailColor, fontSize: 10, height: 1.65),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Phone: +94 11 285 5230 / +94 11 275 5108',
+          style: TextStyle(color: detailColor, fontSize: 10),
+        ),
+        const SizedBox(height: 5),
+        Wrap(
+          children: [
+            Text('Email: ', style: TextStyle(color: detailColor, fontSize: 10)),
+            Text(
+              'homagamapradeshiyasabawa@gmail.com',
+              style: TextStyle(color: detailColor, fontSize: 10),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            _footerSocialIcon(Icons.people_outline),
+            const SizedBox(width: 8),
+            _footerSocialIcon(Icons.play_circle_outline),
+            const SizedBox(width: 8),
+            _footerSocialIcon(Icons.camera_alt_outlined),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _footerLinkColumn(
+    BuildContext context, {
+    required String title,
+    required List<String> links,
+    required Color headingColor,
+    required Color detailColor,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _footerHeading(title, headingColor),
+        const SizedBox(height: 10),
+        for (final link in links)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              link,
+              style: TextStyle(color: detailColor, fontSize: 10, height: 1.3),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _footerHeading(String title, Color color) {
+    return Text(
+      title,
+      style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.bold),
+    );
+  }
+
+  Widget _footerSocialIcon(IconData icon) {
+    return Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        border: Border.all(color: const Color(0xFF374151)),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Icon(icon, color: const Color(0xFFD1D5DB), size: 16),
     );
   }
 }

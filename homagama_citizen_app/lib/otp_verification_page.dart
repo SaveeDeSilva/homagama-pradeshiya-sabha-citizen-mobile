@@ -551,54 +551,41 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
 
   Widget _buildTabs() {
     final loginSelected = !widget.isRegistration;
-    return Container(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFE7E5E4))),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              child: Text(
-                'Civilian Login',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: loginSelected ? maroon : textGrey,
-                  fontSize: 15,
-                  fontWeight: loginSelected ? FontWeight.w700 : FontWeight.w600,
-                  decoration: loginSelected
-                      ? TextDecoration.underline
-                      : TextDecoration.none,
-                  decorationColor: maroon,
-                  decorationThickness: 2,
-                ),
+    return Row(
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Text(
+              'Civilian Login',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: loginSelected ? maroon : textGrey,
+                fontSize: 15,
+                fontWeight: loginSelected ? FontWeight.w700 : FontWeight.w600,
+                decoration: TextDecoration.none,
               ),
             ),
           ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              child: Text(
-                'Civilian Register',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: widget.isRegistration ? maroon : textGrey,
-                  fontSize: 15,
-                  fontWeight: widget.isRegistration
-                      ? FontWeight.w700
-                      : FontWeight.w600,
-                  decoration: widget.isRegistration
-                      ? TextDecoration.underline
-                      : TextDecoration.none,
-                  decorationColor: maroon,
-                  decorationThickness: 2,
-                ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Text(
+              'Civilian Register',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: widget.isRegistration ? maroon : textGrey,
+                fontSize: 15,
+                fontWeight: widget.isRegistration
+                    ? FontWeight.w700
+                    : FontWeight.w600,
+                decoration: TextDecoration.none,
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

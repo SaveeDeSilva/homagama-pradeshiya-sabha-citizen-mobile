@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:homagama_citizen_app/applications_page.dart';
+import 'package:homagama_citizen_app/appointments_page.dart';
 import 'package:homagama_citizen_app/complaints_page.dart';
 import 'package:homagama_citizen_app/language_selection_page.dart';
 import 'package:homagama_citizen_app/main.dart' show HomePage;
 import 'package:homagama_citizen_app/payments_page.dart';
+import 'package:homagama_citizen_app/services_page.dart';
 
 void main() {
   testWidgets('English language card opens English dashboard and bookings', (
@@ -16,18 +18,768 @@ void main() {
     await tester.tap(find.text('English').first);
     await tester.pumpAndSettle();
     expect(find.text('Quick Citizen Services'), findsOneWidget);
-    expect(find.text('Appointments & Reservations'), findsOneWidget);
+    expect(find.text('Facility Booking'), findsOneWidget);
 
-    final appointmentsCard = find.text('Appointments & Reservations');
+    final appointmentsCard = find.text('Facility Booking');
     await tester.ensureVisible(appointmentsCard);
     await tester.tap(appointmentsCard);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('My Bookings').first);
+    expect(find.text('Citizen Appointments & Reservations'), findsOneWidget);
+    expect(find.text('Upcoming Bookings & Reservations'), findsOneWidget);
+    await tester.tap(find.text('MY BOOKINGS').first);
     await tester.pumpAndSettle();
 
     expect(find.text('My Bookings & Tracking Passes'), findsOneWidget);
-    expect(find.text('Officer Consultations (6)'), findsOneWidget);
-    expect(find.text('Facility Reservations (4)'), findsOneWidget);
+    expect(find.text('Officer Consultations'), findsOneWidget);
+    expect(find.text('Facility Reservations'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('booking-count-consultations')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('booking-count-facilities')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('English dashboard matches the portal page structure', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: HomePage(languageCode: 'en')),
+    );
+
+    expect(find.text('Homagama Pradeshiya Sabha'), findsOneWidget);
+    expect(find.text('Welcome, Verified Citizen'), findsOneWidget);
+    expect(find.text('Quick Citizen Services'), findsOneWidget);
+    expect(find.text('View Details'), findsOneWidget);
+    expect(find.text('Citizen Complaints'), findsOneWidget);
+    expect(find.text('Facility Booking'), findsOneWidget);
+    expect(find.text('Letter Requests'), findsOneWidget);
+    expect(find.text('My Recent Activities'), findsOneWidget);
+    expect(find.text('Latest Announcements'), findsOneWidget);
+    expect(find.text('Contact Information'), findsOneWidget);
+    expect(find.text('Quick Links'), findsOneWidget);
+    expect(find.text('Important Links'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Building Plan consultation opens its booking dossier', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    expect(tester.takeException(), isNull, reason: 'Bookings page layout');
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-2026-0842'),
+    );
+    await tester.ensureVisible(detailsButton);
+    expect(
+      tester.takeException(),
+      isNull,
+      reason: 'Ensure visible details button',
+    );
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.text('OFFICER CONSULTATION'), findsOneWidget);
+    expect(find.text('Sunil Jayaratne'), findsOneWidget);
+    expect(find.text('National ID (NIC):'), findsOneWidget);
+    expect(find.text('198421456789'), findsOneWidget);
+    expect(find.text('PROCESSING & REVIEW LIFECYCLE'), findsOneWidget);
+    expect(find.text('OFFICER REMARKS & AUDIT LOG'), findsOneWidget);
+    expect(find.text('ATTACHED VERIFICATION DOCUMENTS (3)'), findsOneWidget);
+    expect(find.text('Survey_Plan_Hom...'), findsOneWidget);
+    expect(find.text('NIC_Front_Back.jpg'), findsOneWidget);
+    expect(find.text('Download Official Pass Slip'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Assessment Tax consultation opens its rescheduled dossier', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-2026-0850'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mrs. Jayani Fernando'), findsWidgets);
+    expect(find.text('Dhammika Silva'), findsOneWidget);
+    expect(find.text('197512345678'), findsOneWidget);
+    expect(find.text('0769876543'), findsOneWidget);
+    expect(find.text('3. Rescheduled by Reviewing Officer'), findsOneWidget);
+    expect(find.text('Pending session fulfilment.'), findsOneWidget);
+    expect(find.text('ATTACHED VERIFICATION DOCUMENTS (2)'), findsOneWidget);
+    expect(find.text('Title_Deed_Copy.pdf'), findsOneWidget);
+    expect(find.text('Previous_Tax_Rec...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Trade license consultation opens its rejection dossier', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-2026-0855'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rejection Notice'), findsOneWidget);
+    expect(find.text('Kasun Abeyratne'), findsOneWidget);
+    expect(find.text('198856789012'), findsOneWidget);
+    expect(find.text('3. Application Rejected'), findsOneWidget);
+    expect(find.text('ATTACHED VERIFICATION DOCUMENTS (1)'), findsOneWidget);
+    expect(find.text('Business_Registra...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('COC consultation opens its completed dossier', (tester) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-2026-0830'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Consultation / Reservation Concluded'), findsOneWidget);
+    expect(find.text('Chaminda Rathnayake'), findsOneWidget);
+    expect(find.text('198124567890'), findsOneWidget);
+    expect(find.text('4. Consultation / Event Concluded'), findsOneWidget);
+    expect(find.text('ATTACHED VERIFICATION DOCUMENTS (2)'), findsOneWidget);
+    expect(find.text('Approved_Plan_Dr...'), findsOneWidget);
+    expect(find.text('Site_Engineer_Cle...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Pending Building Plan opens its review dossier', (tester) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-2026-0862'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Manoja Wickramaratne'), findsOneWidget);
+    expect(find.text('199267890123'), findsOneWidget);
+    expect(find.text('3. Awaiting Review Decision'), findsOneWidget);
+    expect(find.text('Citizen Gateway Portal'), findsOneWidget);
+    expect(find.text('ATTACHED VERIFICATION DOCUMENTS (1)'), findsOneWidget);
+    expect(find.text('Land_Subdivision_...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Assessment Tax no-show opens its booking dossier', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-2026-0815'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Lalith Samarasinghe'), findsOneWidget);
+    expect(find.text('197023456789'), findsOneWidget);
+    expect(find.text('0779988776'), findsOneWidget);
+    expect(find.text('3. Awaiting Review Decision'), findsOneWidget);
+    expect(
+      find.text('Token called 3 times at Counter 02. No citizen response.'),
+      findsOneWidget,
+    );
+    expect(find.text('ATTACHED VERIFICATION DOCUMENTS (1)'), findsOneWidget);
+    expect(find.text('Tax_Notice_2025_...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Community event opens its facility reservation dossier', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    await tester.tap(find.text('Facility Reservations'));
+    await tester.pumpAndSettle();
+
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-FB-2026-0014'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('FACILITY RESERVATION'), findsOneWidget);
+    expect(find.text('Nadeeka Perera'), findsOneWidget);
+    expect(find.text('199071234567'), findsOneWidget);
+    expect(find.text('FINANCIAL TARIFF & PAYMENT BREAKDOWN'), findsOneWidget);
+    expect(find.text('Rs. 35,000'), findsOneWidget);
+    expect(find.text('Rs. 15,000'), findsOneWidget);
+    expect(find.text('✓ PAID (Reconciled)'), findsOneWidget);
+    expect(find.text('ATTACHED VERIFICATION DOCUMENTS (2)'), findsOneWidget);
+    expect(find.text('Event_Proposal.pdf'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Cremation reservation opens its pending dossier', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    await tester.tap(find.text('Facility Reservations'));
+    await tester.pumpAndSettle();
+
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-FB-2026-0018'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('FACILITY RESERVATION'), findsOneWidget);
+    expect(find.text('FINANCIAL TARIFF & PAYMENT BREAKDOWN'), findsOneWidget);
+    expect(find.text('Rs. 8,500'), findsOneWidget);
+    expect(find.text('Rs. 0'), findsOneWidget);
+    expect(find.text('3. Awaiting Review Decision'), findsOneWidget);
+    expect(find.text('Public Health Department'), findsOneWidget);
+    expect(find.text('ATTACHED VERIFICATION DOCUMENTS (2)'), findsOneWidget);
+    expect(find.text('Death_Certificate_...'), findsOneWidget);
+    expect(find.text('Disposal_Permit_Si...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Sports tournament opens its facility reservation dossier', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    await tester.tap(find.text('Facility Reservations'));
+    await tester.pumpAndSettle();
+
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-FB-2026-0022'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('FACILITY RESERVATION'), findsOneWidget);
+    expect(find.text('FINANCIAL TARIFF & PAYMENT BREAKDOWN'), findsOneWidget);
+    expect(find.text('Rs. 15,000'), findsOneWidget);
+    expect(find.text('Rs. 5,000'), findsOneWidget);
+    expect(find.text('Sports & Recreation Officer'), findsOneWidget);
+    expect(
+      find.text('Fixture approved. Pavilion key handover on Nov 01 afternoon.'),
+      findsOneWidget,
+    );
+    expect(find.text('Schools_Cricket_A...'), findsOneWidget);
+    expect(find.text('Match_Schedule_...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Community Welfare opens its water bowser dossier', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    await tester.tap(find.text('Facility Reservations'));
+    await tester.pumpAndSettle();
+
+    final detailsButton = find.byKey(
+      const ValueKey('booking-details-PS-FB-2026-0025'),
+    );
+    await tester.ensureVisible(detailsButton);
+    await tester.tap(detailsButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('FACILITY RESERVATION'), findsOneWidget);
+    expect(find.text('Ven. Dhammananda Thero'), findsOneWidget);
+    expect(find.text('196812345678'), findsOneWidget);
+    expect(find.text('FINANCIAL TARIFF & PAYMENT BREAKDOWN'), findsOneWidget);
+    expect(find.text('Rs. 4,500'), findsOneWidget);
+    expect(find.text('Water Supply Superintendent'), findsOneWidget);
+    expect(
+      find.text('Vehicle #WP-NB-4512 assigned with driver K. Silva.'),
+      findsOneWidget,
+    );
+    expect(find.text('Temple_Committe...'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('close-consultation-dossier')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Letter Requests dashboard card opens the letters overview', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: HomePage(languageCode: 'en')),
+    );
+    await tester.tap(find.text('Letter Requests'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Citizen Letters & Correspondence Portal'),
+      findsOneWidget,
+    );
+    expect(find.text('PORTAL OVERVIEW'), findsOneWidget);
+    expect(find.text('MY LETTERS (5)'), findsOneWidget);
+    expect(find.text('SUBMIT LETTER'), findsOneWidget);
+    expect(find.text('Pending Review & Routing'), findsOneWidget);
+    expect(find.text('Building Permit approval Letter'), findsOneWidget);
+    final submitCard = tester.getSize(
+      find.byKey(const ValueKey('letters-quick-submit')),
+    );
+    final inquiryCard = tester.getSize(
+      find.byKey(const ValueKey('letters-quick-inquiries')),
+    );
+    final myLettersCard = tester.getSize(
+      find.byKey(const ValueKey('letters-quick-my-letters')),
+    );
+    expect(submitCard.width, closeTo(262.7, 1));
+    expect(inquiryCard.width, closeTo(submitCard.width, 1));
+    expect(myLettersCard.width, closeTo(submitCard.width, 1));
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('pending-letter-LTR-2267')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(
+      find.text(
+        'Request for official approval on the building plan submitted for residential construction at Homagama.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Close Dossier'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('pending-letter-LTR-2249')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(
+      find.text(
+        'Request for land ownership confirmation certificate for validation of inheritance registry.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Close Dossier'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('pending-letter-LTR-2229')));
+    await tester.pumpAndSettle();
+    final dossier = find.byType(Dialog);
+    expect(dossier, findsOneWidget);
+    expect(
+      find.descendant(
+        of: dossier,
+        matching: find.text('Property valuation notice'),
+      ),
+      findsNWidgets(2),
+    );
+    expect(find.text('Under Departmental Review'), findsOneWidget);
+    expect(
+      find.text(
+        'Departmental reviewer is assessing the request against municipal bylaws.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('SECRETARIAT ROUTING & REVIEW LIFECYCLE'), findsOneWidget);
+    expect(find.text('Download Official Pass Slip'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('close-letter-dossier')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Draft Letter'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('submit-letter-panel')), findsOneWidget);
+    expect(
+      find.text('Submit Official Correspondence & Letter Request'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('← Back to Letter Requests'));
+    await tester.pumpAndSettle();
+    expect(find.text('Quick Services'), findsOneWidget);
+
+    await tester.tap(find.text('MY LETTERS (5)'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('my-letters-panel')), findsOneWidget);
+    expect(find.text('My Submitted Correspondence & Requests'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('letter-record-LTR-2267')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('letter-record-LTR-2260')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('letter-record-LTR-2249')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('letter-record-LTR-2230')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('letter-record-LTR-2229')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Resolved').first);
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('letter-record-LTR-2260')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('letter-record-LTR-2267')), findsNothing);
+    await tester.tap(find.text('All').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('letters-search-field')),
+      'tax exemption',
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('letter-record-LTR-2230')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('letter-record-LTR-2260')), findsNothing);
+
+    await tester.tap(find.text('SUBMIT LETTER'));
+    await tester.pumpAndSettle();
+    final submitPanel = find.byKey(const ValueKey('submit-letter-panel'));
+    expect(submitPanel, findsOneWidget);
+    expect(tester.getSize(submitPanel).width, closeTo(638, 1));
+    expect(
+      find.text('Submit Official Correspondence & Letter Request'),
+      findsOneWidget,
+    );
+    expect(find.text('SENDER / CITIZEN IDENTIFICATION'), findsOneWidget);
+    expect(find.text('DEPARTMENTAL ROUTING & RECIPIENT'), findsOneWidget);
+    expect(find.text('LETTER CONTENT & DOCUMENTATION'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('letter-sender-name-field')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('letter-mobile-field')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('letter-department-dropdown')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('letter-urgency-dropdown')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('letter-body-field')), findsOneWidget);
+    expect(find.text('Click to upload or drag & drop files'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('submit-official-letter')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+
+    final submitButton = find.byKey(const ValueKey('submit-official-letter'));
+    await tester.ensureVisible(submitButton);
+    await tester.tap(submitButton);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Complete all required fields before submitting.'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Pending appointment dashboard card opens My Bookings', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: HomePage(languageCode: 'en')),
+    );
+    await tester.tap(find.text('PENDING APPOINTMENT'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('My Bookings & Tracking Passes'), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const ValueKey('my-bookings-panel'))).width,
+      closeTo(638, 1),
+    );
+    expect(find.text('Officer Consultations'), findsOneWidget);
+    expect(find.text('Facility Reservations'), findsOneWidget);
+    expect(find.text('PORTAL OVERVIEW'), findsOneWidget);
+    expect(find.text('Contact Information'), findsOneWidget);
+
+    await tester.tap(find.text('PORTAL OVERVIEW'));
+    await tester.pumpAndSettle();
+    expect(find.text('Citizen Appointments & Reservations'), findsOneWidget);
+    expect(find.text('Quick Services'), findsOneWidget);
+    expect(find.text('Upcoming Bookings & Reservations'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Schedule appointment matches the desktop form layout', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: AppointmentsPage(languageCode: 'en')),
+    );
+    await tester.tap(find.text('SCHEDULE APPOINTMENT'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Schedule an Appointment'), findsOneWidget);
+    expect(find.text('STEP 1: SELECT DEPARTMENT'), findsOneWidget);
+    expect(find.text('STEP 2: SELECT OFFICIAL'), findsOneWidget);
+    expect(find.text('STEP 3: SELECT DATE & TIME'), findsOneWidget);
+    expect(find.text('STEP 4: PURPOSE OF MEETING'), findsOneWidget);
+    final departmentStep = tester.getSize(
+      find.byKey(const ValueKey('appointment-step-department')),
+    );
+    final officialStep = tester.getSize(
+      find.byKey(const ValueKey('appointment-step-official')),
+    );
+    final dateTimeStep = tester.getSize(
+      find.byKey(const ValueKey('appointment-step-datetime')),
+    );
+    final purposeStep = tester.getSize(
+      find.byKey(const ValueKey('appointment-step-purpose')),
+    );
+    expect(departmentStep.width, greaterThan(800));
+    expect(officialStep.width, closeTo(dateTimeStep.width, 1));
+    expect(officialStep.width / purposeStep.width, closeTo(59 / 41, 0.02));
+    expect(
+      tester
+          .getSize(
+            find.byKey(const ValueKey('appointment-department-planning')),
+          )
+          .width,
+      greaterThan(160),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Reserve facility matches the desktop catalog grid', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: AppointmentsPage(languageCode: 'en')),
+    );
+    await tester.tap(find.text('RESERVE FACILITY'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('FILTER ASSETS'), findsOneWidget);
+    expect(find.text('Search facilities...'), findsOneWidget);
+    expect(find.text('Reserve Community Facilities'), findsOneWidget);
+    expect(find.text('Capacity (High to Low)'), findsOneWidget);
+    for (final image in [
+      'central_town_hall',
+      'sports_ground',
+      'crematorium',
+      'water_bowser',
+      'funeral_hall',
+      'gully_bowser',
+    ]) {
+      expect(
+        find.image(AssetImage('assets/facilities/$image.png')),
+        findsOneWidget,
+      );
+    }
+
+    final hallCard = find.byKey(
+      const ValueKey('facility-card-central-town-hall'),
+    );
+    final groundCard = find.byKey(
+      const ValueKey('facility-card-sports-ground'),
+    );
+    final crematoriumCard = find.byKey(
+      const ValueKey('facility-card-crematorium'),
+    );
+    final hallPosition = tester.getTopLeft(hallCard);
+    final groundPosition = tester.getTopLeft(groundCard);
+    final crematoriumPosition = tester.getTopLeft(crematoriumCard);
+
+    expect(tester.getSize(hallCard).width, greaterThan(180));
+    expect(hallPosition.dx, lessThan(groundPosition.dx));
+    expect(groundPosition.dx, lessThan(crematoriumPosition.dx));
+    expect(hallPosition.dy, closeTo(groundPosition.dy, 1));
+    expect(hallPosition.dy, closeTo(crematoriumPosition.dy, 1));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('English services page matches the portal and filters services', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: ServicesPage(languageCode: 'en')),
+    );
+
+    expect(find.text('Digital Citizen Services'), findsOneWidget);
+    expect(find.text('FILTER ASSETS'), findsOneWidget);
+    expect(find.text('Search facilities...'), findsOneWidget);
+    expect(find.text('Citizen Complaints'), findsOneWidget);
+    expect(find.text('Facility Booking'), findsOneWidget);
+    expect(find.text('Letter Requests'), findsOneWidget);
+    expect(find.text('Contact Information'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.enterText(find.byType(TextField), 'residency proofs');
+    await tester.pumpAndSettle();
+    expect(find.text('Letter Requests'), findsOneWidget);
+    expect(find.text('Citizen Complaints'), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Letter Requests'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Citizen Letters & Correspondence Portal'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('English My Applications records use English permit names', (
@@ -40,13 +792,16 @@ void main() {
     await tester.tap(find.text('My Applications').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('Advertising and Signboard Permit'), findsOneWidget);
+    expect(
+      find.text('Promotional Advertisement Display Permit'),
+      findsOneWidget,
+    );
     expect(
       find.text('ප්‍රචාරක දැන්වීම් සහ ප්‍රදර්ශන පුවරු අවසර පත්‍රය'),
       findsNothing,
     );
     expect(
-      find.text('Commercial and Emergency Waste Removal Permit'),
+      find.text('Commercial & Emergency Waste Removal Permit'),
       findsOneWidget,
     );
 
@@ -59,20 +814,67 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(AlertDialog),
-        matching: find.text('Advertising and Signboard Permit'),
+        matching: find.text('Promotional Advertisement Display Permit'),
       ),
       findsOneWidget,
     );
   });
 
+  testWidgets('English My Applications shows desktop tracking table', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: ApplicationsPage(languageCode: 'en')),
+    );
+    await tester.tap(find.text('My Applications').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Citizen Application Portal'), findsOneWidget);
+    expect(find.text('TOTAL APPLICATIONS'), findsOneWidget);
+    expect(find.text('APPLICATION ID'), findsOneWidget);
+    expect(find.text('DATE SUBMITTED'), findsOneWidget);
+    expect(find.text('CATEGORY'), findsOneWidget);
+    expect(find.text('STATUS'), findsOneWidget);
+    expect(find.text('ACTION'), findsOneWidget);
+    expect(
+      find.text('Promotional Advertisement Display Permit'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('English application catalog opens an English form', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       const MaterialApp(home: ApplicationsPage(languageCode: 'en')),
     );
 
-    await tester.tap(find.text('Advertising and Signboard Permit').first);
+    expect(find.text('Digital Citizen Applications & Permits'), findsOneWidget);
+    expect(find.text('Apply for Permits'), findsOneWidget);
+    expect(find.text('FILTER APPLICATIONS'), findsOneWidget);
+    expect(find.text('Search applications...'), findsOneWidget);
+    expect(
+      find.text('Promotional Advertisement Display Permit'),
+      findsOneWidget,
+    );
+    expect(find.text('Apply Online').first, findsOneWidget);
+    expect(find.text('Contact Information'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(
+      find.text('Promotional Advertisement Display Permit').first,
+    );
     await tester.pumpAndSettle();
     expect(find.text('Applicant Information (01 - 04)'), findsOneWidget);
     expect(find.text('Advertising Location Details (05 - 06)'), findsOneWidget);
@@ -81,11 +883,24 @@ void main() {
   testWidgets('English payments page opens utility payment services', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       const MaterialApp(home: PaymentsPage(languageCode: 'en')),
     );
 
-    await tester.tap(find.text('Utility Bills').first);
+    expect(find.text('Make a payment'), findsOneWidget);
+    expect(find.text('Utility'), findsOneWidget);
+    expect(find.text('Miscellaneous'), findsOneWidget);
+    expect(find.text('Need a history of your transactions?'), findsOneWidget);
+    expect(find.text('Help & Support'), findsOneWidget);
+    expect(find.text('Contact Information'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Utility').first);
     await tester.pumpAndSettle();
     expect(find.text('Utility Bills Payments'), findsOneWidget);
     expect(find.text('Water Supply & Utility Bills'), findsOneWidget);
@@ -99,12 +914,37 @@ void main() {
       const MaterialApp(home: ComplaintsPage(languageCode: 'en')),
     );
 
-    expect(find.text('Citizen Complaints'), findsOneWidget);
+    expect(find.text('Citizen Complaints & Civic Redressal'), findsOneWidget);
+    expect(find.text('Active Complaints & Inquiries'), findsOneWidget);
     expect(
       find.text('Cracked municipal retaining wall near bus halt'),
       findsOneWidget,
     );
-    final submitComplaint = find.text('Submit a Complaint').first;
+    await tester.tap(find.text('MY COMPLAINTS (4)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Registered Citizen Complaints'), findsOneWidget);
+    expect(find.text('TOTAL COMPLAINTS'), findsOneWidget);
+    expect(find.text('PENDING REVIEW'), findsOneWidget);
+    expect(find.text('UNDER REMEDIATION'), findsOneWidget);
+    expect(find.text('RESOLVED & CLOSED'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('registered-complaint-CMP-2026-025')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('registered-complaint-CMP-2026-018')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('registered-complaint-CMP-2026-008')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('registered-complaint-CMP-2026-002')),
+      findsOneWidget,
+    );
+
+    final submitComplaint = find.byKey(const ValueKey('file-new-complaint'));
     await tester.ensureVisible(submitComplaint);
     await tester.tap(submitComplaint);
     await tester.pumpAndSettle();
@@ -238,10 +1078,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ඉක්මන් සේවා'), findsOneWidget);
-    expect(
-      find.text('පුරවැසි හමුවීම් සහ පොදු පහසුකම් වෙන්කරවා ගැනීම'),
-      findsOneWidget,
-    );
+    expect(find.text('පුරවැසි හමුවීම් සහ වෙන්කිරීම්'), findsOneWidget);
     expect(find.text('මගේ වෙන්කිරීම්'), findsWidgets);
     expect(
       find.text(
@@ -253,20 +1090,20 @@ void main() {
     await tester.tap(find.text('මගේ වෙන්කිරීම්').first);
     await tester.pumpAndSettle();
     expect(find.text('මගේ වෙන්කිරීම් සහ ලුහුබැඳීමේ අවසරපත්'), findsOneWidget);
-    expect(find.text('නිලධාරී හමුවීම් (6)'), findsOneWidget);
-    expect(find.text('පහසුකම් වෙන්කිරීම් (4)'), findsOneWidget);
-    expect(find.text('PS-2026-0842'), findsOneWidget);
-    expect(find.text('PS-2026-0850'), findsOneWidget);
+    expect(find.text('නිලධාරී හමුවීම්'), findsOneWidget);
+    expect(find.text('පහසුකම් වෙන්කිරීම්'), findsOneWidget);
+    expect(find.textContaining('PS-2026-0842'), findsOneWidget);
+    expect(find.textContaining('PS-2026-0850'), findsOneWidget);
     expect(find.text('අනුමතයි'), findsOneWidget);
     expect(find.text('ප්‍රතික්ෂේපිතයි'), findsOneWidget);
     expect(find.text('සම්පූර්ණයි'), findsOneWidget);
     expect(find.text('අපේක්ෂාවෙන්'), findsOneWidget);
 
-    await tester.tap(find.text('පහසුකම් වෙන්කිරීම් (4)'));
+    await tester.tap(find.text('පහසුකම් වෙන්කිරීම්'));
     await tester.pumpAndSettle();
-    expect(find.text('PS-FB-2026-0014'), findsOneWidget);
-    expect(find.text('PS-FB-2026-0018'), findsOneWidget);
-    expect(find.text('PS-2026-0842'), findsNothing);
+    expect(find.textContaining('PS-FB-2026-0014'), findsOneWidget);
+    expect(find.textContaining('PS-FB-2026-0018'), findsOneWidget);
+    expect(find.textContaining('PS-2026-0842'), findsNothing);
 
     await tester.tap(find.text('සාරාංශය'));
     await tester.pumpAndSettle();
@@ -329,9 +1166,11 @@ void main() {
       find.byKey(const ValueKey('appointment-department-planning')),
     );
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.byKey(const ValueKey('appointment-official-priyantha')),
+    final officialCard = find.byKey(
+      const ValueKey('appointment-official-priyantha'),
     );
+    await tester.ensureVisible(officialCard);
+    await tester.tap(officialCard);
     await tester.pumpAndSettle();
 
     final submitButton = find.byKey(
@@ -396,7 +1235,8 @@ void main() {
     await tester.tap(complaintsCard);
     await tester.pumpAndSettle();
 
-    expect(find.text('පුරවැසි පැමිණිලි'), findsOneWidget);
+    expect(find.text('පුරවැසි පැමිණිලි සහ මහජන සහන'), findsOneWidget);
+    expect(find.text('ක්‍රියාත්මක පැමිණිලි සහ විමසීම්'), findsOneWidget);
     expect(find.text('පැමිණිලි සාරාංශය'), findsNothing);
     expect(
       find.text('බස් නැවතුම අසල නගර සභා රැඳවුම් බැම්මේ ඉරිතැලීමක්'),
@@ -434,10 +1274,11 @@ void main() {
     await tester.ensureVisible(viewComplaints);
     await tester.tap(viewComplaints);
     await tester.pumpAndSettle();
-    expect(find.text('මගේ පැමිණිලි (4)'), findsNWidgets(2));
+    expect(find.text('ලියාපදිංචි පුරවැසි පැමිණිලි'), findsOneWidget);
+    expect(find.text('මුළු පැමිණිලි'), findsOneWidget);
     expect(find.text('CMP-2026-025'), findsOneWidget);
 
-    final getStarted = find.text('ආරම්භ කරන්න →');
+    final getStarted = find.byKey(const ValueKey('file-new-complaint'));
     await tester.ensureVisible(getStarted);
     await tester.tap(getStarted);
     await tester.pumpAndSettle();
@@ -445,7 +1286,11 @@ void main() {
       find.text('පුරවැසි පැමිණිල්ලක් සහ සහන ඉල්ලීමක් ඉදිරිපත් කරන්න'),
       findsOneWidget,
     );
-    await tester.pageBack();
+    final cancelFromMyTab = find.text('අවලංගු කරන්න').last;
+    await tester.ensureVisible(cancelFromMyTab);
+    await tester.tap(cancelFromMyTab);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ද්වාර සාරාංශය'));
     await tester.pumpAndSettle();
 
     final reportOnline = find.text('මාර්ගගතව වාර්තා කරන්න');
@@ -456,7 +1301,9 @@ void main() {
       find.text('පුරවැසි පැමිණිල්ලක් සහ සහන ඉල්ලීමක් ඉදිරිපත් කරන්න'),
       findsOneWidget,
     );
-    await tester.pageBack();
+    final cancelOnlineComplaint = find.text('අවලංගු කරන්න').last;
+    await tester.ensureVisible(cancelOnlineComplaint);
+    await tester.tap(cancelOnlineComplaint);
     await tester.pumpAndSettle();
 
     final lodgeRequest = find.text('ඉල්ලීමක් ඉදිරිපත් කරන්න →');
@@ -467,14 +1314,16 @@ void main() {
       find.text('පුරවැසි පැමිණිල්ලක් සහ සහන ඉල්ලීමක් ඉදිරිපත් කරන්න'),
       findsOneWidget,
     );
-    await tester.pageBack();
+    final cancelLodgedComplaint = find.text('අවලංගු කරන්න').last;
+    await tester.ensureVisible(cancelLodgedComplaint);
+    await tester.tap(cancelLodgedComplaint);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('මගේ පැමිණිලි (4)').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('සමාලෝචනය සඳහා'), findsOneWidget);
-    expect(find.text('මගේ පැමිණිලි (4)'), findsNWidgets(2));
+    expect(find.text('සමාලෝචනය සඳහා'), findsNWidgets(2));
+    expect(find.text('මගේ පැමිණිලි (4)'), findsOneWidget);
     expect(find.text('CMP-2026-025'), findsOneWidget);
     expect(find.text('CMP-2026-018'), findsOneWidget);
     expect(find.text('CMP-2026-008'), findsOneWidget);
@@ -541,7 +1390,7 @@ void main() {
     expect(find.text('CMP-2026-008'), findsOneWidget);
     expect(find.text('CMP-2026-002'), findsOneWidget);
 
-    final fileNewComplaint = find.text('නව පැමිණිල්ලක් ගොනු කරන්න');
+    final fileNewComplaint = find.byKey(const ValueKey('file-new-complaint'));
     await tester.ensureVisible(fileNewComplaint);
     await tester.tap(fileNewComplaint);
     await tester.pumpAndSettle();
@@ -549,7 +1398,9 @@ void main() {
       find.text('පුරවැසි පැමිණිල්ලක් සහ සහන ඉල්ලීමක් ඉදිරිපත් කරන්න'),
       findsOneWidget,
     );
-    await tester.pageBack();
+    final cancelComplaint = find.text('අවලංගු කරන්න').last;
+    await tester.ensureVisible(cancelComplaint);
+    await tester.tap(cancelComplaint);
     await tester.pumpAndSettle();
 
     final submitButton = find.text('පැමිණිල්ලක් ඉදිරිපත් කරන්න').first;

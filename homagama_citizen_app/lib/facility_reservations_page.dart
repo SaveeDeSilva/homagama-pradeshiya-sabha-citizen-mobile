@@ -41,6 +41,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       capacity: 500,
       price: '25,000',
       icon: Icons.apartment_outlined,
+      imageAsset: 'assets/facilities/central_town_hall.png',
     ),
     _FacilityAsset(
       id: 'sports-ground',
@@ -54,6 +55,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       capacity: 2000,
       price: '15,000',
       icon: Icons.sports_cricket_outlined,
+      imageAsset: 'assets/facilities/sports_ground.png',
     ),
     _FacilityAsset(
       id: 'crematorium',
@@ -67,6 +69,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       capacity: 150,
       price: '5,000',
       icon: Icons.local_fire_department_outlined,
+      imageAsset: 'assets/facilities/crematorium.png',
     ),
     _FacilityAsset(
       id: 'water-bowser',
@@ -79,6 +82,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       capacity: 1,
       price: '4,500',
       icon: Icons.local_shipping_outlined,
+      imageAsset: 'assets/facilities/water_bowser.png',
     ),
     _FacilityAsset(
       id: 'avamangala-hall',
@@ -92,6 +96,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       capacity: 200,
       price: '20,000',
       icon: Icons.home_work_outlined,
+      imageAsset: 'assets/facilities/funeral_hall.png',
     ),
     _FacilityAsset(
       id: 'gully-bowser',
@@ -104,6 +109,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       capacity: 1,
       price: '6,000 / Load',
       icon: Icons.local_shipping_outlined,
+      imageAsset: 'assets/facilities/gully_bowser.png',
     ),
   ];
 
@@ -135,6 +141,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
   PlatformFile? _supportingDocument;
   String _searchQuery = '';
   String _sortOrder = 'capacityHigh';
+  bool _hasSelectedSortOrder = false;
   int? _selectedSlot;
   int _wizardStep = 1;
   bool _agreedToTerms = false;
@@ -203,21 +210,24 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
           (normalizedQuery.isEmpty || searchable.contains(normalizedQuery));
     }).toList();
 
-    switch (_sortOrder) {
-      case 'capacityLow':
-        results.sort(
-          (first, second) => first.capacity.compareTo(second.capacity),
-        );
-        break;
-      case 'priceLow':
-        results.sort(
-          (first, second) => _priceValue(first).compareTo(_priceValue(second)),
-        );
-        break;
-      default:
-        results.sort(
-          (first, second) => second.capacity.compareTo(first.capacity),
-        );
+    if (_hasSelectedSortOrder) {
+      switch (_sortOrder) {
+        case 'capacityLow':
+          results.sort(
+            (first, second) => first.capacity.compareTo(second.capacity),
+          );
+          break;
+        case 'priceLow':
+          results.sort(
+            (first, second) =>
+                _priceValue(first).compareTo(_priceValue(second)),
+          );
+          break;
+        default:
+          results.sort(
+            (first, second) => second.capacity.compareTo(first.capacity),
+          );
+      }
     }
     return results;
   }
@@ -385,18 +395,14 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(width: 235, child: _buildFilterPanel()),
-            const SizedBox(width: 20),
+            SizedBox(width: 188, child: _buildFilterPanel()),
+            const SizedBox(width: 22),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildCatalogHeader(),
                   const SizedBox(height: 16),
-                  _buildSearchField(),
-                  const SizedBox(height: 12),
-                  _buildSortAndCount(),
-                  const SizedBox(height: 12),
                   _buildAssetList(),
                 ],
               ),
@@ -408,29 +414,46 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
   }
 
   Widget _buildCatalogHeader() {
-    return Column(
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          _text('Reserve Community Facilities', 'ප්‍රජා පහසුකම් වෙන්කරවා ගන්න'),
-          style: const TextStyle(
-            color: _facilityText,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _text(
+                  'Reserve Community Facilities',
+                  'ප්‍රජා පහසුකම් වෙන්කරවා ගන්න',
+                ),
+                style: const TextStyle(
+                  color: _facilityText,
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                _text(
+                  'Book venues for your next event, sports match, or community gathering.',
+                  'ඔබගේ මීළඟ උත්සවය, ක්‍රීඩා තරගය හෝ ප්‍රජා රැස්වීම සඳහා ස්ථානයක් වෙන්කරවා ගන්න.',
+                ),
+                style: const TextStyle(
+                  color: _facilityGrey,
+                  fontSize: 9,
+                  height: 1.4,
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 5),
+        const SizedBox(width: 8),
         Text(
-          _text(
-            'Book venues for your next event, sports match, or community gathering.',
-            'ඔබගේ මීළඟ උත්සවය, ක්‍රීඩා තරගය හෝ ප්‍රජා රැස්වීම සඳහා ස්ථානයක් වෙන්කරවා ගන්න.',
-          ),
-          style: const TextStyle(
-            color: _facilityGrey,
-            fontSize: 12,
-            height: 1.4,
-          ),
+          _text('Sort by:', 'අනුපිළිවෙළ:'),
+          style: const TextStyle(color: _facilityGrey, fontSize: 9),
         ),
+        const SizedBox(width: 6),
+        _buildSortDropdown(),
       ],
     );
   }
@@ -439,9 +462,15 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
     return TextField(
       controller: _searchController,
       onChanged: (value) => setState(() => _searchQuery = value.trim()),
+      style: const TextStyle(fontSize: 10),
       decoration: InputDecoration(
         hintText: _text('Search facilities...', 'පහසුකම් සොයන්න...'),
-        prefixIcon: const Icon(Icons.search, color: _facilityGrey),
+        hintStyle: const TextStyle(fontSize: 9, color: _facilityGrey),
+        prefixIcon: const Icon(Icons.search, color: _facilityGrey, size: 14),
+        prefixIconConstraints: const BoxConstraints.tightFor(
+          width: 30,
+          height: 30,
+        ),
         suffixIcon: _searchQuery.isEmpty
             ? null
             : IconButton(
@@ -453,7 +482,8 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
               ),
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(vertical: 12),
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(vertical: 6),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(9),
           borderSide: const BorderSide(color: _facilityBorder),
@@ -499,25 +529,43 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
             _text('FILTER ASSETS', 'පහසුකම් පෙරහන'),
             style: const TextStyle(
               color: _facilityText,
-              fontSize: 13,
+              fontSize: 9,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 8),
+          _buildSearchField(),
+          const SizedBox(height: 14),
           Text(
             _text('Category', 'වර්ගය'),
             style: const TextStyle(
               color: _facilityText,
-              fontSize: 12,
+              fontSize: 9,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 5),
           _buildCategoryOptions(),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: _clearFilters,
-            child: Text(_text('Clear All Filters', 'සියලු පෙරහන් ඉවත් කරන්න')),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            height: 26,
+            child: FilledButton(
+              onPressed: _clearFilters,
+              style: FilledButton.styleFrom(
+                backgroundColor: _facilityMaroon,
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5),
+                ),
+              ),
+              child: Text(
+                _text('Clear All Filters', 'සියලු පෙරහන් ඉවත් කරන්න'),
+                style: const TextStyle(fontSize: 9),
+              ),
+            ),
           ),
         ],
       ),
@@ -528,28 +576,53 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
     return Column(
       children: [
         for (final category in _categories)
-          CheckboxListTile(
-            value: _selectedCategories.contains(category.en),
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            activeColor: _facilityMaroon,
-            title: Text(
-              _isSinhala ? category.si : category.en,
-              style: const TextStyle(fontSize: 11, color: _facilityText),
+          SizedBox(
+            height: 18,
+            child: InkWell(
+              onTap: () => _toggleCategory(
+                category.en,
+                !_selectedCategories.contains(category.en),
+              ),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: Checkbox(
+                      value: _selectedCategories.contains(category.en),
+                      onChanged: (selected) =>
+                          _toggleCategory(category.en, selected == true),
+                      activeColor: _facilityMaroon,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                      side: const BorderSide(color: Color(0xFF98A2B3)),
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      _isSinhala ? category.si : category.en,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 9, color: _facilityText),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            onChanged: (selected) {
-              setState(() {
-                if (selected == true) {
-                  _selectedCategories.add(category.en);
-                } else {
-                  _selectedCategories.remove(category.en);
-                }
-              });
-            },
           ),
       ],
     );
+  }
+
+  void _toggleCategory(String category, bool selected) {
+    setState(() {
+      if (selected) {
+        _selectedCategories.add(category);
+      } else {
+        _selectedCategories.remove(category);
+      }
+    });
   }
 
   void _clearFilters() {
@@ -558,6 +631,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       _searchQuery = '';
       _selectedCategories.clear();
       _sortOrder = 'capacityHigh';
+      _hasSelectedSortOrder = false;
     });
   }
 
@@ -582,34 +656,51 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
           style: const TextStyle(color: _facilityGrey, fontSize: 10),
         ),
         const SizedBox(width: 7),
-        DropdownButton<String>(
-          value: _sortOrder,
-          underline: const SizedBox.shrink(),
-          isDense: true,
-          style: const TextStyle(color: _facilityText, fontSize: 10),
-          items: [
-            DropdownMenuItem(
-              value: 'capacityHigh',
-              child: Text(
-                _text('Capacity (High to Low)', 'ධාරිතාව (වැඩි සිට අඩු)'),
-              ),
-            ),
-            DropdownMenuItem(
-              value: 'capacityLow',
-              child: Text(
-                _text('Capacity (Low to High)', 'ධාරිතාව (අඩු සිට වැඩි)'),
-              ),
-            ),
-            DropdownMenuItem(
-              value: 'priceLow',
-              child: Text(_text('Price (Low to High)', 'මිල (අඩු සිට වැඩි)')),
-            ),
-          ],
-          onChanged: (value) {
-            if (value != null) setState(() => _sortOrder = value);
-          },
-        ),
+        _buildSortDropdown(),
       ],
+    );
+  }
+
+  Widget _buildSortDropdown() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFD0D5DD)),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: DropdownButton<String>(
+        value: _sortOrder,
+        underline: const SizedBox.shrink(),
+        isDense: true,
+        style: const TextStyle(color: _facilityText, fontSize: 9),
+        items: [
+          DropdownMenuItem(
+            value: 'capacityHigh',
+            child: Text(
+              _text('Capacity (High to Low)', 'ධාරිතාව (වැඩි සිට අඩු)'),
+            ),
+          ),
+          DropdownMenuItem(
+            value: 'capacityLow',
+            child: Text(
+              _text('Capacity (Low to High)', 'ධාරිතාව (අඩු සිට වැඩි)'),
+            ),
+          ),
+          DropdownMenuItem(
+            value: 'priceLow',
+            child: Text(_text('Price (Low to High)', 'මිල (අඩු සිට වැඩි)')),
+          ),
+        ],
+        onChanged: (value) {
+          if (value != null) {
+            setState(() {
+              _sortOrder = value;
+              _hasSelectedSortOrder = true;
+            });
+          }
+        },
+      ),
     );
   }
 
@@ -645,185 +736,244 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       );
     }
 
-    return Column(
-      children: [
-        for (final asset in assets) ...[
-          _assetCard(asset),
-          const SizedBox(height: 12),
-        ],
-        _suggestFacilityCard(),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth >= 560
+            ? 3
+            : constraints.maxWidth >= 360
+            ? 2
+            : 1;
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: 16,
+            mainAxisSpacing: 16,
+            mainAxisExtent: 285,
+          ),
+          itemCount: assets.length + 1,
+          itemBuilder: (context, index) {
+            if (index == assets.length) return _suggestFacilityCard();
+            return _assetCard(assets[index]);
+          },
+        );
+      },
     );
   }
 
   Widget _assetCard(_FacilityAsset asset) {
     return Container(
-      padding: const EdgeInsets.all(13),
+      key: ValueKey('facility-card-${asset.id}'),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: _facilityBorder),
-        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFF667085)),
+        borderRadius: BorderRadius.circular(8),
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 66,
-            height: 66,
-            decoration: BoxDecoration(
-              color: _facilityMaroon.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(asset.icon, color: _facilityMaroon, size: 29),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          SizedBox(
+            width: double.infinity,
+            height: 126,
+            child: Stack(
+              fit: StackFit.expand,
               children: [
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    _smallTag(
-                      _isSinhala ? asset.categorySi : asset.categoryEn,
-                      _facilityMaroon,
+                Image.asset(asset.imageAsset, fit: BoxFit.cover),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
                     ),
-                    _smallTag(
-                      _text(
-                        '${asset.capacity} Persons',
-                        asset.capacity == 1
-                            ? 'පුද්ගලයෙකු'
-                            : 'පුද්ගලයන් ${asset.capacity}',
-                      ),
-                      _facilityGrey,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 7),
-                Text(
-                  _isSinhala ? asset.nameSi : asset.nameEn,
-                  style: const TextStyle(
-                    color: _facilityText,
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  _isSinhala ? asset.descriptionSi : asset.descriptionEn,
-                  style: const TextStyle(
-                    color: _facilityGrey,
-                    fontSize: 10,
-                    height: 1.4,
-                  ),
-                ),
-                const SizedBox(height: 9),
-                Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 10,
-                  runSpacing: 8,
-                  children: [
-                    Text(
-                      _text(
-                        'Starting at Rs. ${asset.price}',
-                        'රු. ${asset.price} සිට',
-                      ),
+                    child: Text(
+                      (_isSinhala ? asset.categorySi : asset.categoryEn)
+                          .toUpperCase(),
                       style: const TextStyle(
-                        color: _facilityMaroon,
-                        fontSize: 12,
+                        color: _facilityText,
+                        fontSize: 7,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    OutlinedButton(
-                      key: ValueKey('reserve-facility-${asset.id}'),
-                      onPressed: () => _startReservation(asset),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: _facilityMaroon,
-                        side: const BorderSide(color: _facilityMaroon),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 13,
-                          vertical: 8,
-                        ),
-                        minimumSize: Size.zero,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      child: Text(
-                        _text('Reserve Now', 'දැන් වෙන්කරවා ගන්න'),
-                        style: const TextStyle(fontSize: 10),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),
           ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(11),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _isSinhala ? asset.nameSi : asset.nameEn,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: _facilityText,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _isSinhala ? asset.descriptionSi : asset.descriptionEn,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: _facilityGrey,
+                      fontSize: 9,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      const Icon(Icons.person, size: 9, color: _facilityText),
+                      const SizedBox(width: 3),
+                      Text(
+                        _text(
+                          '${asset.capacity} Persons',
+                          asset.capacity == 1
+                              ? 'පුද්ගලයෙකු'
+                              : 'පුද්ගලයන් ${asset.capacity}',
+                        ),
+                        style: const TextStyle(
+                          color: _facilityGrey,
+                          fontSize: 8,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      const Icon(
+                        Icons.payments_outlined,
+                        size: 9,
+                        color: _facilityGrey,
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  const Divider(height: 12, color: Color(0xFFE9EAEC)),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _text('STARTING AT', 'මිල ආරම්භය'),
+                              style: const TextStyle(
+                                color: _facilityGrey,
+                                fontSize: 7,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              _text('Rs. ${asset.price}', 'රු. ${asset.price}'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Color(0xFFB00020),
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      FilledButton(
+                        key: ValueKey('reserve-facility-${asset.id}'),
+                        onPressed: () => _startReservation(asset),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: _facilityMaroon,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          minimumSize: const Size(0, 25),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                        ),
+                        child: Text(
+                          _text('Reserve Now', 'දැන් වෙන්කරවා ගන්න'),
+                          style: const TextStyle(fontSize: 8),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
-      ),
-    );
-  }
-
-  Widget _smallTag(String label, Color color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: color,
-          fontSize: 8,
-          fontWeight: FontWeight.w600,
-        ),
       ),
     );
   }
 
   Widget _suggestFacilityCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: _facilityBorder),
-        borderRadius: BorderRadius.circular(10),
+    return InkWell(
+      onTap: () => _showMessage(
+        'Facility suggestions are not connected yet.',
+        'පහසුකම් යෝජනා කිරීමේ සේවාව තවම සම්බන්ධ කර නැත.',
       ),
-      child: Column(
-        children: [
-          const Icon(Icons.lightbulb_outline, color: _facilityMaroon),
-          const SizedBox(height: 5),
-          Text(
-            _text('Suggest a Facility', 'පහසුකමක් යෝජනා කරන්න'),
-            style: const TextStyle(
-              color: _facilityText,
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFCFCFD),
+          border: Border.all(color: const Color(0xFFD8DDE5)),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF8F9FB),
+                border: Border.all(color: const Color(0xFF98A2B3)),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: const Icon(
+                Icons.add_circle_outline,
+                color: _facilityGrey,
+                size: 18,
+              ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            _text(
-              "Can't find what you're looking for? Let us know about a community asset.",
-              'ඔබට අවශ්‍ය පහසුකම සොයාගත නොහැකිද? අපට ඒ පිළිබඳ දැනුම් දෙන්න.',
+            const SizedBox(height: 12),
+            Text(
+              _text('Suggest a Facility', 'පහසුකමක් යෝජනා කරන්න'),
+              style: const TextStyle(
+                color: _facilityText,
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: _facilityGrey,
-              fontSize: 10,
-              height: 1.4,
+            const SizedBox(height: 4),
+            Text(
+              _text(
+                "Can't find what you're looking for? Let us know about a community asset.",
+                'ඔබට අවශ්‍ය පහසුකම සොයාගත නොහැකිද? අපට ඒ පිළිබඳ දැනුම් දෙන්න.',
+              ),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: _facilityGrey,
+                fontSize: 8,
+                height: 1.4,
+              ),
             ),
-          ),
-          TextButton(
-            onPressed: () => _showMessage(
-              'Facility suggestions are not connected yet.',
-              'පහසුකම් යෝජනා කිරීමේ සේවාව තවම සම්බන්ධ කර නැත.',
-            ),
-            child: Text(_text('Suggest a facility', 'පහසුකමක් යෝජනා කරන්න')),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -1625,6 +1775,7 @@ class _FacilityAsset {
   final int capacity;
   final String price;
   final IconData icon;
+  final String imageAsset;
 
   const _FacilityAsset({
     required this.id,
@@ -1637,5 +1788,6 @@ class _FacilityAsset {
     required this.capacity,
     required this.price,
     required this.icon,
+    required this.imageAsset,
   });
 }

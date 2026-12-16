@@ -2,6 +2,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'main.dart' as portal;
+
 const Color _maroon = Color(0xFF8C1538);
 const Color _background = Color(0xFFF9FAFB);
 const Color _textDark = Color(0xFF1F2937);
@@ -27,7 +29,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
     _ApplicationRecord(
       id: 'APP-2026-042',
       date: 'Jul 14, 2026',
-      titleEn: 'Advertising and Signboard Permit',
+      titleEn: 'Promotional Advertisement Display Permit',
       titleSi: 'ප්‍රචාරක දැන්වීම් සහ ප්‍රදර්ශන පුවරු අවසර පත්‍රය',
       titleTa: 'விளம்பர பலகை காட்சி அனுமதிப்பத்திரம்',
       status: 'IN PROGRESS',
@@ -73,7 +75,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
     _ApplicationRecord(
       id: 'WM-2026-019',
       date: 'Jul 08, 2026',
-      titleEn: 'Commercial and Emergency Waste Removal Permit',
+      titleEn: 'Commercial & Emergency Waste Removal Permit',
       titleSi: 'වාණිජ හා හදිසි කසළ ඉවත් කිරීමේ අවසර පත්‍රය',
       titleTa: 'வர்த்தக மற்றும் அவசர கழிவு அகற்றுதல் அனுமதிப்பத்திரம்',
       status: 'APPROVED',
@@ -117,7 +119,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
     _ApplicationRecord(
       id: 'RE-2026-008',
       date: 'Jun 28, 2026',
-      titleEn: 'Road Excavation Permit for Water Connections',
+      titleEn: 'Road Excavation Permit for Water Pipeline Connection',
       titleSi: 'ජල සම්බන්ධතා සඳහා මාර්ග කැණීම් අවසර පත්‍රය',
       titleTa: 'நீர் இணைப்புக்கான வீதி அகழ்வு அனுமதிப்பத்திரம்',
       status: 'PENDING',
@@ -162,7 +164,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
     _ApplicationRecord(
       id: 'GB-2026-015',
       date: 'Jun 15, 2026',
-      titleEn: 'Gully Bowser Service Request',
+      titleEn: 'Application for Municipal Gully Bowser Service',
       titleSi: 'ගලි බවුසරය ලබා ගැනීමේ ඉල්ලුම්පත්‍රය',
       titleTa: 'கல்லி பௌசர் சேவைக்கான விண்ணப்பம்',
       status: 'APPROVED',
@@ -205,7 +207,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
     _ApplicationRecord(
       id: 'SL-2026-031',
       date: 'May 20, 2026',
-      titleEn: 'Street Line, Non-Vesting and Municipal Certificates',
+      titleEn: 'Street Line, Non-Vesting & Municipal Certificates',
       titleSi: 'වීදි රේඛා, නොපවරා ගැනීමේ සහ නාගරික සහතික',
       titleTa: 'வீதி கோடு மற்றும் பிரதேச சபை சான்றிதழ்கள்',
       status: 'REJECTED',
@@ -350,43 +352,43 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
         ]
       : const [
           _ApplicationItem(
-            title: 'Advertising and Signboard Permit',
-            description: 'Apply for an official permit to display banners, name boards and commercial advertisements within Homagama Pradeshiya Sabha.',
+            title: 'Promotional Advertisement Display Permit',
+            description: 'Apply for official municipal permit to display promotional banners, signboards, hoardings, and commercial advertisements within the Pradeshiya Sabha area.',
             code: 'HO/PS/3/3',
             icon: Icons.campaign_outlined,
             formType: 'advertising',
           ),
           _ApplicationItem(
-            title: 'Commercial and Emergency Waste Removal Permit',
-            description: 'Request scheduled monthly or emergency municipal waste removal for businesses, industries and institutions.',
+            title: 'Commercial & Emergency Waste Removal Permit',
+            description: 'Apply for monthly or emergency municipal solid waste collection and disposal services for enterprises and institutions.',
             code: 'WM-SWM-02',
             icon: Icons.delete_outline,
             formType: 'waste',
           ),
           _ApplicationItem(
-            title: 'Road Excavation Permit for Water Connections',
-            description: 'Request permission to excavate a tar, carpet, concrete or gravel road for a water supply connection.',
+            title: 'Road Excavation Permit for Water Pipeline Connection',
+            description: 'Apply for municipal permission to excavate/cut tar, carpet, concrete, interlocking block, or gravel roads for water supply connection.',
             code: 'HO/PS/3/8/ROAD EXCAVATION',
             icon: Icons.construction_outlined,
             formType: 'road',
           ),
           _ApplicationItem(
-            title: 'Gully Bowser Service Request',
-            description: 'Book the Pradeshiya Sabha gully bowser to empty septic tanks for residential, commercial, industrial or public premises.',
+            title: 'Application for Municipal Gully Bowser Service',
+            description: 'Apply for municipal gully bowser trucks to empty septic tanks and wastewater pits for residential, commercial, industrial, or government premises.',
             code: 'GULLY BOWSER REQUEST',
             icon: Icons.local_shipping_outlined,
             formType: 'gully',
           ),
           _ApplicationItem(
-            title: 'Industry and Business Tax Application - Part A',
-            description: 'Submit Part A of the annual industry and business tax assessment application to the Homagama Pradeshiya Sabha main office.',
+            title: 'Industrial / Trade & Business Tax Application (Part A)',
+            description: 'Submit annual trade and industry license assessment return (Part A) to Homagama Pradeshiya Sabha Head Office.',
             code: 'BUSINESS TAX - PART A',
             icon: Icons.account_balance_outlined,
             formType: 'businessTax',
           ),
           _ApplicationItem(
-            title: 'Street Line, Non-Vesting and Municipal Certificates',
-            description: 'Request street line, building limit, assessment tax payment or municipal public road certificates.',
+            title: 'Street Line, Non-Vesting & Municipal Certificates',
+            description: 'Apply for Street Line & Building Limits, Assessment Tax Payment verification, or Pradeshiya Sabha Public Road Maintenance certificates.',
             code: 'SL-NVC-01',
             icon: Icons.description_outlined,
             formType: 'certificates',
@@ -429,7 +431,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(context),
+            portal.PortalHeader(languageCode: widget.languageCode),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(
@@ -627,6 +629,137 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
           ),
         ),
       ],
+                child: Column(
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 938),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(14, 18, 14, 24),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildTitleAndTabs(),
+                              const SizedBox(height: 4),
+                              const Divider(
+                                height: 1,
+                                color: Color(0xFFE5E7EB),
+                              ),
+                              if (!_showMyApplications) ...[
+                                const SizedBox(height: 24),
+                                Text(
+                                  _isSinhala
+                                      ? 'අයදුම්පත් පෙරහන'
+                                      : 'FILTER APPLICATIONS',
+                                  style: const TextStyle(
+                                    color: _textDark,
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.3,
+                                  ),
+                                ),
+                                const SizedBox(height: 7),
+                                TextField(
+                                  controller: _searchController,
+                                  onChanged: (value) => setState(
+                                    () => _searchQuery = value.trim(),
+                                  ),
+                                  decoration: InputDecoration(
+                                    hintText: _isSinhala
+                                        ? 'අයදුම්පත් සොයන්න...'
+                                        : 'Search applications...',
+                                    suffixIcon: _searchQuery.isEmpty
+                                        ? const Icon(
+                                            Icons.search,
+                                            color: _textGrey,
+                                            size: 18,
+                                          )
+                                        : IconButton(
+                                            onPressed: () {
+                                              _searchController.clear();
+                                              setState(() => _searchQuery = '');
+                                            },
+                                            icon: const Icon(Icons.close),
+                                          ),
+                                    filled: true,
+                                    fillColor: Colors.white,
+                                    isDense: true,
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 10,
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: const BorderSide(
+                                        color: _borderGrey,
+                                      ),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: const BorderSide(
+                                        color: _borderGrey,
+                                      ),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: const BorderSide(
+                                        color: _maroon,
+                                        width: 1,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 22),
+                              ],
+                              if (_showMyApplications)
+                                _buildMyApplications()
+                              else if (_filteredCatalog.isEmpty)
+                                _buildSearchEmptyState()
+                              else
+                                LayoutBuilder(
+                                  builder: (context, constraints) {
+                                    final columns = constraints.maxWidth >= 800
+                                        ? 3
+                                        : constraints.maxWidth >= 550
+                                        ? 2
+                                        : 1;
+                                    return GridView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemCount: _filteredCatalog.length,
+                                      gridDelegate:
+                                          SliverGridDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: columns,
+                                            crossAxisSpacing: 16,
+                                            mainAxisSpacing: 16,
+                                            mainAxisExtent: 230,
+                                          ),
+                                      itemBuilder: (context, index) =>
+                                          _ApplicationCard(
+                                            application:
+                                                _filteredCatalog[index],
+                                            isSinhala: _isSinhala,
+                                            onTap: () => _startApplication(
+                                              _filteredCatalog[index],
+                                            ),
+                                          ),
+                                    );
+                                  },
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    portal.FooterSection(languageCode: widget.languageCode),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -641,6 +774,12 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       'හෝමාගම ප්‍රාදේශීය සභාවේ නිල අයදුම්පත් හා අවසර පත්‍ර මාර්ගගතව ඉදිරිපත් කරන්න හෝ ඉදිරිපත් කළ අයදුම්පත් වල ප්‍රගතිය නිරීක්ෂණය කරන්න.',
       'ஹோமகம பிரதேச சபைக்கு உத்தியோகபூர்வ விண்ணப்பங்கள் மற்றும் அனுமதிப்பத்திரங்களை சமர்ப்பிக்கவும்.',
     );
+    final title = _isSinhala
+        ? 'ඩිජිටල් පුරවැසි අයදුම්පත් හා බලපත්‍ර පැනලය'
+        : 'Digital Citizen Applications & Permits';
+    final description = _isSinhala
+        ? 'හෝමාගම ප්‍රාදේශීය සභාවේ නිල අයදුම්පත් හා අවසර පත්‍ර මාර්ගගතව ඉදිරිපත් කරන්න හෝ ඉදිරිපත් කළ අයදුම්පත් වල ප්‍රගතිය නිරීක්ෂණය කරන්න.'
+        : 'Submit formal applications online or switch to My Applications to view entered details and track live progress stages.';
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -651,16 +790,16 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
               title,
               style: const TextStyle(
                 color: _textDark,
-                fontSize: 25,
+                fontSize: 22,
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 5),
             Text(
               description,
               style: const TextStyle(
                 color: _textGrey,
-                fontSize: 13,
+                fontSize: 12,
                 height: 1.5,
               ),
             ),
@@ -675,6 +814,9 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                 'නව අයදුම්පත් (Permit Catalog)',
                 'விண்ணப்பங்கள்',
               ),
+              label: _isSinhala
+                  ? 'නව අයදුම්පත් (Permit Catalog)'
+                  : 'Apply for Permits',
               selected: !_showMyApplications,
               onTap: () => setState(() => _showMyApplications = false),
             ),
@@ -752,8 +894,59 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
             'உங்கள் சமர்ப்பிக்கப்பட்ட விண்ணப்பங்களை நிர்வகிக்கவும் மற்றும் நிகழ்நேர முன்னேற்றத்தைக் கண்காணிக்கவும்.',
           ),
           style: const TextStyle(color: _textGrey, fontSize: 13, height: 1.5),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 28),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: SizedBox(
+            height: 137,
+            width: double.infinity,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset('assets/pradeshiyasabha.png', fit: BoxFit.cover),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xE6102037), Color(0xCF101B2D)],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(22),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _isSinhala
+                            ? 'පුරවැසි අයදුම්පත් ද්වාරය'
+                            : 'Citizen Application Portal',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        _isSinhala
+                            ? 'ඔබගේ නාගරික බලපත්‍ර වාර්තා කළමනාකරණය කර ප්‍රගතිය නිරීක්ෂණය කරන්න.'
+                            : 'Manage your submitted municipal permit reports and track institutional progress in real-time.',
+                        style: const TextStyle(
+                          color: Color(0xFFE5E7EB),
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
         LayoutBuilder(
           builder: (context, constraints) {
             final cards = [
@@ -765,11 +958,15 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                 ),
                 value: '05',
                 note: '▲ Dynamic tracking enabled',
+                titleColor: _maroon,
+                noteColor: const Color(0xFF10B981),
               ),
               _ApplicationSummaryCard(
                 title: _text('Active', 'පරීක්ෂණ මට්ටමේ (Active)', 'மதிப்பாய்வில்'),
+                title: _isSinhala ? 'පරීක්ෂණ මට්ටමේ' : 'Active',
                 value: '02',
                 note: 'Currently under review',
+                titleColor: const Color(0xFF1D4ED8),
               ),
               _ApplicationSummaryCard(
                 title: _text(
@@ -777,8 +974,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                   'අනුමත කළ බලපත්‍ර',
                   'அங்கீகரிக்கப்பட்டவை',
                 ),
+                title: _isSinhala ? 'අනුමත සහ නිකුත් කළ' : 'Approved & Issued',
                 value: '02',
                 note: '✓ Live permit issuance',
+                titleColor: const Color(0xFF047857),
+                noteColor: const Color(0xFF10B981),
               ),
             ];
             if (constraints.maxWidth >= 700) {
@@ -801,7 +1001,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
             );
           },
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 22),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
@@ -831,16 +1031,18 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                     ),
                   ),
                   SizedBox(
-                    width: 190,
+                    width: 100,
                     child: DropdownButtonFormField<String>(
-                      value: _applicationStatusFilter,
+                      initialValue: _applicationStatusFilter,
                       isDense: true,
                       isExpanded: true,
                       decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: _borderGrey),
+                        ),
                         contentPadding: EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
+                          horizontal: 8,
+                          vertical: 7,
                         ),
                       ),
                       items: [
@@ -848,6 +1050,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                           value: 'ALL',
                           child: Text(
                             _isSinhala ? 'සියලුම තත්ත්වයන්' : 'All Statuses',
+                            style: const TextStyle(fontSize: 9),
                           ),
                         ),
                         for (final status in [
@@ -864,7 +1067,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                     ),
                   ),
                   SizedBox(
-                    width: 230,
+                    width: 170,
                     child: TextField(
                       controller: _searchController,
                       onChanged: (value) =>
@@ -872,8 +1075,23 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                       decoration: InputDecoration(
                         hintText: _text('Search...', 'සොයන්න...', 'தேடு...'),
                         prefixIcon: const Icon(Icons.search),
+                        hintText: _isSinhala
+                            ? 'සොයන්න...'
+                            : 'Search applications...',
+                        suffixIcon: const Icon(
+                          Icons.search,
+                          color: _textGrey,
+                          size: 17,
+                        ),
                         isDense: true,
-                        border: const OutlineInputBorder(),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 8,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(7),
+                          borderSide: const BorderSide(color: _borderGrey),
+                        ),
                       ),
                     ),
                   ),
@@ -891,7 +1109,14 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                         'புதிய விண்ணப்பம்',
                       ),
                     ),
-                    style: FilledButton.styleFrom(backgroundColor: _maroon),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFFA61B23),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      textStyle: const TextStyle(fontSize: 10),
+                    ),
                   ),
                 ],
               ),
@@ -908,7 +1133,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
               else
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    if (constraints.maxWidth < 950) {
+                    if (constraints.maxWidth < 850) {
                       return Column(
                         children: [
                           for (final record in visibleRecords)
@@ -979,6 +1204,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                     return SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: DataTable(
+                        horizontalMargin: 12,
+                        columnSpacing: 14,
+                        headingRowHeight: 34,
+                        dataRowMinHeight: 45,
+                        dataRowMaxHeight: 48,
                         headingRowColor: WidgetStateProperty.all(
                           const Color(0xFFF9FAFB),
                         ),
@@ -995,6 +1225,10 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                           DataColumn(
                             label: Text(_text('Date', 'දිනය', 'திகதி')),
                           ),
+                              (_isSinhala ? 'අයදුම්පත් අංකය' : 'Application ID')
+                                  .toUpperCase(),
+                            ),
+                          ),
                           DataColumn(
                             label: Text(
                               _text(
@@ -1002,14 +1236,33 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                 'අයදුම්පත් වර්ගය / සහතිකය',
                                 'வகை',
                               ),
+                              (_isSinhala
+                                      ? 'දිනය ඉදිරිපත් කළ'
+                                      : 'Date Submitted')
+                                  .toUpperCase(),
+                            ),
+                          ),
+                          DataColumn(
+                            label: Text(
+                              (_isSinhala
+                                      ? 'අයදුම්පත් වර්ගය / සහතිකය'
+                                      : 'Category')
+                                  .toUpperCase(),
                             ),
                           ),
                           DataColumn(
                             label: Text(_text('Status', 'තත්ත්වය', 'நிலை')),
+                            label: Text(
+                              (_isSinhala ? 'තත්ත්වය' : 'Status').toUpperCase(),
+                            ),
                           ),
                           DataColumn(
                             label: Text(
                               _text('Action', 'ක්‍රියාකාරකම', 'செயல்'),
+                            ),
+                            label: Text(
+                              (_isSinhala ? 'ක්‍රියාකාරකම' : 'Action')
+                                  .toUpperCase(),
                             ),
                           ),
                         ],
@@ -1035,7 +1288,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                   ),
                                 ),
                                 DataCell(
-                                  TextButton(
+                                  IconButton(
                                     onPressed: () =>
                                         _showApplicationDetails(record),
                                     child: Text(
@@ -1044,6 +1297,12 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                         'විස්තර පරීක්ෂා කරන්න',
                                         'விவரங்களை காண்க',
                                       ),
+                                    tooltip: _isSinhala
+                                        ? 'විස්තර පරීක්ෂා කරන්න'
+                                        : 'View details',
+                                    icon: const Icon(
+                                      Icons.visibility_outlined,
+                                      size: 16,
                                     ),
                                   ),
                                 ),
@@ -1054,10 +1313,45 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                     );
                   },
                 ),
-              const SizedBox(height: 8),
-              Text(
-                'Showing ${visibleRecords.length} of 5 applications',
-                style: const TextStyle(color: _textGrey, fontSize: 11),
+              const Divider(height: 1, color: Color(0xFFF3F4F6)),
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  children: [
+                    Text(
+                      'Showing ${visibleRecords.length} of 5 applications',
+                      style: const TextStyle(color: _textGrey, fontSize: 9),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: null,
+                      icon: const Icon(Icons.chevron_left, size: 16),
+                    ),
+                    Container(
+                      width: 22,
+                      height: 22,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: _maroon,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: const Text(
+                        '1',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: null,
+                      icon: const Icon(Icons.chevron_right, size: 16),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -2575,36 +2869,54 @@ class _ApplicationSummaryCard extends StatelessWidget {
   final String title;
   final String value;
   final String note;
+  final Color titleColor;
+  final Color noteColor;
 
   const _ApplicationSummaryCard({
     required this.title,
     required this.value,
     required this.note,
+    required this.titleColor,
+    this.noteColor = _textGrey,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(14),
+      constraints: const BoxConstraints(minHeight: 84),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: _borderGrey),
         borderRadius: BorderRadius.circular(11),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(title, style: const TextStyle(color: _textGrey, fontSize: 11)),
-          const SizedBox(height: 4),
+          Text(
+            title.toUpperCase(),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: titleColor,
+              fontSize: 9,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 2),
           Text(
             value,
             style: const TextStyle(
-              color: _textDark,
+              color: Color(0xFF1F2937),
               fontSize: 22,
               fontWeight: FontWeight.w800,
             ),
           ),
-          Text(note, style: const TextStyle(color: _textGrey, fontSize: 9)),
+          Text(
+            note,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: noteColor, fontSize: 8),
+          ),
         ],
       ),
     );
@@ -2682,13 +2994,13 @@ class _ApplicationCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: 38,
-                    height: 38,
+                    width: 34,
+                    height: 34,
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFF1F4),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(9),
                     ),
-                    child: Icon(application.icon, color: _maroon, size: 21),
+                    child: Icon(application.icon, color: _maroon, size: 18),
                   ),
                   const Spacer(),
                   Flexible(
@@ -2731,6 +3043,50 @@ class _ApplicationCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF5E7EC),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          isSinhala
+                              ? application.formType == 'businessTax'
+                                    ? 'වාර්ෂික • නිල ෆෝරමය'
+                                    : application.formType == 'certificates'
+                                    ? 'නිල ෆෝරමය'
+                                    : 'නව • නිල ෆෝරමය'
+                              : application.formType == 'businessTax'
+                              ? 'ANNUAL • OFFICIAL FORM'
+                              : application.formType == 'certificates'
+                              ? 'OFFICIAL FORM'
+                              : 'NEW • OFFICIAL FORM',
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: _maroon,
+                            fontSize: 8,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        application.code,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: _textGrey, fontSize: 8),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
               Text(
                 application.title,
                 maxLines: 2,
@@ -2762,7 +3118,7 @@ class _ApplicationCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        isSinhala ? 'අයදුම්පත අරඹන්න' : 'Start application',
+                        isSinhala ? 'අයදුම්පත අරඹන්න' : 'Apply Online',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -2773,16 +3129,6 @@ class _ApplicationCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        application.code,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(color: _textGrey, fontSize: 9),
-                      ),
-                    ),
-                    const SizedBox(width: 5),
                     const Icon(Icons.arrow_forward, color: _maroon, size: 13),
                   ],
                 ),

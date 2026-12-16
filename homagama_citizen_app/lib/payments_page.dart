@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'main.dart' as portal;
+
 const Color _maroon = Color(0xFF8C1538);
 const Color _background = Color(0xFFF9FAFB);
 const Color _textDark = Color(0xFF1F2937);
@@ -369,22 +371,22 @@ class _PaymentsPageState extends State<PaymentsPage> {
         final cards = [
           _PaymentServiceCard(
             icon: Icons.water_drop_outlined,
-            title: _text('Utility Bills', 'පොදු සේවා බිල්පත්'),
+            title: _text('Utility', 'පොදු සේවා බිල්පත්'),
             description: _text(
-              'Pay water charges, assessment rates and other municipal utility bills.',
+              'Pay water charges, assessment rates, and other recurring municipal utility bills.',
               'ජල ගාස්තු, වරිපනම් බදු සහ අනෙකුත් පොදු සේවා බිල්පත් ගෙවන්න.',
             ),
-            actionLabel: _text('Choose', 'තෝරන්න'),
+            actionLabel: _text('Select', 'තෝරන්න'),
             onTap: () => _selectCategory('utility'),
           ),
           _PaymentServiceCard(
             icon: Icons.description_outlined,
-            title: _text('Other Payments', 'විවිධ ගෙවීම්'),
+            title: _text('Miscellaneous', 'විවිධ ගෙවීම්'),
             description: _text(
-              'Pay for certificates, permits, fines and other municipal charges.',
+              'Settle one-off charges such as certificates, permits, fines, and other municipal fees.',
               'සහතික, බලපත්‍ර, දඩ සහ අනෙකුත් නගර සභා ගාස්තු ගෙවන්න.',
             ),
-            actionLabel: _text('Choose', 'තෝරන්න'),
+            actionLabel: _text('Select', 'තෝරන්න'),
             onTap: () => _selectCategory('other'),
           ),
         ];
@@ -573,44 +575,43 @@ class _PaymentsPageState extends State<PaymentsPage> {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(context),
+            portal.PortalHeader(languageCode: widget.languageCode),
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 24,
-                      ),
+                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 72),
                       child: Center(
                         child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 1000),
+                          constraints: const BoxConstraints(maxWidth: 900),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               if (_selectedCategory == null) ...[
                                 Text(
-                                  _text('Make a Payment', 'ගෙවීමක් කරන්න'),
+                                  _text('Make a payment', 'ගෙවීමක් කරන්න'),
                                   style: const TextStyle(
                                     color: _textDark,
-                                    fontSize: 28,
+                                    fontSize: 22,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
-                                const SizedBox(height: 8),
+                                const SizedBox(height: 5),
                                 Text(
                                   _text(
-                                    'Select a payment category to get started. You can choose a service in the next step.',
+                                    "Choose a payment category to get started. You'll select the specific service to pay for on the next step.",
                                     'ආරම්භ කිරීමට ගෙවීම් කාණ්ඩයක් තෝරන්න. ඊළඟ පියවරේදී ඔබට අදාළ සේවාව තෝරාගත හැක.',
                                   ),
                                   style: const TextStyle(
                                     color: _textGrey,
-                                    fontSize: 14,
+                                    fontSize: 12,
                                     height: 1.5,
                                   ),
                                 ),
-                                const SizedBox(height: 24),
+                                const SizedBox(height: 8),
+                                const Divider(height: 1, color: _borderGrey),
+                                const SizedBox(height: 28),
                                 _buildCategorySelection(),
                               ] else
                                 _buildPaymentFlow(),
@@ -647,154 +648,12 @@ class _PaymentsPageState extends State<PaymentsPage> {
                         ),
                       ),
                     ),
-                    _buildFooter(),
+                    portal.FooterSection(languageCode: widget.languageCode),
                   ],
                 ),
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          color: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            runSpacing: 8,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    'assets/logo.png',
-                    width: 42,
-                    height: 42,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.account_balance,
-                      color: _maroon,
-                      size: 38,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    _isSinhala
-                        ? 'හෝමාගම ප්‍රාදේශීය සභාව'
-                        : 'Homagama Pradeshiya Sabha',
-                    style: const TextStyle(
-                      color: _textDark,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              const Text(
-                '+94 11 285 5230',
-                style: TextStyle(
-                  color: _textGrey,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Container(
-          width: double.infinity,
-          color: _maroon,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          child: Row(
-            children: [
-              IconButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: const Icon(Icons.arrow_back, color: Colors.white),
-                tooltip: _isSinhala
-                    ? 'උපකරණ පුවරුවට ආපසු'
-                    : 'Back to dashboard',
-              ),
-              Expanded(
-                child: Text(
-                  _isSinhala
-                      ? 'හෝමාගම ප්‍රාදේශීය සභාව'
-                      : 'Homagama Pradeshiya Sabha',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const Icon(Icons.verified_user, color: Colors.white, size: 18),
-              const SizedBox(width: 8),
-              Text(
-                _isSinhala ? 'සත්‍යාපිත පුරවැසියා' : 'Verified Citizen',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildFooter() {
-    return Container(
-      width: double.infinity,
-      color: const Color(0xFF18181B),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
-          child: Wrap(
-            spacing: 48,
-            runSpacing: 24,
-            children: [
-              SizedBox(
-                width: 220,
-                child: _FooterColumn(
-                  title: _isSinhala
-                      ? 'සම්බන්ධතා තොරතුරු'
-                      : 'Contact Information',
-                  lines: const [
-                    'හෝමාගම ප්‍රාදේශීය සභාව',
-                    'දුරකථන: +94 11 285 5230',
-                    'Email: homagamapradeshiyasabawa@gmail.com',
-                  ],
-                ),
-              ),
-              SizedBox(
-                width: 180,
-                child: _FooterColumn(
-                  title: _isSinhala ? 'ඉක්මන් සබැඳි' : 'Quick Links',
-                  lines: _isSinhala
-                      ? const ['මුල් පිටුව', 'සේවාවන්', 'අප අමතන්න']
-                      : const ['Home', 'Services', 'Contact Us'],
-                ),
-              ),
-              SizedBox(
-                width: 220,
-                child: _FooterColumn(
-                  title: _isSinhala ? 'වැදගත් සබැඳි' : 'Important Links',
-                  lines: _isSinhala
-                      ? const ['ගෙවීම්', 'අයදුම්පත්', 'පුරවැසි සේවා']
-                      : const ['Payments', 'Applications', 'Citizen Services'],
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -1134,8 +993,8 @@ class _PaymentServiceCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: Container(
           width: double.infinity,
-          constraints: const BoxConstraints(minHeight: 210),
-          padding: const EdgeInsets.all(22),
+          constraints: const BoxConstraints(minHeight: 213),
+          padding: const EdgeInsets.all(28),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: _borderGrey),
@@ -1144,33 +1003,33 @@ class _PaymentServiceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 42,
-                height: 42,
+                width: 34,
+                height: 34,
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8E9EE),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(9),
                 ),
-                child: Icon(icon, color: _maroon, size: 22),
+                child: Icon(icon, color: _maroon, size: 18),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
               Text(
                 title,
                 style: const TextStyle(
                   color: _textDark,
-                  fontSize: 19,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 7),
               Text(
                 description,
                 style: const TextStyle(
                   color: _textGrey,
-                  fontSize: 13,
+                  fontSize: 12,
                   height: 1.5,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -1178,7 +1037,7 @@ class _PaymentServiceCard extends StatelessWidget {
                     actionLabel,
                     style: const TextStyle(
                       color: _maroon,
-                      fontSize: 13,
+                      fontSize: 10,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -1203,8 +1062,8 @@ class _HistoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minHeight: 130),
-      padding: const EdgeInsets.all(20),
+      constraints: const BoxConstraints(minHeight: 108),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
@@ -1220,7 +1079,7 @@ class _HistoryCard extends StatelessWidget {
                 Text(
                   isSinhala
                       ? 'ඔබගේ ගෙවීම් ඉතිහාසය අවශ්‍යද?'
-                      : 'Need your payment history?',
+                      : 'Need a history of your transactions?',
                   style: const TextStyle(
                     color: _textDark,
                     fontSize: 15,
@@ -1229,9 +1088,7 @@ class _HistoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  isSinhala
-                      ? 'ඔබගේ පෙර ගෙවීම් පිළිබඳ විස්තර මෙතැනින් බලන්න.'
-                      : 'View details of your previous payments here.',
+                  isSinhala ? 'ඔබගේ පෙර ගෙවීම් පිළිබඳ විස්තර මෙතැනින් බලන්න.' : 'Access your digital receipts and payment history directly from your citizen dashboard.',
                   style: const TextStyle(
                     color: _textGrey,
                     fontSize: 12,
@@ -1242,14 +1099,23 @@ class _HistoryCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          ElevatedButton(
-            onPressed: onTap,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _maroon,
-              foregroundColor: Colors.white,
-              elevation: 0,
+          SizedBox(
+            width: 74,
+            height: 46,
+            child: ElevatedButton(
+              onPressed: onTap,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF650A1F),
+                foregroundColor: Colors.white,
+                elevation: 0,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+              ),
+              child: Text(
+                isSinhala ? 'ඉතිහාසය බලන්න' : 'View\nHistory',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 10, height: 1.1),
+              ),
             ),
-            child: Text(isSinhala ? 'ඉතිහාසය බලන්න' : 'View History'),
           ),
         ],
       ),
@@ -1265,8 +1131,8 @@ class _HelpCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minHeight: 130),
-      padding: const EdgeInsets.all(18),
+      constraints: const BoxConstraints(minHeight: 108),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: const Color(0xFFFFF1F2),
         borderRadius: BorderRadius.circular(14),
@@ -1276,13 +1142,13 @@ class _HelpCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.help_outline, color: _maroon, size: 20),
-          const SizedBox(height: 10),
+          const Icon(Icons.help_outline, color: _maroon, size: 16),
+          const SizedBox(height: 7),
           Text(
-            isSinhala ? 'උදව් සහ සහාය' : 'Help and Support',
+            isSinhala ? 'උදව් සහ සහාය' : 'Help & Support',
             style: const TextStyle(
               color: _textDark,
-              fontSize: 14,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -1290,48 +1156,11 @@ class _HelpCard extends StatelessWidget {
           Text(
             isSinhala
                 ? 'ගෙවීම් පිළිබඳ විමසීම් සඳහා අප අමතන්න.'
-                : 'Contact us if you need help with a payment.',
-            style: const TextStyle(color: _textGrey, fontSize: 12, height: 1.4),
+                : 'Available 24/7 for payment inquiries.',
+            style: const TextStyle(color: _textGrey, fontSize: 10, height: 1.4),
           ),
         ],
       ),
-    );
-  }
-}
-
-class _FooterColumn extends StatelessWidget {
-  final String title;
-  final List<String> lines;
-
-  const _FooterColumn({required this.title, required this.lines});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 12),
-        for (final line in lines)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              line,
-              style: const TextStyle(
-                color: Color(0xFFD1D5DB),
-                fontSize: 12,
-                height: 1.4,
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

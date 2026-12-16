@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'applications_page.dart';
 import 'appointments_page.dart';
 import 'complaints_page.dart';
+import 'letters_page.dart';
+import 'main.dart' as portal;
 
 const Color maroon = Color(0xFF8C1538);
 const Color pageBackground = Color(0xFFF9FAFB);
@@ -59,17 +60,17 @@ class _ServicesPageState extends State<ServicesPage> {
         }
       : {
           'title': 'Digital Citizen Services',
-          'description': 'Access essential municipal services, track applications and connect with Homagama Pradeshiya Sabha.',
-          'searchLabel': 'Filter services',
-          'searchHint': 'Search services...',
+          'description': 'Access essential municipal services, track applications, and engage with the Homagama community through our unified portal.',
+          'searchLabel': 'Filter assets',
+          'searchHint': 'Search facilities...',
           'noServices': 'No services found',
           'trySearch': 'Try searching with a different keyword.',
-          'complaints': 'Complaints',
-          'complaintsDescription': 'Report issues related to street lights, waste collection, roads, and other municipal services.',
-          'appointments': 'Appointments & Reservations',
-          'appointmentsDescription': 'Schedule appointments with officials and reserve facilities offered by the Pradeshiya Sabha.',
-          'letters': 'Letters',
-          'lettersDescription': 'Apply for character certificates, proof of residence and official documents.',
+          'complaints': 'Citizen Complaints',
+          'complaintsDescription': 'Report local issues, road repairs, street lighting, or waste problems directly to municipal authorities.',
+          'appointments': 'Facility Booking',
+          'appointmentsDescription': 'Reserve public grounds, town halls, sports complexes, and community centers online.',
+          'letters': 'Letter Requests',
+          'lettersDescription': 'Apply for character certificates, residency proofs, valuation reports, and official documents.',
           'services': 'Services',
           'selected': 'selected',
         };
@@ -132,8 +133,7 @@ class _ServicesPageState extends State<ServicesPage> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) =>
-              ApplicationsPage(languageCode: widget.languageCode),
+          builder: (context) => LettersPage(languageCode: widget.languageCode),
         ),
       );
     } else {
@@ -153,134 +153,146 @@ class _ServicesPageState extends State<ServicesPage> {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(context),
+            portal.PortalHeader(languageCode: widget.languageCode),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 28,
-                ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1200),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          copy['title']!,
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF1F2937),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          copy['description']!,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            color: Color(0xFF6B7280),
-                            height: 1.5,
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-                        Text(
-                          copy['searchLabel']!,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF4B5563),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        TextField(
-                          controller: _searchController,
-                          onChanged: (value) {
-                            setState(() {
-                              searchQuery = value.toLowerCase().trim();
-                            });
-                          },
-                          decoration: InputDecoration(
-                            hintText: copy['searchHint'],
-                            prefixIcon: const Icon(
-                              Icons.search,
-                              color: Color(0xFF6B7280),
-                            ),
-                            suffixIcon: searchQuery.isNotEmpty
-                                ? IconButton(
-                                    onPressed: () {
-                                      _searchController.clear();
-                                      setState(() {
-                                        searchQuery = '';
-                                      });
-                                    },
-                                    icon: const Icon(Icons.close),
-                                  )
-                                : null,
-                            filled: true,
-                            fillColor: Colors.white,
-                            contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16,
-                              horizontal: 16,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
+                child: Column(
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 900),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 26, 20, 28),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                copy['title']!,
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF1F2937),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                copy['description']!,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Color(0xFF6B7280),
+                                  height: 1.5,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              const Divider(
+                                height: 1,
                                 color: Color(0xFFE5E7EB),
                               ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: Color(0xFFE5E7EB),
+                              const SizedBox(height: 26),
+                              Text(
+                                copy['searchLabel']!.toUpperCase(),
+                                style: const TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF4B5563),
+                                  letterSpacing: 0.3,
+                                ),
                               ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: maroon,
-                                width: 1.5,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-                        if (filteredServices.isEmpty)
-                          _buildEmptyState()
-                        else
-                          LayoutBuilder(
-                            builder: (context, constraints) {
-                              int columns = 1;
-                              if (constraints.maxWidth >= 900) {
-                                columns = 3;
-                              } else if (constraints.maxWidth >= 600) {
-                                columns = 2;
-                              }
-
-                              return GridView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemCount: filteredServices.length,
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: columns,
-                                      crossAxisSpacing: 18,
-                                      mainAxisSpacing: 18,
-                                      mainAxisExtent: 190,
-                                    ),
-                                itemBuilder: (context, index) {
-                                  return _ServiceCard(
-                                    service: filteredServices[index],
-                                    onTap: () =>
-                                        openService(filteredServices[index]),
-                                  );
+                              const SizedBox(height: 7),
+                              TextField(
+                                controller: _searchController,
+                                onChanged: (value) {
+                                  setState(() {
+                                    searchQuery = value.toLowerCase().trim();
+                                  });
                                 },
-                              );
-                            },
+                                decoration: InputDecoration(
+                                  hintText: copy['searchHint'],
+                                  suffixIcon: searchQuery.isNotEmpty
+                                      ? IconButton(
+                                          onPressed: () {
+                                            _searchController.clear();
+                                            setState(() {
+                                              searchQuery = '';
+                                            });
+                                          },
+                                          icon: const Icon(Icons.close),
+                                        )
+                                      : const Icon(
+                                          Icons.search,
+                                          color: Color(0xFF6B7280),
+                                          size: 18,
+                                        ),
+                                  filled: true,
+                                  fillColor: const Color(0xFFF3F4F6),
+                                  isDense: true,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 10,
+                                    horizontal: 12,
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: BorderSide.none,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: BorderSide.none,
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(
+                                      color: maroon,
+                                      width: 1,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 22),
+                              if (filteredServices.isEmpty)
+                                _buildEmptyState()
+                              else
+                                LayoutBuilder(
+                                  builder: (context, constraints) {
+                                    int columns = 1;
+                                    if (constraints.maxWidth >= 700) {
+                                      columns = 3;
+                                    } else if (constraints.maxWidth >= 500) {
+                                      columns = 2;
+                                    }
+
+                                    return GridView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemCount: filteredServices.length,
+                                      gridDelegate:
+                                          SliverGridDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: columns,
+                                            crossAxisSpacing: 18,
+                                            mainAxisSpacing: 18,
+                                            mainAxisExtent: columns == 3
+                                                ? 140
+                                                : 190,
+                                          ),
+                                      itemBuilder: (context, index) {
+                                        return _ServiceCard(
+                                          service: filteredServices[index],
+                                          compact: columns == 3,
+                                          onTap: () => openService(
+                                            filteredServices[index],
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  },
+                                ),
+                            ],
                           ),
-                      ],
+                        ),
+                      ),
                     ),
-                  ),
+                    portal.FooterSection(languageCode: widget.languageCode),
+                  ],
                 ),
               ),
             ),
@@ -290,6 +302,7 @@ class _ServicesPageState extends State<ServicesPage> {
     );
   }
 
+<<<<<<< HEAD
   Widget _buildHeader(BuildContext context) {
     return Column(
       children: [
@@ -380,6 +393,8 @@ class _ServicesPageState extends State<ServicesPage> {
     );
   }
 
+=======
+>>>>>>> 810715d (Modified)
   Widget _buildEmptyState() {
     return Container(
       width: double.infinity,
@@ -411,9 +426,14 @@ class _ServicesPageState extends State<ServicesPage> {
 
 class _ServiceCard extends StatelessWidget {
   final Map<String, dynamic> service;
+  final bool compact;
   final VoidCallback onTap;
 
-  const _ServiceCard({required this.service, required this.onTap});
+  const _ServiceCard({
+    required this.service,
+    required this.onTap,
+    this.compact = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -421,7 +441,7 @@ class _ServiceCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(22),
+        padding: EdgeInsets.all(compact ? 18 : 22),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
@@ -438,29 +458,33 @@ class _ServiceCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 48,
-              height: 48,
+              width: compact ? 34 : 48,
+              height: compact ? 34 : 48,
               decoration: BoxDecoration(
                 color: const Color(0xFFF8E9EE),
                 borderRadius: BorderRadius.circular(11),
               ),
-              child: Icon(service['icon'] as IconData, color: maroon, size: 25),
+              child: Icon(
+                service['icon'] as IconData,
+                color: maroon,
+                size: compact ? 18 : 25,
+              ),
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: compact ? 16 : 18),
             Text(
               service['title'] as String,
-              style: const TextStyle(
-                fontSize: 17,
+              style: TextStyle(
+                fontSize: compact ? 13 : 17,
                 fontWeight: FontWeight.bold,
                 color: Color(0xFF1F2937),
               ),
             ),
-            const SizedBox(height: 9),
+            SizedBox(height: compact ? 5 : 9),
             Expanded(
               child: Text(
                 service['description'] as String,
-                style: const TextStyle(
-                  fontSize: 13,
+                style: TextStyle(
+                  fontSize: compact ? 10 : 13,
                   color: Color(0xFF6B7280),
                   height: 1.5,
                 ),

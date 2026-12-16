@@ -2,6 +2,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'main.dart' as portal;
+
 const Color complaintMaroon = Color(0xFF8C1538);
 const Color complaintBackground = Color(0xFFF8F7FA);
 const Color complaintText = Color(0xFF111827);
@@ -24,6 +26,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
   String selectedStatus = 'All Status';
   String selectedCategory = 'All Categories';
   String _selectedTab = 'overview';
+  String _complaintReturnTab = 'overview';
   bool get _isSinhala => widget.languageCode == 'si';
 
   String _text(String english, String sinhala) =>
@@ -116,6 +119,8 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
       'descriptionSi': 'මධ්‍යම හන්දිය අසල විශාල මාර්ග වළක් නිසා වාහන තදබදය සහ ආරක්ෂක ගැටලු ඇති විය.',
       'location': 'Galwila Junction, Homagama',
       'locationSi': 'ගල්විල හන්දිය, හෝමාගම',
+      'applicantName': 'M. Fernando',
+      'contactMobile': '075 444 3322',
       'statusNote': 'Resolved and validated by the Zonal Redressal Officer.',
       'statusNoteSi': 'කලාපීය සහන නිලධාරියා විසින් විසඳා තහවුරු කර ඇත.',
     },
@@ -132,6 +137,8 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
       'descriptionSi': 'සති අන්තයේ සිට වීදි පහන් තුනක් ක්‍රියා නොකිරීමෙන් ආරක්ෂක ගැටලුවක් ඇති විය.',
       'location': 'Station Rd, Homagama',
       'locationSi': 'ස්ටේෂන් මාර්ගය, හෝමාගම',
+      'applicantName': 'K. Premadasa',
+      'contactMobile': '072 111 2233',
       'statusNote': 'Resolved and validated by the Zonal Redressal Officer.',
       'statusNoteSi': 'කලාපීය සහන නිලධාරියා විසින් විසඳා තහවුරු කර ඇත.',
     },
@@ -231,15 +238,16 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
   }
 
   void _selectTab(String tab) {
-    setState(() => _selectedTab = tab);
     if (tab == 'submit') {
       openComplaintForm();
       return;
     }
 
+    setState(() => _selectedTab = tab);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_pageScrollController.hasClients) return;
-      if (tab == 'overview') {
+      if (tab == 'overview' || tab == 'my') {
         _pageScrollController.animateTo(
           0,
           duration: const Duration(milliseconds: 250),
@@ -280,34 +288,41 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
   }
 
   void openComplaintForm() {
-    Navigator.of(context)
-        .push<void>(
-          MaterialPageRoute(
-            builder: (formContext) => ComplaintForm(
-              languageCode: widget.languageCode,
-              onSubmit: (complaint) {
-                setState(() {
-                  complaints.insert(0, complaint);
-                });
-                Navigator.of(formContext).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      _text(
-                        'Your complaint has been submitted.',
-                        'ඔබගේ පැමිණිල්ල ඉදිරිපත් කර ඇත.',
-                      ),
-                    ),
-                    backgroundColor: Colors.green,
-                  ),
-                );
-              },
-            ),
+    if (_selectedTab != 'submit') _complaintReturnTab = _selectedTab;
+    setState(() => _selectedTab = 'submit');
+    _scrollToTop();
+  }
+
+  void _closeComplaintForm() {
+    setState(() => _selectedTab = _complaintReturnTab);
+    _scrollToTop();
+  }
+
+  void _submitComplaint(Map<String, dynamic> complaint) {
+    setState(() {
+      complaints.insert(0, complaint);
+      selectedStatus = 'All Status';
+      _selectedTab = 'my';
+    });
+    _scrollToTop();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          _text(
+            'Your complaint has been submitted.',
+            'ඔබගේ පැමිණිල්ල ඉදිරිපත් කර ඇත.',
           ),
-        )
-        .then((_) {
-          if (mounted) setState(() => _selectedTab = 'overview');
-        });
+        ),
+        backgroundColor: Colors.green,
+      ),
+    );
+  }
+
+  void _scrollToTop() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_pageScrollController.hasClients) return;
+      _pageScrollController.jumpTo(0);
+    });
   }
 
   void openComplaintDetails(Map<String, dynamic> complaint) {
@@ -892,8 +907,1020 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
     );
   }
 
+  Widget _buildPortalOverview() {
+    return Scaffold(
+      backgroundColor: complaintBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            portal.PortalHeader(languageCode: widget.languageCode),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 820),
+                child: _buildPageTabs(),
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                controller: _pageScrollController,
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+                child: Column(
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 820),
+                        child: _buildPortalOverviewContent(),
+                      ),
+                    ),
+                    const SizedBox(height: 26),
+                    portal.FooterSection(languageCode: widget.languageCode),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPortalOverviewContent() {
+    final quickCards = [
+      _quickServiceCard(
+        icon: Icons.warning_amber_rounded,
+        iconColor: Colors.white,
+        iconBackgroundColor: const Color(0xFFB00020),
+        title: _text('Report an Issue', 'ගැටලුවක් වාර්තා කරන්න'),
+        description: _text(
+          'Submit problems regarding water, waste, roads, or street lights.',
+          'ජලය, කසළ, මාර්ග හෝ වීදි පහන් සම්බන්ධ ගැටලු වාර්තා කරන්න.',
+        ),
+        headerActionLabel: _text('Report Online', 'මාර්ගගතව වාර්තා කරන්න'),
+        onHeaderAction: openComplaintForm,
+        actionLabel: _text('Get Started →', 'ආරම්භ කරන්න →'),
+        onAction: openComplaintForm,
+      ),
+      _quickServiceCard(
+        icon: Icons.apartment_outlined,
+        iconColor: const Color(0xFF475569),
+        iconBackgroundColor: const Color(0xFFF1F2F4),
+        title: _text('Public Works & Waste', 'පොදු වැඩ සහ කසළ'),
+        description: _text(
+          'Emergency drainage clearing, road repairs, and garbage dispatch.',
+          'හදිසි ජලාපවහන පිරිසිදු කිරීම, මාර්ග අලුත්වැඩියාව සහ කසළ එකතු කිරීම.',
+        ),
+        actionLabel: _text('Lodge Request →', 'ඉල්ලීමක් ඉදිරිපත් කරන්න →'),
+        onAction: openComplaintForm,
+      ),
+      _quickServiceCard(
+        icon: Icons.assignment_outlined,
+        iconColor: const Color(0xFFF59E0B),
+        iconBackgroundColor: const Color(0xFFFFFBEB),
+        title: _text('My Complaints', 'මගේ පැමිණිලි'),
+        description: _text(
+          'Track status and field inspector remediation reports.',
+          'පැමිණිලිවල තත්ත්වය සහ ක්ෂේත්‍ර පරීක්ෂණ ප්‍රගතිය අනුගමනය කරන්න.',
+        ),
+        actionLabel: _text('View Complaints →', 'පැමිණිලි බලන්න →'),
+        onAction: () => _selectTab('my'),
+      ),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(9),
+          child: SizedBox(
+            width: double.infinity,
+            height: 182,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset('assets/hero.png', fit: BoxFit.cover),
+                Container(color: Colors.black.withValues(alpha: 0.55)),
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 15,
+                  child: Text(
+                    _text(
+                      'Citizen Complaints & Civic Redressal',
+                      'පුරවැසි පැමිණිලි සහ මහජන සහන',
+                    ),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 22),
+        Text(
+          _text('Quick Services', 'ඉක්මන් සේවා'),
+          style: const TextStyle(
+            color: complaintText,
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth >= 760) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var index = 0; index < quickCards.length; index++)
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          right: index == quickCards.length - 1 ? 0 : 16,
+                        ),
+                        child: quickCards[index],
+                      ),
+                    ),
+                ],
+              );
+            }
+            return Column(
+              children: [
+                for (var index = 0; index < quickCards.length; index++) ...[
+                  quickCards[index],
+                  if (index != quickCards.length - 1)
+                    const SizedBox(height: 12),
+                ],
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 22),
+        _buildActiveComplaints(),
+      ],
+    );
+  }
+
+  Widget _buildActiveComplaints() {
+    final activeComplaints = complaints
+        .where(
+          (complaint) =>
+              complaint['status'] == 'PENDING' ||
+              complaint['status'] == 'IN PROGRESS',
+        )
+        .toList();
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFE9EAEC)),
+        borderRadius: BorderRadius.circular(9),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  _text(
+                    'Active Complaints & Inquiries',
+                    'ක්‍රියාත්මක පැමිණිලි සහ විමසීම්',
+                  ),
+                  style: const TextStyle(
+                    color: complaintText,
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () => _selectTab('my'),
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(
+                  _text('VIEW ALL', 'සියල්ල බලන්න'),
+                  style: const TextStyle(
+                    color: complaintGrey,
+                    fontSize: 8,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final cards = activeComplaints.map(_activeComplaintCard).toList();
+              if (constraints.maxWidth >= 560) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var index = 0; index < cards.length; index++)
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            right: index == cards.length - 1 ? 0 : 16,
+                          ),
+                          child: cards[index],
+                        ),
+                      ),
+                  ],
+                );
+              }
+              return Column(
+                children: [
+                  for (var index = 0; index < cards.length; index++) ...[
+                    cards[index],
+                    if (index != cards.length - 1) const SizedBox(height: 10),
+                  ],
+                ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _activeComplaintCard(Map<String, dynamic> complaint) {
+    final status = complaint['status'].toString();
+    final color = statusColor(status);
+    final category = _complaintValue(complaint, 'category');
+    final shortCategory = category.startsWith('Building Maintenance')
+        ? _text('Building Maintenance', 'ගොඩනැගිලි නඩත්තුව')
+        : category.startsWith('Waste Collection')
+        ? _text('Waste Collection', 'කසළ එකතු කිරීම')
+        : category;
+    final icon = status == 'IN PROGRESS'
+        ? Icons.local_shipping_outlined
+        : Icons.construction_outlined;
+
+    return InkWell(
+      onTap: () => openComplaintDetails(complaint),
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 86),
+        padding: const EdgeInsets.all(11),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: const Color(0xFF667085)),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Icon(icon, size: 18, color: color),
+            ),
+            const SizedBox(width: 9),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _complaintValue(complaint, 'title'),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: complaintText,
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.08),
+                          border: Border.all(
+                            color: color.withValues(alpha: 0.35),
+                          ),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          status,
+                          style: TextStyle(
+                            color: color,
+                            fontSize: 7,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    '${_complaintValue(complaint, 'date')} • $shortCategory',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: complaintGrey, fontSize: 8),
+                  ),
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.location_on,
+                        size: 9,
+                        color: complaintMaroon,
+                      ),
+                      const SizedBox(width: 3),
+                      Expanded(
+                        child: Text(
+                          _complaintValue(complaint, 'location'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: complaintGrey,
+                            fontSize: 8,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPortalMyComplaints() {
+    return Scaffold(
+      backgroundColor: complaintBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            portal.PortalHeader(languageCode: widget.languageCode),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 820),
+                child: _buildPageTabs(),
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                controller: _pageScrollController,
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+                child: Column(
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 820),
+                        child: _buildMyComplaintsContent(),
+                      ),
+                    ),
+                    const SizedBox(height: 26),
+                    portal.FooterSection(languageCode: widget.languageCode),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPortalSubmitComplaint() {
+    return Scaffold(
+      backgroundColor: complaintBackground,
+      body: SafeArea(
+        child: Column(
+          children: [
+            portal.PortalHeader(languageCode: widget.languageCode),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 820),
+                child: _buildPageTabs(),
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                controller: _pageScrollController,
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+                child: Column(
+                  children: [
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 820),
+                        child: ComplaintForm(
+                          languageCode: widget.languageCode,
+                          onSubmit: _submitComplaint,
+                          onCancel: _closeComplaintForm,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 26),
+                    portal.FooterSection(languageCode: widget.languageCode),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMyComplaintsContent() {
+    final stats = [
+      (
+        value: complaints.length.toString(),
+        label: _text('TOTAL COMPLAINTS', 'මුළු පැමිණිලි'),
+        color: complaintText,
+      ),
+      (
+        value: complaints
+            .where((complaint) => complaint['status'] == 'PENDING')
+            .length
+            .toString(),
+        label: _text('PENDING REVIEW', 'සමාලෝචනය සඳහා'),
+        color: const Color(0xFFD97706),
+      ),
+      (
+        value: complaints
+            .where((complaint) => complaint['status'] == 'IN PROGRESS')
+            .length
+            .toString(),
+        label: _text('UNDER REMEDIATION', 'පිළියම් යොදමින්'),
+        color: const Color(0xFF1D4ED8),
+      ),
+      (
+        value: complaints
+            .where((complaint) => complaint['status'] == 'RESOLVED')
+            .length
+            .toString(),
+        label: _text('RESOLVED & CLOSED', 'විසඳා වසා ඇත'),
+        color: const Color(0xFF047857),
+      ),
+    ];
+
+    return Column(
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 600 ? 4 : 2;
+            final gap = 10.0;
+            final width =
+                (constraints.maxWidth - gap * (columns - 1)) / columns;
+            return Wrap(
+              spacing: gap,
+              runSpacing: 10,
+              children: [
+                for (final stat in stats)
+                  SizedBox(width: width, child: _complaintStatCard(stat)),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 16),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 638),
+            child: _buildRegisteredComplaints(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _complaintStatCard(({String value, String label, Color color}) stat) {
+    return Container(
+      height: 61,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFE1E5EA)),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            stat.value,
+            style: TextStyle(
+              color: stat.color,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              height: 1.1,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            stat.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: complaintGrey,
+              fontSize: 8,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.2,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRegisteredComplaints() {
+    final items = filteredComplaints;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFE1E5EA)),
+        borderRadius: BorderRadius.circular(9),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x08000000),
+            blurRadius: 3,
+            offset: Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final title = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _text(
+                      'Registered Citizen Complaints',
+                      'ලියාපදිංචි පුරවැසි පැමිණිලි',
+                    ),
+                    style: const TextStyle(
+                      color: complaintText,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    _text(
+                      'Monitor live zonal inspector assignments, remediation milestones, and download official tracking slips.',
+                      'කලාපීය පරීක්ෂක පැවරුම් සහ පිළියම් ප්‍රගතිය අධීක්ෂණය කර නිල ලුහුබැඳීමේ පත්‍ර බාගන්න.',
+                    ),
+                    style: const TextStyle(
+                      color: complaintGrey,
+                      fontSize: 9,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              );
+              final fileButton = ElevatedButton.icon(
+                key: const ValueKey('file-new-complaint'),
+                onPressed: openComplaintForm,
+                icon: const Icon(Icons.add, size: 13),
+                label: Text(_text('File New Complaint', 'නව පැමිණිල්ලක්')),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: complaintMaroon,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 11,
+                    vertical: 9,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  textStyle: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+              );
+              if (constraints.maxWidth >= 480) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(child: title),
+                    const SizedBox(width: 8),
+                    fileButton,
+                  ],
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [title, const SizedBox(height: 10), fileButton],
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          const Divider(height: 1, color: Color(0xFF64748B)),
+          const SizedBox(height: 12),
+          _buildMyComplaintFilters(),
+          const SizedBox(height: 10),
+          TextField(
+            key: const ValueKey('complaint-search'),
+            controller: _searchController,
+            onChanged: (_) => setState(() {}),
+            style: const TextStyle(fontSize: 10),
+            decoration: InputDecoration(
+              hintText: _text(
+                'Search complaints by description, location, or reference ID...',
+                'විස්තරය, ස්ථානය හෝ යොමු අංකයෙන් පැමිණිලි සොයන්න...',
+              ),
+              hintStyle: const TextStyle(color: Color(0xFF98A2B3), fontSize: 9),
+              prefixIcon: const Icon(
+                Icons.search,
+                size: 15,
+                color: Color(0xFF98A2B3),
+              ),
+              prefixIconConstraints: const BoxConstraints(
+                minWidth: 34,
+                minHeight: 34,
+              ),
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 9,
+              ),
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: Color(0xFFE1E5EA)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: Color(0xFFE1E5EA)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: complaintMaroon),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          if (items.isEmpty)
+            _buildNoComplaintsFound()
+          else
+            ...items.map(_registeredComplaintCard),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMyComplaintFilters() {
+    final filters = Wrap(
+      spacing: 5,
+      runSpacing: 5,
+      children: [
+        _statusFilterChip('All Status', _text('All', 'සියල්ල')),
+        _statusFilterChip('PENDING', _text('Pending Review', 'සමාලෝචනය සඳහා')),
+        _statusFilterChip('IN PROGRESS', _text('In Progress', 'ක්‍රියාත්මකයි')),
+        _statusFilterChip('RESOLVED', _text('Resolved', 'විසඳා ඇත')),
+      ],
+    );
+    final category = DropdownButtonFormField<String>(
+      key: const ValueKey('complaint-category-filter'),
+      initialValue: selectedCategory,
+      isExpanded: true,
+      iconSize: 14,
+      style: const TextStyle(color: complaintText, fontSize: 9),
+      decoration: InputDecoration(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+        isDense: true,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6),
+          borderSide: const BorderSide(color: Color(0xFFE1E5EA)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6),
+          borderSide: const BorderSide(color: complaintMaroon),
+        ),
+      ),
+      items:
+          [
+                'All Categories',
+                'Building Maintenance',
+                'Waste Collection',
+                'Road Damage',
+                'Street Lighting',
+                'Water Supply',
+              ]
+              .map(
+                (category) => DropdownMenuItem(
+                  value: category,
+                  child: Text(
+                    _categoryLabelForFilter(category),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              )
+              .toList(),
+      onChanged: (value) {
+        if (value == null) return;
+        setState(() => selectedCategory = value);
+      },
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= 560) {
+          return Row(
+            children: [
+              Expanded(child: filters),
+              const SizedBox(width: 8),
+              SizedBox(width: 132, child: category),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            filters,
+            const SizedBox(height: 8),
+            SizedBox(width: double.infinity, child: category),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildNoComplaintsFound() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 28),
+      child: Center(
+        child: Text(
+          _text(
+            'No complaints found. Try changing your search or filters.',
+            'පැමිණිලි හමු නොවීය. සෙවුම හෝ පෙරහන් වෙනස් කර බලන්න.',
+          ),
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: complaintGrey, fontSize: 11),
+        ),
+      ),
+    );
+  }
+
+  Widget _registeredComplaintCard(Map<String, dynamic> complaint) {
+    final status = complaint['status'].toString();
+    final color = statusColor(status);
+    final category = _categoryLabelForFilter(
+      _categoryFilterValue(complaint['category'].toString()),
+    );
+    final icon = switch (complaint['category']) {
+      final String value when value.startsWith('Building') =>
+        Icons.construction_outlined,
+      final String value when value.startsWith('Waste') =>
+        Icons.local_shipping_outlined,
+      final String value when value.startsWith('Road') =>
+        Icons.warning_amber_rounded,
+      final String value when value.startsWith('Street') =>
+        Icons.lightbulb_outline,
+      _ => Icons.water_drop_outlined,
+    };
+
+    return Container(
+      key: ValueKey('registered-complaint-${complaint['id']}'),
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFE1E5EA)),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            decoration: const BoxDecoration(
+              color: Color(0xFFF9FAFB),
+              border: Border(bottom: BorderSide(color: Color(0xFF98A2B3))),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(7)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF1F2),
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                  child: Text(
+                    complaint['id'].toString(),
+                    style: const TextStyle(
+                      color: complaintMaroon,
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 7),
+                Expanded(
+                  child: Text(
+                    '• $category',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: complaintText,
+                      fontSize: 8,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.06),
+                    border: Border.all(color: color.withValues(alpha: 0.35)),
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                  child: Text(
+                    status,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: 7,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.08),
+                    border: Border.all(color: color.withValues(alpha: 0.25)),
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                  child: Icon(icon, size: 18, color: color),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _complaintValue(complaint, 'title'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: complaintText,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        _complaintValue(complaint, 'description'),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: complaintGrey,
+                          fontSize: 8,
+                          height: 1.35,
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 4,
+                        children: [
+                          _complaintMetadata(
+                            Icons.location_on,
+                            _complaintValue(complaint, 'location'),
+                          ),
+                          _complaintMetadata(
+                            Icons.calendar_month,
+                            _complaintValue(complaint, 'date'),
+                          ),
+                          if (complaint['applicantName'] != null)
+                            _complaintMetadata(
+                              Icons.person,
+                              '${_complaintValue(complaint, 'applicantName')} (${complaint['contactMobile']})',
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton.icon(
+                  onPressed: () => openComplaintDetails(complaint),
+                  icon: const Icon(Icons.remove_red_eye_outlined, size: 11),
+                  label: Text(_text('Details', 'විස්තර')),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: complaintText,
+                    side: const BorderSide(color: Color(0xFFD0D5DD)),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 6,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    textStyle: const TextStyle(fontSize: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.055),
+              border: Border(
+                top: BorderSide(color: color.withValues(alpha: 0.2)),
+              ),
+              borderRadius: const BorderRadius.vertical(
+                bottom: Radius.circular(7),
+              ),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  status == 'RESOLVED'
+                      ? Icons.check
+                      : status == 'IN PROGRESS'
+                      ? Icons.settings_outlined
+                      : Icons.hourglass_bottom,
+                  size: 10,
+                  color: color,
+                ),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Text(
+                    _complaintValue(complaint, 'statusNote'),
+                    style: TextStyle(color: color, fontSize: 8, height: 1.3),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _complaintMetadata(IconData icon, String text) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 9, color: complaintGrey),
+        const SizedBox(width: 3),
+        Text(text, style: const TextStyle(color: complaintGrey, fontSize: 7)),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_selectedTab == 'overview') return _buildPortalOverview();
+    if (_selectedTab == 'my') return _buildPortalMyComplaints();
+    if (_selectedTab == 'submit') return _buildPortalSubmitComplaint();
+
     final items = filteredComplaints;
 
     return Scaffold(
@@ -1242,13 +2269,15 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
     required VoidCallback onAction,
     String? headerActionLabel,
     VoidCallback? onHeaderAction,
+    Color? iconColor,
+    Color? iconBackgroundColor,
   }) {
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE1E4E8)),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFF64748B)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1256,12 +2285,18 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(9),
+                padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: complaintMaroon.withValues(alpha: 0.1),
+                  color:
+                      iconBackgroundColor ??
+                      complaintMaroon.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(icon, color: complaintMaroon, size: 20),
+                child: Icon(
+                  icon,
+                  color: iconColor ?? complaintMaroon,
+                  size: 18,
+                ),
               ),
               if (headerActionLabel != null)
                 Expanded(
@@ -1269,10 +2304,15 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: onHeaderAction,
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
                       child: Text(
                         headerActionLabel,
                         textAlign: TextAlign.right,
-                        style: const TextStyle(fontSize: 11),
+                        style: const TextStyle(fontSize: 9),
                       ),
                     ),
                   ),
@@ -1284,7 +2324,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
             title,
             style: const TextStyle(
               color: complaintText,
-              fontSize: 15,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -1300,10 +2340,16 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
           const SizedBox(height: 6),
           TextButton(
             onPressed: onAction,
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
             child: Text(
               actionLabel,
               style: const TextStyle(
                 color: complaintMaroon,
+                fontSize: 9,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -1330,8 +2376,11 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
     ];
 
     return Container(
-      color: Colors.white,
       height: 54,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+      ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
@@ -1341,7 +2390,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
               onTap: () => _selectTab(tab.key),
               child: Container(
                 height: 54,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 15),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   border: Border(
@@ -1352,11 +2401,11 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
                   ),
                 ),
                 child: Text(
-                  tab.label,
+                  _isSinhala ? tab.label : tab.label.toUpperCase(),
                   style: TextStyle(
                     color: isSelected ? complaintMaroon : complaintGrey,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    fontSize: 13,
+                    fontSize: 9,
                   ),
                 ),
               ),
@@ -1376,13 +2425,17 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
       label: Text(label),
       selected: selected,
       showCheckmark: false,
+      visualDensity: VisualDensity.compact,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
+      labelPadding: const EdgeInsets.symmetric(horizontal: 3),
       onSelected: (value) {
         if (!value) return;
         setState(() => selectedStatus = status);
       },
       labelStyle: TextStyle(
         color: selected ? Colors.white : complaintText,
-        fontSize: 12,
+        fontSize: 9,
         fontWeight: FontWeight.w600,
       ),
       selectedColor: complaintMaroon,
@@ -1535,11 +2588,13 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
 
 class ComplaintForm extends StatefulWidget {
   final Function(Map<String, dynamic>) onSubmit;
+  final VoidCallback onCancel;
   final String languageCode;
 
   const ComplaintForm({
     super.key,
     required this.onSubmit,
+    required this.onCancel,
     this.languageCode = 'en',
   });
 
@@ -1683,7 +2738,7 @@ class _ComplaintFormState extends State<ComplaintForm> {
     int maxLines = 1,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 15),
+      padding: const EdgeInsets.only(bottom: 9),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1701,13 +2756,15 @@ class _ComplaintFormState extends State<ComplaintForm> {
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               color: complaintText,
+              fontSize: 9,
             ),
           ),
-          const SizedBox(height: 7),
+          const SizedBox(height: 5),
           TextFormField(
             controller: controller,
             keyboardType: keyboardType,
             maxLines: maxLines,
+            style: const TextStyle(fontSize: 10, color: complaintText),
             validator: isRequired
                 ? (value) {
                     if (value == null || value.trim().isEmpty) {
@@ -1721,11 +2778,21 @@ class _ComplaintFormState extends State<ComplaintForm> {
                 : null,
             decoration: InputDecoration(
               hintText: hint,
+              hintStyle: const TextStyle(color: complaintGrey, fontSize: 9),
               filled: true,
               fillColor: complaintBackground,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(9),
-                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.circular(6),
+                borderSide: const BorderSide(color: Color(0xFFE1E5EA)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: const BorderSide(color: Color(0xFFE1E5EA)),
+              ),
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 9,
+                vertical: 8,
               ),
             ),
           ),
@@ -1740,11 +2807,11 @@ class _ComplaintFormState extends State<ComplaintForm> {
     required List<Widget> children,
   }) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: const Color(0xFFFCFCFD),
         border: Border.all(color: const Color(0xFFE7E9ED)),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1758,7 +2825,7 @@ class _ComplaintFormState extends State<ComplaintForm> {
                   title.toUpperCase(),
                   style: const TextStyle(
                     color: complaintText,
-                    fontSize: 12,
+                    fontSize: 9,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.3,
                   ),
@@ -1766,7 +2833,7 @@ class _ComplaintFormState extends State<ComplaintForm> {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           ...children,
         ],
       ),
@@ -1787,47 +2854,39 @@ class _ComplaintFormState extends State<ComplaintForm> {
 
     return InkWell(
       onTap: () => _pickEvidence(isPhoto: isPhoto),
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(7),
       child: Container(
-        constraints: const BoxConstraints(minHeight: 82),
-        padding: const EdgeInsets.all(12),
+        constraints: const BoxConstraints(minHeight: 68),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         decoration: BoxDecoration(
           color: Colors.white,
           border: Border.all(color: const Color(0xFFD4D9E1)),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(7),
         ),
-        child: Row(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
               isPhoto ? Icons.camera_alt_outlined : Icons.description_outlined,
-              color: complaintMaroon,
+              color: complaintText,
+              size: 15,
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    file?.name ?? title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: complaintText,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    file == null ? subtitle : '${(size ?? 0) ~/ 1024} KB',
-                    style: const TextStyle(color: complaintGrey, fontSize: 11),
-                  ),
-                ],
+            const SizedBox(height: 4),
+            Text(
+              file?.name ?? title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: complaintText,
+                fontSize: 8,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            const SizedBox(width: 6),
-            const Icon(Icons.upload_file, size: 18, color: complaintGrey),
+            const SizedBox(height: 2),
+            Text(
+              file == null ? subtitle : '${(size ?? 0) ~/ 1024} KB',
+              style: const TextStyle(color: complaintGrey, fontSize: 7),
+            ),
           ],
         ),
       ),
@@ -1836,7 +2895,7 @@ class _ComplaintFormState extends State<ComplaintForm> {
 
   Widget _incidentDateField() {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 15),
+      padding: const EdgeInsets.only(bottom: 9),
       child: FormField<DateTime>(
         initialValue: incidentDate,
         validator: (value) => value == null
@@ -1861,9 +2920,10 @@ class _ComplaintFormState extends State<ComplaintForm> {
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 color: complaintText,
+                fontSize: 9,
               ),
             ),
-            const SizedBox(height: 7),
+            const SizedBox(height: 5),
             InkWell(
               onTap: () => _selectIncidentDate(field),
               borderRadius: BorderRadius.circular(9),
@@ -1873,16 +2933,26 @@ class _ComplaintFormState extends State<ComplaintForm> {
                   filled: true,
                   fillColor: complaintBackground,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide.none,
+                    borderRadius: BorderRadius.circular(6),
+                    borderSide: const BorderSide(color: Color(0xFFE1E5EA)),
+                  ),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 8,
                   ),
                 ),
                 child: Row(
                   children: [
-                    Expanded(child: Text(_dateLabel(incidentDate))),
+                    Expanded(
+                      child: Text(
+                        _dateLabel(incidentDate),
+                        style: const TextStyle(fontSize: 10),
+                      ),
+                    ),
                     const Icon(
                       Icons.calendar_today_outlined,
-                      size: 18,
+                      size: 13,
                       color: complaintGrey,
                     ),
                   ],
@@ -1912,9 +2982,15 @@ class _ComplaintFormState extends State<ComplaintForm> {
       'descriptionSi': descriptionController.text.trim(),
       'location': locationController.text.trim(),
       'locationSi': locationController.text.trim(),
+      'applicantName': nameController.text.trim(),
+      'applicantNameSi': nameController.text.trim(),
+      'contactMobile': phoneController.text.trim(),
       'contactName': nameController.text.trim(),
       'contactPhone': phoneController.text.trim(),
       'email': emailController.text.trim(),
+      'statusNote':
+          'Awaiting initial review and assignment to the relevant division.',
+      'statusNoteSi': 'මූලික සමාලෝචනය සහ අදාළ අංශයට පැවරීම සඳහා රැඳී සිටී.',
       'photoEvidence': _photoEvidence?.name,
       'documentEvidence': _documentEvidence?.name,
     });
@@ -1922,315 +2998,294 @@ class _ComplaintFormState extends State<ComplaintForm> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: complaintBackground,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        foregroundColor: complaintText,
-        elevation: 0,
-        title: Text(
-          _text('Submit Complaint', 'පැමිණිල්ලක් ඉදිරිපත් කරන්න'),
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-      ),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isWide = constraints.maxWidth >= 720;
-            final identityFields = _sectionCard(
-              title: _text(
-                'Citizen Identification',
-                'පුරවැසි හැඳුනුම් තොරතුරු',
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = MediaQuery.sizeOf(context).width >= 720;
+        final identityFields = _sectionCard(
+          title: _text('Citizen Identification', 'පුරවැසි හැඳුනුම් තොරතුරු'),
+          icon: Icons.person_outline,
+          children: [
+            _field(
+              label: _text('Full Name', 'සම්පූර්ණ නම'),
+              hint: _text(
+                'Enter your full legal name',
+                'ඔබගේ සම්පූර්ණ නීත්‍යානුකූල නම ඇතුළත් කරන්න',
               ),
-              icon: Icons.person_outline,
-              children: [
-                _field(
-                  label: _text('Full Name', 'සම්පූර්ණ නම'),
-                  hint: _text(
-                    'Enter your full legal name',
-                    'ඔබගේ සම්පූර්ණ නීත්‍යානුකූල නම ඇතුළත් කරන්න',
-                  ),
-                  controller: nameController,
-                ),
-                _field(
-                  label: _text(
-                    'Contact Mobile Number',
-                    'සම්බන්ධතා ජංගම දුරකථන අංකය',
-                  ),
-                  hint: _text('07X XXX XXXX', '07X XXX XXXX'),
-                  controller: phoneController,
-                  keyboardType: TextInputType.phone,
-                ),
-                _field(
-                  label: _text(
-                    'Email Address (Optional)',
-                    'විද්‍යුත් තැපැල් ලිපිනය (විකල්ප)',
-                  ),
-                  hint: _text('citizen@example.com', 'citizen@example.com'),
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  isRequired: false,
-                ),
-              ],
-            );
-            final incidentFields = _sectionCard(
-              title: _text('Incident Specification', 'සිද්ධිය පිළිබඳ විස්තර'),
-              icon: Icons.lightbulb_outline,
-              children: [
-                Text.rich(
+              controller: nameController,
+            ),
+            _field(
+              label: _text(
+                'Contact Mobile Number',
+                'සම්බන්ධතා ජංගම දුරකථන අංකය',
+              ),
+              hint: _text('07X XXX XXXX', '07X XXX XXXX'),
+              controller: phoneController,
+              keyboardType: TextInputType.phone,
+            ),
+            _field(
+              label: _text(
+                'Email Address (Optional)',
+                'විද්‍යුත් තැපැල් ලිපිනය (විකල්ප)',
+              ),
+              hint: _text('citizen@example.com', 'citizen@example.com'),
+              controller: emailController,
+              keyboardType: TextInputType.emailAddress,
+              isRequired: false,
+            ),
+          ],
+        );
+        final incidentFields = _sectionCard(
+          title: _text('Incident Specification', 'සිද්ධිය පිළිබඳ විස්තර'),
+          icon: Icons.lightbulb_outline,
+          children: [
+            Text.rich(
+              TextSpan(
+                text: _text('Complaint Category', 'පැමිණිලි වර්ගය'),
+                children: const [
                   TextSpan(
-                    text: _text('Complaint Category', 'පැමිණිලි වර්ගය'),
-                    children: const [
-                      TextSpan(
-                        text: ' *',
-                        style: TextStyle(color: complaintMaroon),
+                    text: ' *',
+                    style: TextStyle(color: complaintMaroon),
+                  ),
+                ],
+              ),
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                color: complaintText,
+              ),
+            ),
+            const SizedBox(height: 7),
+            DropdownButtonFormField<String>(
+              initialValue: category,
+              isExpanded: true,
+              validator: (value) => value == null
+                  ? _text(
+                      'Select a complaint category.',
+                      'පැමිණිලි වර්ගයක් තෝරන්න.',
+                    )
+                  : null,
+              decoration: InputDecoration(
+                hintText: _text(
+                  'Select problem category',
+                  'ගැටලුවේ වර්ගය තෝරන්න',
+                ),
+                filled: true,
+                fillColor: complaintBackground,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(9),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+              items: categories
+                  .map(
+                    (item) => DropdownMenuItem(
+                      value: item,
+                      child: Text(
+                        _categoryLabel(item),
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    ],
-                  ),
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: complaintText,
-                  ),
-                ),
-                const SizedBox(height: 7),
-                DropdownButtonFormField<String>(
-                  initialValue: category,
-                  isExpanded: true,
-                  validator: (value) => value == null
-                      ? _text(
-                          'Select a complaint category.',
-                          'පැමිණිලි වර්ගයක් තෝරන්න.',
-                        )
-                      : null,
-                  decoration: InputDecoration(
-                    hintText: _text(
-                      'Select problem category',
-                      'ගැටලුවේ වර්ගය තෝරන්න',
                     ),
-                    filled: true,
-                    fillColor: complaintBackground,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(9),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                  items: categories
-                      .map(
-                        (item) => DropdownMenuItem(
-                          value: item,
-                          child: Text(
-                            _categoryLabel(item),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) => setState(() => category = value),
-                ),
-                const SizedBox(height: 15),
-                _incidentDateField(),
-                _field(
-                  label: _text(
-                    'Exact Location / Street Address',
-                    'නිශ්චිත ස්ථානය / වීථි ලිපිනය',
-                  ),
-                  hint: _text(
-                    'E.g., In front of 124/2, Station Road, Homagama',
-                    'උදා: හෝමාගම, ස්ටේෂන් පාර, 124/2 ඉදිරිපිට',
-                  ),
-                  controller: locationController,
-                ),
-              ],
-            );
+                  )
+                  .toList(),
+              onChanged: (value) => setState(() => category = value),
+            ),
+            const SizedBox(height: 15),
+            _incidentDateField(),
+            _field(
+              label: _text(
+                'Exact Location / Street Address',
+                'නිශ්චිත ස්ථානය / වීථි ලිපිනය',
+              ),
+              hint: _text(
+                'E.g., In front of 124/2, Station Road, Homagama',
+                'උදා: හෝමාගම, ස්ටේෂන් පාර, 124/2 ඉදිරිපිට',
+              ),
+              controller: locationController,
+            ),
+          ],
+        );
 
-            return SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 980),
-                  child: Card(
-                    color: Colors.white,
-                    elevation: 1,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      side: const BorderSide(color: Color(0xFFE7E9ED)),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.all(isWide ? 24 : 16),
-                      child: Form(
-                        key: _formKey,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 638),
+            child: Card(
+              color: Colors.white,
+              elevation: 1,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(9),
+                side: const BorderSide(color: Color(0xFFE7E9ED)),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(isWide ? 20 : 13),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        _text(
-                                          'Submit Citizen Complaint & Redressal Request',
-                                          'පුරවැසි පැමිණිල්ලක් සහ සහන ඉල්ලීමක් ඉදිරිපත් කරන්න',
-                                        ),
-                                        style: const TextStyle(
-                                          color: complaintText,
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 6),
-                                      Text(
-                                        _text(
-                                          'Provide incident details and photo evidence to dispatch municipal technical teams.',
-                                          'නගර සභා තාක්ෂණික කණ්ඩායම් යොමු කිරීම සඳහා සිද්ධියේ විස්තර සහ ඡායාරූප සාක්ෂි ලබා දෙන්න.',
-                                        ),
-                                        style: const TextStyle(
-                                          color: complaintGrey,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
+                                Text(
+                                  _text(
+                                    'Submit Citizen Complaint & Redressal Request',
+                                    'පුරවැසි පැමිණිල්ලක් සහ සහන ඉල්ලීමක් ඉදිරිපත් කරන්න',
+                                  ),
+                                  style: const TextStyle(
+                                    color: complaintText,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                if (isWide)
-                                  TextButton(
-                                    onPressed: () => Navigator.pop(context),
-                                    child: Text(
-                                      _text(
-                                        '← Back to Complaints',
-                                        '← පැමිණිලි වෙත ආපසු',
-                                      ),
-                                    ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  _text(
+                                    'Provide incident details and photo evidence to dispatch municipal technical teams.',
+                                    'නගර සභා තාක්ෂණික කණ්ඩායම් යොමු කිරීම සඳහා සිද්ධියේ විස්තර සහ ඡායාරූප සාක්ෂි ලබා දෙන්න.',
                                   ),
+                                  style: const TextStyle(
+                                    color: complaintGrey,
+                                    fontSize: 9,
+                                  ),
+                                ),
                               ],
                             ),
-                            const Divider(height: 30),
-                            if (isWide)
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(child: identityFields),
-                                  const SizedBox(width: 16),
-                                  Expanded(child: incidentFields),
-                                ],
-                              )
-                            else ...[
-                              identityFields,
-                              const SizedBox(height: 16),
-                              incidentFields,
-                            ],
-                            const SizedBox(height: 16),
-                            _sectionCard(
-                              title: _text(
-                                'Problem Description & Evidence',
-                                'ගැටලුවේ විස්තරය සහ සාක්ෂි',
+                          ),
+                          if (isWide)
+                            TextButton(
+                              onPressed: widget.onCancel,
+                              child: Text(
+                                _text(
+                                  '← Back to Complaints',
+                                  '← පැමිණිලි වෙත ආපසු',
+                                ),
                               ),
-                              icon: Icons.note_alt_outlined,
+                            ),
+                        ],
+                      ),
+                      const Divider(height: 24),
+                      if (isWide)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: identityFields),
+                            const SizedBox(width: 10),
+                            Expanded(child: incidentFields),
+                          ],
+                        )
+                      else ...[
+                        identityFields,
+                        const SizedBox(height: 12),
+                        incidentFields,
+                      ],
+                      const SizedBox(height: 16),
+                      _sectionCard(
+                        title: _text(
+                          'Problem Description & Evidence',
+                          'ගැටලුවේ විස්තරය සහ සාක්ෂි',
+                        ),
+                        icon: Icons.note_alt_outlined,
+                        children: [
+                          _field(
+                            label: _text(
+                              'Brief Summary / Subject',
+                              'කෙටි සාරාංශය / මාතෘකාව',
+                            ),
+                            hint: _text(
+                              'One sentence summary of the civic hazard',
+                              'ගැටලුව එක් වාක්‍යයකින් කෙටියෙන් සඳහන් කරන්න',
+                            ),
+                            controller: titleController,
+                          ),
+                          _field(
+                            label: _text(
+                              'Detailed Explanation & Hazard Context',
+                              'සවිස්තරාත්මක පැහැදිලි කිරීම සහ අවදානම් තොරතුරු',
+                            ),
+                            hint: _text(
+                              'Describe the severity, duration, and any public hazard caused...',
+                              'ගැටලුවේ බරපතළකම, කාලසීමාව සහ මහජනතාවට ඇති අවදානම විස්තර කරන්න...',
+                            ),
+                            controller: descriptionController,
+                            maxLines: 4,
+                          ),
+                          if (isWide)
+                            Row(
                               children: [
-                                _field(
-                                  label: _text(
-                                    'Brief Summary / Subject',
-                                    'කෙටි සාරාංශය / මාතෘකාව',
-                                  ),
-                                  hint: _text(
-                                    'One sentence summary of the civic hazard',
-                                    'ගැටලුව එක් වාක්‍යයකින් කෙටියෙන් සඳහන් කරන්න',
-                                  ),
-                                  controller: titleController,
-                                ),
-                                _field(
-                                  label: _text(
-                                    'Detailed Explanation & Hazard Context',
-                                    'සවිස්තරාත්මක පැහැදිලි කිරීම සහ අවදානම් තොරතුරු',
-                                  ),
-                                  hint: _text(
-                                    'Describe the severity, duration, and any public hazard caused...',
-                                    'ගැටලුවේ බරපතළකම, කාලසීමාව සහ මහජනතාවට ඇති අවදානම විස්තර කරන්න...',
-                                  ),
-                                  controller: descriptionController,
-                                  maxLines: 4,
-                                ),
-                                if (isWide)
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: _evidencePicker(
-                                          isPhoto: true,
-                                          file: _photoEvidence,
-                                          size: _photoEvidenceSize,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: _evidencePicker(
-                                          isPhoto: false,
-                                          file: _documentEvidence,
-                                          size: _documentEvidenceSize,
-                                        ),
-                                      ),
-                                    ],
-                                  )
-                                else ...[
-                                  _evidencePicker(
+                                Expanded(
+                                  child: _evidencePicker(
                                     isPhoto: true,
                                     file: _photoEvidence,
                                     size: _photoEvidenceSize,
                                   ),
-                                  const SizedBox(height: 10),
-                                  _evidencePicker(
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: _evidencePicker(
                                     isPhoto: false,
                                     file: _documentEvidence,
                                     size: _documentEvidenceSize,
                                   ),
-                                ],
+                                ),
                               ],
+                            )
+                          else ...[
+                            _evidencePicker(
+                              isPhoto: true,
+                              file: _photoEvidence,
+                              size: _photoEvidenceSize,
                             ),
-                            const SizedBox(height: 20),
-                            const Divider(),
-                            const SizedBox(height: 12),
-                            Wrap(
-                              alignment: WrapAlignment.spaceBetween,
-                              runSpacing: 10,
-                              spacing: 12,
-                              children: [
-                                OutlinedButton(
-                                  onPressed: () => Navigator.pop(context),
-                                  child: Text(_text('Cancel', 'අවලංගු කරන්න')),
-                                ),
-                                ElevatedButton.icon(
-                                  onPressed: _submit,
-                                  icon: const Icon(Icons.send, size: 16),
-                                  label: Text(
-                                    _text(
-                                      'Submit Official Complaint',
-                                      'නිල පැමිණිල්ල ඉදිරිපත් කරන්න',
-                                    ),
-                                  ),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: complaintMaroon,
-                                    foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 18,
-                                      vertical: 13,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                            const SizedBox(height: 10),
+                            _evidencePicker(
+                              isPhoto: false,
+                              file: _documentEvidence,
+                              size: _documentEvidenceSize,
                             ),
                           ],
-                        ),
+                        ],
                       ),
-                    ),
+                      const SizedBox(height: 20),
+                      const Divider(),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        runSpacing: 10,
+                        spacing: 12,
+                        children: [
+                          OutlinedButton(
+                            onPressed: widget.onCancel,
+                            child: Text(_text('Cancel', 'අවලංගු කරන්න')),
+                          ),
+                          ElevatedButton.icon(
+                            onPressed: _submit,
+                            icon: const Icon(Icons.send, size: 16),
+                            label: Text(
+                              _text(
+                                'Submit Official Complaint',
+                                'නිල පැමිණිල්ල ඉදිරිපත් කරන්න',
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: complaintMaroon,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 13,
+                                vertical: 9,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ),
-            );
-          },
-        ),
-      ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

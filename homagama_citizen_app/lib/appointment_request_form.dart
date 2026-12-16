@@ -280,8 +280,9 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
     );
   }
 
-  Widget _stepCard({required String title, required Widget child}) {
+  Widget _stepCard({Key? key, required String title, required Widget child}) {
     return Container(
+      key: key,
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -296,7 +297,7 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
             title,
             style: const TextStyle(
               color: _appointmentMaroon,
-              fontSize: 12,
+              fontSize: 10,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.25,
             ),
@@ -311,7 +312,7 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
   Widget _departmentStep() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 820
+        final columns = constraints.maxWidth >= 760
             ? 4
             : constraints.maxWidth >= 520
             ? 2
@@ -321,6 +322,7 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
             (constraints.maxWidth - gap * (columns - 1)) / columns;
 
         return _stepCard(
+          key: const ValueKey('appointment-step-department'),
           title: _text('STEP 1: SELECT DEPARTMENT', 'පියවර 1: අංශය තෝරන්න'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -409,12 +411,13 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
   Widget _officialStep() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 430 ? 2 : 1;
+        final columns = constraints.maxWidth >= 400 ? 2 : 1;
         const gap = 10.0;
         final itemWidth =
             (constraints.maxWidth - gap * (columns - 1)) / columns;
 
         return _stepCard(
+          key: const ValueKey('appointment-step-official'),
           title: _text('STEP 2: SELECT OFFICIAL', 'පියවර 2: නිලධාරියා තෝරන්න'),
           child: Wrap(
             spacing: gap,
@@ -741,6 +744,7 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
         : '${_monthName(date.month)} ${date.day}${_daySuffix(date.day)}';
 
     return _stepCard(
+      key: const ValueKey('appointment-step-datetime'),
       title: _text(
         'STEP 3: SELECT DATE & TIME',
         'පියවර 3: දිනය සහ වේලාව තෝරන්න',
@@ -784,13 +788,13 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
             ),
           );
 
-          if (constraints.maxWidth >= 560) {
+          if (constraints.maxWidth >= 400) {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(flex: 5, child: Column(children: [calendar, legend])),
+                Expanded(flex: 7, child: Column(children: [calendar, legend])),
                 const SizedBox(width: 14),
-                Expanded(flex: 4, child: slots),
+                Expanded(flex: 5, child: slots),
               ],
             );
           }
@@ -843,10 +847,14 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
     );
   }
 
-  Widget _purposeAndAttachment() {
+  Widget _purposeAndAttachment({bool fillHeight = false}) {
     return _stepCard(
+      key: const ValueKey('appointment-step-purpose'),
       title: _text('STEP 4: PURPOSE OF MEETING', 'පියවර 4: හමුවීමේ අරමුණ'),
       child: Column(
+        mainAxisAlignment: fillHeight
+            ? MainAxisAlignment.spaceBetween
+            : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TextField(
@@ -1014,7 +1022,7 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          flex: 6,
+          flex: 59,
           child: Column(
             children: [
               _officialStep(),
@@ -1023,8 +1031,14 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
             ],
           ),
         ),
-        const SizedBox(width: 18),
-        Expanded(child: _purposeAndAttachment()),
+        const SizedBox(width: 22),
+        Expanded(
+          flex: 41,
+          child: SizedBox(
+            height: maxWidth < 800 ? 660 : 622,
+            child: _purposeAndAttachment(fillHeight: true),
+          ),
+        ),
       ],
     );
   }
@@ -1039,7 +1053,7 @@ class _AppointmentRequestFormState extends State<AppointmentRequestForm> {
             _text('Schedule an Appointment', 'වේලාවක් වෙන් කරවා ගැනීම'),
             style: const TextStyle(
               color: _appointmentText,
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
           ),
