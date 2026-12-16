@@ -1421,4 +1421,47 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('කරුණාකර සම්පූර්ණ නම ඇතුළත් කරන්න.'), findsOneWidget);
   });
+
+  testWidgets('Tamil dashboard and primary service pages are localized', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: HomePage(languageCode: 'ta')),
+    );
+    expect(find.text('முகப்பு'), findsWidgets);
+    expect(find.text('சேவைகள்'), findsWidgets);
+    expect(find.text('விண்ணப்பங்கள்'), findsWidgets);
+    expect(find.text('கொடுப்பனவுகள்'), findsWidgets);
+
+    await tester.tap(find.text('சேவைகள்').first);
+    await tester.pumpAndSettle();
+    expect(find.text('டிஜிட்டல் குடிமக்கள் சேவைகள்'), findsOneWidget);
+    expect(find.text('குடிமக்கள் முறைப்பாடுகள்'), findsOneWidget);
+  });
+
+  testWidgets('Tamil applications and payments pages are localized', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: ApplicationsPage(languageCode: 'ta')),
+    );
+    expect(find.text('டிஜிட்டல் குடிமக்கள் விண்ணப்பங்கள்'), findsOneWidget);
+    expect(find.text('விண்ணப்பங்களைத் தேடுங்கள்...'), findsOneWidget);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: PaymentsPage(languageCode: 'ta')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('கட்டணம் செலுத்தவும்'), findsOneWidget);
+  });
 }

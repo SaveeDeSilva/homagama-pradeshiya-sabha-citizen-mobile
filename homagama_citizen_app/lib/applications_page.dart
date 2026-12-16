@@ -67,8 +67,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
               'අවසන් විධායක අනුමැතිය සහ සහතික නිකුතුව සඳහා බලාපොරොත්තු වේ.',
           englishDescription:
               'Awaiting final executive approval and certificate issuance.',
-          tamilDescription:
-              'செயலாளர்/தலைவரிடமிருந்து இறுதி நிர்வாக ஒப்புதல் மற்றும் சான்றிதழ் உருவாக்கத்திற்காக காத்திருக்கிறது.',
+          tamilDescription: 'செயலாளர்/தலைவரிடமிருந்து இறுதி நிர்வாக ஒப்புதல் மற்றும் சான்றிதழ் உருவாக்கத்திற்காக காத்திருக்கிறது.',
         ),
       ],
     ),
@@ -156,8 +155,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
               'අවසන් විධායක අනුමැතිය සහ සහතික නිකුතුව සඳහා බලාපොරොත්තු වේ.',
           englishDescription:
               'Awaiting final executive approval and certificate issuance.',
-          tamilDescription:
-              'செயலாளர்/தலைவரிடமிருந்து இறுதி நிர்வாக ஒப்புதல் மற்றும் சான்றிதழ் உருவாக்கத்திற்காக காத்திருக்கிறது.',
+          tamilDescription: 'செயலாளர்/தலைவரிடமிருந்து இறுதி நிர்வாக ஒப்புதல் மற்றும் சான்றிதழ் உருவாக்கத்திற்காக காத்திருக்கிறது.',
         ),
       ],
     ),
@@ -450,7 +448,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                           Text(
                             _isSinhala
                                 ? 'අයදුම්පත් පෙරහන'
-                                : 'Filter applications',
+                                : 'FILTER APPLICATIONS',
                             style: const TextStyle(
                               color: _textDark,
                               fontSize: 13,
@@ -538,234 +536,9 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          color: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            runSpacing: 8,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    'assets/logo.png',
-                    width: 42,
-                    height: 42,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.account_balance,
-                      color: _maroon,
-                      size: 38,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    _isTamil
-                        ? 'ஹோமகம பிரதேச சபை'
-                        : 'Homagama Pradeshiya Sabha',
-                    style: const TextStyle(
-                      color: _textDark,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              const Text(
-                '+94 11 285 5230',
-                style: TextStyle(
-                  color: _textGrey,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Container(
-          width: double.infinity,
-          color: _maroon,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          child: Row(
-            children: [
-              IconButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: const Icon(Icons.arrow_back, color: Colors.white),
-                tooltip: _isSinhala
-                    ? 'උපකරණ පුවරුවට ආපසු'
-                    : 'Back to dashboard',
-              ),
-              Expanded(
-                child: Text(
-                  _text(
-                    'Homagama Pradeshiya Sabha',
-                    'හෝමාගම ප්‍රාදේශීය සභාව',
-                    'ஹோமகம பிரதேச சபை',
-                  ),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const Icon(Icons.verified_user, color: Colors.white, size: 18),
-              const SizedBox(width: 8),
-              Text(
-                _isSinhala ? 'සත්‍යාපිත පුරවැසියා' : 'Verified Citizen',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-                child: Column(
-                  children: [
-                    Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 938),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(14, 18, 14, 24),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildTitleAndTabs(),
-                              const SizedBox(height: 4),
-                              const Divider(
-                                height: 1,
-                                color: Color(0xFFE5E7EB),
-                              ),
-                              if (!_showMyApplications) ...[
-                                const SizedBox(height: 24),
-                                Text(
-                                  _isSinhala
-                                      ? 'අයදුම්පත් පෙරහන'
-                                      : 'FILTER APPLICATIONS',
-                                  style: const TextStyle(
-                                    color: _textDark,
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0.3,
-                                  ),
-                                ),
-                                const SizedBox(height: 7),
-                                TextField(
-                                  controller: _searchController,
-                                  onChanged: (value) => setState(
-                                    () => _searchQuery = value.trim(),
-                                  ),
-                                  decoration: InputDecoration(
-                                    hintText: _isSinhala
-                                        ? 'අයදුම්පත් සොයන්න...'
-                                        : 'Search applications...',
-                                    suffixIcon: _searchQuery.isEmpty
-                                        ? const Icon(
-                                            Icons.search,
-                                            color: _textGrey,
-                                            size: 18,
-                                          )
-                                        : IconButton(
-                                            onPressed: () {
-                                              _searchController.clear();
-                                              setState(() => _searchQuery = '');
-                                            },
-                                            icon: const Icon(Icons.close),
-                                          ),
-                                    filled: true,
-                                    fillColor: Colors.white,
-                                    isDense: true,
-                                    contentPadding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 10,
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: const BorderSide(
-                                        color: _borderGrey,
-                                      ),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: const BorderSide(
-                                        color: _borderGrey,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: const BorderSide(
-                                        color: _maroon,
-                                        width: 1,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 22),
-                              ],
-                              if (_showMyApplications)
-                                _buildMyApplications()
-                              else if (_filteredCatalog.isEmpty)
-                                _buildSearchEmptyState()
-                              else
-                                LayoutBuilder(
-                                  builder: (context, constraints) {
-                                    final columns = constraints.maxWidth >= 800
-                                        ? 3
-                                        : constraints.maxWidth >= 550
-                                        ? 2
-                                        : 1;
-                                    return GridView.builder(
-                                      shrinkWrap: true,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      itemCount: _filteredCatalog.length,
-                                      gridDelegate:
-                                          SliverGridDelegateWithFixedCrossAxisCount(
-                                            crossAxisCount: columns,
-                                            crossAxisSpacing: 16,
-                                            mainAxisSpacing: 16,
-                                            mainAxisExtent: 230,
-                                          ),
-                                      itemBuilder: (context, index) =>
-                                          _ApplicationCard(
-                                            application:
-                                                _filteredCatalog[index],
-                                            isSinhala: _isSinhala,
-                                            onTap: () => _startApplication(
-                                              _filteredCatalog[index],
-                                            ),
-                                          ),
-                                    );
-                                  },
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    portal.FooterSection(languageCode: widget.languageCode),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildTitleAndTabs() {
     final title = _text(
-      'Digital Citizen Applications and Permits',
+      'Digital Citizen Applications & Permits',
       'ඩිජිටල් පුරවැසි අයදුම්පත් හා බලපත්‍ර පැනලය',
       'டிஜிட்டல் குடிமக்கள் விண்ணப்பங்கள்',
     );
@@ -774,13 +547,6 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       'හෝමාගම ප්‍රාදේශීය සභාවේ නිල අයදුම්පත් හා අවසර පත්‍ර මාර්ගගතව ඉදිරිපත් කරන්න හෝ ඉදිරිපත් කළ අයදුම්පත් වල ප්‍රගතිය නිරීක්ෂණය කරන්න.',
       'ஹோமகம பிரதேச சபைக்கு உத்தியோகபூர்வ விண்ணப்பங்கள் மற்றும் அனுமதிப்பத்திரங்களை சமர்ப்பிக்கவும்.',
     );
-    final title = _isSinhala
-        ? 'ඩිජිටල් පුරවැසි අයදුම්පත් හා බලපත්‍ර පැනලය'
-        : 'Digital Citizen Applications & Permits';
-    final description = _isSinhala
-        ? 'හෝමාගම ප්‍රාදේශීය සභාවේ නිල අයදුම්පත් හා අවසර පත්‍ර මාර්ගගතව ඉදිරිපත් කරන්න හෝ ඉදිරිපත් කළ අයදුම්පත් වල ප්‍රගතිය නිරීක්ෂණය කරන්න.'
-        : 'Submit formal applications online or switch to My Applications to view entered details and track live progress stages.';
-
     return LayoutBuilder(
       builder: (context, constraints) {
         final titleAndDescription = Column(
@@ -809,14 +575,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             _PageTab(
-              label: _text(
-                'New Applications (Permit Catalog)',
-                'නව අයදුම්පත් (Permit Catalog)',
-                'விண்ணப்பங்கள்',
-              ),
-              label: _isSinhala
-                  ? 'නව අයදුම්පත් (Permit Catalog)'
-                  : 'Apply for Permits',
+              label: _isTamil
+                  ? 'விண்ணப்பங்கள்'
+                  : (_isSinhala
+                        ? 'නව අයදුම්පත් (Permit Catalog)'
+                        : 'Apply for Permits'),
               selected: !_showMyApplications,
               onTap: () => setState(() => _showMyApplications = false),
             ),
@@ -894,8 +657,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
             'உங்கள் சமர்ப்பிக்கப்பட்ட விண்ணப்பங்களை நிர்வகிக்கவும் மற்றும் நிகழ்நேர முன்னேற்றத்தைக் கண்காணிக்கவும்.',
           ),
           style: const TextStyle(color: _textGrey, fontSize: 13, height: 1.5),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+        ),
         const SizedBox(height: 28),
         ClipRRect(
           borderRadius: BorderRadius.circular(12),
@@ -962,8 +724,11 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                 noteColor: const Color(0xFF10B981),
               ),
               _ApplicationSummaryCard(
-                title: _text('Active', 'පරීක්ෂණ මට්ටමේ (Active)', 'மதிப்பாய்வில்'),
-                title: _isSinhala ? 'පරීක්ෂණ මට්ටමේ' : 'Active',
+                title: _text(
+                  'Active',
+                  'පරීක්ෂණ මට්ටමේ (Active)',
+                  'மதிப்பாய்வில்',
+                ),
                 value: '02',
                 note: 'Currently under review',
                 titleColor: const Color(0xFF1D4ED8),
@@ -974,7 +739,6 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                   'අනුමත කළ බලපත්‍ර',
                   'அங்கீகரிக்கப்பட்டவை',
                 ),
-                title: _isSinhala ? 'අනුමත සහ නිකුත් කළ' : 'Approved & Issued',
                 value: '02',
                 note: '✓ Live permit issuance',
                 titleColor: const Color(0xFF047857),
@@ -1075,9 +839,6 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                       decoration: InputDecoration(
                         hintText: _text('Search...', 'සොයන්න...', 'தேடு...'),
                         prefixIcon: const Icon(Icons.search),
-                        hintText: _isSinhala
-                            ? 'සොයන්න...'
-                            : 'Search applications...',
                         suffixIcon: const Icon(
                           Icons.search,
                           color: _textGrey,
@@ -1219,14 +980,16 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                 'Application ID',
                                 'අයදුම්පත් අංකය',
                                 'விண்ணப்ப எண்',
-                              ),
+                              ).toUpperCase(),
                             ),
                           ),
                           DataColumn(
-                            label: Text(_text('Date', 'දිනය', 'திகதி')),
-                          ),
-                              (_isSinhala ? 'අයදුම්පත් අංකය' : 'Application ID')
-                                  .toUpperCase(),
+                            label: Text(
+                              (_isTamil
+                                  ? 'திகதி'
+                                  : (_isSinhala
+                                        ? 'දිනය ඉදිරිපත් කළ'
+                                        : 'DATE SUBMITTED')),
                             ),
                           ),
                           DataColumn(
@@ -1235,34 +998,26 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                 'Application / Certificate',
                                 'අයදුම්පත් වර්ගය / සහතිකය',
                                 'வகை',
-                              ),
-                              (_isSinhala
-                                      ? 'දිනය ඉදිරිපත් කළ'
-                                      : 'Date Submitted')
-                                  .toUpperCase(),
+                              ).toUpperCase(),
                             ),
                           ),
                           DataColumn(
                             label: Text(
-                              (_isSinhala
-                                      ? 'අයදුම්පත් වර්ගය / සහතිකය'
-                                      : 'Category')
-                                  .toUpperCase(),
-                            ),
-                          ),
-                          DataColumn(
-                            label: Text(_text('Status', 'තත්ත්වය', 'நிலை')),
-                            label: Text(
-                              (_isSinhala ? 'තත්ත්වය' : 'Status').toUpperCase(),
+                              _text('Category', 'වර්ගය', 'வகை').toUpperCase(),
                             ),
                           ),
                           DataColumn(
                             label: Text(
-                              _text('Action', 'ක්‍රියාකාරකම', 'செயல்'),
+                              _text('Status', 'තත්ත්වය', 'நிலை').toUpperCase(),
                             ),
+                          ),
+                          DataColumn(
                             label: Text(
-                              (_isSinhala ? 'ක්‍රියාකාරකම' : 'Action')
-                                  .toUpperCase(),
+                              _text(
+                                'Action',
+                                'ක්‍රියාකාරකම',
+                                'செயல்',
+                              ).toUpperCase(),
                             ),
                           ),
                         ],
@@ -1283,6 +1038,9 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                   ),
                                 ),
                                 DataCell(
+                                  Text(_text('Permit', 'බලපත්‍රය', 'அனுமதி')),
+                                ),
+                                DataCell(
                                   _ApplicationStatusBadge(
                                     status: record.status,
                                   ),
@@ -1291,12 +1049,6 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                                   IconButton(
                                     onPressed: () =>
                                         _showApplicationDetails(record),
-                                    child: Text(
-                                      _text(
-                                        'View details',
-                                        'විස්තර පරීක්ෂා කරන්න',
-                                        'விவரங்களை காண்க',
-                                      ),
                                     tooltip: _isSinhala
                                         ? 'විස්තර පරීක්ෂා කරන්න'
                                         : 'View details',
@@ -1443,11 +1195,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
                 ),
                 if (record.location != null)
                   _detailField(
-                    _text(
-                      'Service location',
-                      'සේවා/ප්‍රදර්ශන ස්ථානය',
-                      'இடம்',
-                    ),
+                    _text('Service location', 'සේවා/ප්‍රදර්ශන ස්ථානය', 'இடம்'),
                     record.location!,
                   ),
                 _detailField(
@@ -3042,50 +2790,18 @@ class _ApplicationCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF5E7EC),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          isSinhala
-                              ? application.formType == 'businessTax'
-                                    ? 'වාර්ෂික • නිල ෆෝරමය'
-                                    : application.formType == 'certificates'
-                                    ? 'නිල ෆෝරමය'
-                                    : 'නව • නිල ෆෝරමය'
-                              : application.formType == 'businessTax'
-                              ? 'ANNUAL • OFFICIAL FORM'
-                              : application.formType == 'certificates'
-                              ? 'OFFICIAL FORM'
-                              : 'NEW • OFFICIAL FORM',
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: _maroon,
-                            fontSize: 8,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        application.code,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _textGrey, fontSize: 8),
-                      ),
-                    ],
+              if (application.formType == 'advertising') ...[
+                const SizedBox(height: 6),
+                Text(
+                  isSinhala ? 'සම්බන්ධතා තොරතුරු' : 'Contact Information',
+                  style: const TextStyle(
+                    color: _textGrey,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w600,
                   ),
-                ],
-              ),
+                ),
+              ],
+              const SizedBox(height: 12),
               const SizedBox(height: 10),
               Text(
                 application.title,

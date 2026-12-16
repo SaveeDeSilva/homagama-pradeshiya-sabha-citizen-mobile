@@ -29,9 +29,101 @@ class _PaymentsPageState extends State<PaymentsPage> {
   String _historyQuery = '';
 
   bool get _isSinhala => widget.languageCode == 'si';
+  bool get _isTamil => widget.languageCode == 'ta';
 
-  String _text(String english, String sinhala) =>
-      _isSinhala ? sinhala : english;
+  String _text(String english, String sinhala, [String? tamil]) {
+    if (_isTamil) {
+      if (tamil != null) return tamil;
+      const translations = <String, String>{
+        'Utility': 'பொதுச் சேவை',
+        'Miscellaneous': 'இதர கட்டணங்கள்',
+        'Select': 'தேர்ந்தெடுக்கவும்',
+        'Back to payment categories': 'கட்டண வகைகளுக்குத் திரும்பவும்',
+        'Utility Bills': 'பொதுச் சேவை கட்டணங்கள்',
+        'Other Payments': 'இதர கட்டணங்கள்',
+        'Payments': 'கட்டணங்கள்',
+        '1. Select the service': '1. சேவையைத் தேர்ந்தெடுக்கவும்',
+        'Payer name (optional)': 'கட்டணம் செலுத்துபவர் பெயர் (விருப்பம்)',
+        'Amount due (LKR)': 'செலுத்த வேண்டிய தொகை (LKR)',
+        'Payment method': 'கட்டண முறை',
+        'Credit / Debit Card': 'கடன் / டெபிட் அட்டை',
+        'LankaQR': 'லங்கா QR',
+        'Online Banking': 'இணைய வங்கி',
+        'Proceed to payment': 'கட்டணத்திற்கு தொடரவும்',
+        'Make a payment': 'கட்டணம் செலுத்தவும்',
+        'Payment history': 'கட்டண வரலாறு',
+        'Transaction & Payment History': 'பரிவர்த்தனை மற்றும் கட்டண வரலாறு',
+        'Digital receipts for your account':
+            'உங்கள் கணக்கிற்கான டிஜிட்டல் ரசீதுகள்',
+        'Search by receipt, account or service...':
+            'ரசீது, கணக்கு அல்லது சேவையைத் தேடுங்கள்...',
+        'Close': 'மூடு',
+        'Payment gateway': 'கட்டண நுழைவாயில்',
+        'Digital receipt': 'டிஜிட்டல் ரசீது',
+        'Receipt': 'ரசீது',
+        'Account': 'கணக்கு',
+        'Date': 'தேதி',
+      };
+      return translations[english] ?? english;
+    }
+    return _isSinhala ? sinhala : english;
+  }
+
+  String _recordServiceName(_PaymentRecord record) {
+    if (_isTamil) {
+      switch (record.service) {
+        case 'Water Charges & Assessment Rates':
+          return 'குடிநீர் கட்டணங்கள் மற்றும் மதிப்பீட்டு வரிகள்';
+        case 'Environment & Health Certificate Fee':
+          return 'சுற்றுச்சூழல் மற்றும் சுகாதாரச் சான்றிதழ் கட்டணம்';
+        case 'Property & Assessment Tax (Q1)':
+          return 'சொத்து மற்றும் மதிப்பீட்டு வரி (Q1)';
+        case 'Building Permit Renewal Fee':
+          return 'கட்டிட அனுமதி புதுப்பிப்பு கட்டணம்';
+        default:
+          return record.service;
+      }
+    }
+    if (!_isSinhala) return record.service;
+    switch (record.service) {
+      case 'Water Charges & Assessment Rates':
+        return 'ජල ගාස්තු සහ තක්සේරු ගෙවීම්';
+      case 'Environment & Health Certificate Fee':
+        return 'පරිසර සහ සෞඛ්‍ය සහතික ගාස්තුව';
+      case 'Property & Assessment Tax (Q1)':
+        return 'දේපළ සහ තක්සේරු බදු (Q1)';
+      case 'Building Permit Renewal Fee':
+        return 'ගොඩනැගිලි බලපත්‍ර නවීකරණ ගාස්තුව';
+      default:
+        return record.service;
+    }
+  }
+
+  String _recordMethod(String method) {
+    if (_isTamil) {
+      switch (method) {
+        case 'Online Card':
+          return 'இணைய அட்டை';
+        case 'LankaQR':
+          return 'லங்கா QR';
+        case 'Bank Transfer':
+          return 'வங்கி பரிமாற்றம்';
+        default:
+          return method;
+      }
+    }
+    if (!_isSinhala) return method;
+    switch (method) {
+      case 'Online Card':
+        return 'මාර්ගගත කාඩ්පත';
+      case 'LankaQR':
+        return 'ලංකා QR';
+      case 'Bank Transfer':
+        return 'බැංකු හරවා යැවීම';
+      default:
+        return method;
+    }
+  }
 
   String get _formattedAmount {
     final amount = double.tryParse(_amountController.text.trim());
@@ -52,13 +144,17 @@ class _PaymentsPageState extends State<PaymentsPage> {
       category: 'utility',
       titleEn: 'Water Supply & Utility Bills',
       titleSi: 'ජල සම්පාදන හා පොදු සේවා බිල්පත්',
+      titleTa: 'குடிநீர் விநியோகம் மற்றும் பொதுச் சேவை கட்டணங்கள்',
       descriptionEn:
           'Pay your monthly municipal water charges and other bills.',
       descriptionSi: 'ඔබගේ මාසික නගර සභා ජල ගාස්තු සහ අනෙකුත් බිල්පත් ගෙවන්න.',
+      descriptionTa: 'உங்கள் மாதாந்திர நகரசபை குடிநீர் கட்டணங்கள் மற்றும் பிற பில்களை செலுத்துங்கள்.',
       referenceLabelEn: 'Account / Reference Number',
       referenceLabelSi: 'ගිණුම් / යොමු අංකය',
+      referenceLabelTa: 'கணக்கு / குறிப்பு எண்',
       hintEn: 'Enter water account number (e.g. W-99104)',
       hintSi: 'ජල ගිණුම් අංකය ඇතුළත් කරන්න (උදා: W-99104)',
+      hintTa: 'குடிநீர் கணக்கு எண்ணை உள்ளிடவும் (எ.கா: W-99104)',
       amount: '2450.00',
       icon: Icons.water_drop_outlined,
     ),
@@ -67,13 +163,16 @@ class _PaymentsPageState extends State<PaymentsPage> {
       category: 'utility',
       titleEn: 'Property Assessment & Tax',
       titleSi: 'දේපළ තක්සේරු සහ බදු',
+      titleTa: 'சொத்து மதிப்பீடு மற்றும் வரி',
       descriptionEn:
           'Pay quarterly property assessment charges and municipal taxes.',
       descriptionSi: 'කාර්තුමය දේපළ තක්සේරු ගාස්තු සහ නගර සභා බදු ගෙවන්න.',
+      descriptionTa: 'காலாண்டு சொத்து மதிப்பீட்டு கட்டணம் மற்றும் நகரசபை வரிகளை செலுத்துங்கள்.',
       referenceLabelEn: 'Account / Reference Number',
       referenceLabelSi: 'ගිණුම් / යොමු අංකය',
       hintEn: 'Enter property number (e.g. ASM-4421)',
       hintSi: 'දේපළ අංකය ඇතුළත් කරන්න (උදා: ASM-4421)',
+      hintTa: 'சொத்து எண்ணை உள்ளிடவும் (எ.கா: ASM-4421)',
       amount: '4800.00',
       icon: Icons.home_work_outlined,
     ),
@@ -82,12 +181,15 @@ class _PaymentsPageState extends State<PaymentsPage> {
       category: 'utility',
       titleEn: 'Municipal Shop Rent',
       titleSi: 'නගර සභා වෙළඳසැල් කුලිය',
+      titleTa: 'நகரசபை கடை வாடகை',
       descriptionEn: 'Monthly rent for municipal commercial stalls and shops.',
       descriptionSi: 'නගර සභා වාණිජ වෙළඳ කුටි සහ වෙළඳසැල් සඳහා මාසික කුලිය.',
+      descriptionTa: 'நகரசபை வணிக stalls மற்றும் கடைகளுக்கான மாதாந்திர வாடகை.',
       referenceLabelEn: 'Account / Reference Number',
       referenceLabelSi: 'ගිණුම් / යොමු අංකය',
       hintEn: 'Enter shop or stall account number',
       hintSi: 'වෙළඳසැල් හෝ කුටි ගිණුම් අංකය ඇතුළත් කරන්න',
+      hintTa: 'கடை அல்லது stalls கணக்கு எண்ணை உள்ளிடவும்',
       amount: '0.00',
       icon: Icons.storefront_outlined,
     ),
@@ -96,14 +198,17 @@ class _PaymentsPageState extends State<PaymentsPage> {
       category: 'other',
       titleEn: 'Certificates & Official Document Fees',
       titleSi: 'සහතික සහ නිල ලේඛන ගාස්තු',
+      titleTa: 'சான்றிதழ்கள் மற்றும் அதிகாரப்பூர்வ ஆவணக் கட்டணம்',
       descriptionEn:
           'Pay fees for birth, marriage, ownership or title certificates.',
       descriptionSi:
           'උප්පැන්න, විවාහ, අයිතිවාසිකම් හෝ හිමිකම් සහතික සඳහා ගාස්තු ගෙවන්න.',
+      descriptionTa: 'பிறப்பு, திருமணம், உரிமை அல்லது தன்மைச் சான்றிதழ் கட்டணங்களை செலுத்துங்கள்.',
       referenceLabelEn: 'Account / Reference Number',
       referenceLabelSi: 'ගිණුම් / යොමු අංකය',
       hintEn: 'Enter application reference number',
       hintSi: 'අයදුම්පත් යොමු අංකය ඇතුළත් කරන්න',
+      hintTa: 'விண்ணப்பக் குறிப்பு எண்ணை உள்ளிடவும்',
       amount: '1200.00',
       icon: Icons.description_outlined,
     ),
@@ -112,14 +217,17 @@ class _PaymentsPageState extends State<PaymentsPage> {
       category: 'other',
       titleEn: 'Trade & Building Permit Processing',
       titleSi: 'වෙළඳ සහ ගොඩනැගිලි බලපත්‍ර සැකසීම',
+      titleTa: 'வர்த்தக மற்றும் கட்டிட அனுமதி செயலாக்கம்',
       descriptionEn:
           'Fees for trade permits, building approvals and inspections.',
       descriptionSi:
           'වෙළඳ බලපත්‍ර, ගොඩනැගිලි අනුමත කිරීම් සහ පරීක්ෂණ සඳහා ගාස්තු.',
+      descriptionTa: 'வர்த்தக அனுமதி, கட்டிட அனுமதி மற்றும் ஆய்வுக் கட்டணங்களை செலுத்துங்கள்.',
       referenceLabelEn: 'Account / Reference Number',
       referenceLabelSi: 'ගිණුම් / යොමු අංකය',
       hintEn: 'Enter application reference number',
       hintSi: 'අයදුම්පත් යොමු අංකය ඇතුළත් කරන්න',
+      hintTa: 'விண்ணப்பக் குறிப்பு எண்ணை உள்ளிடவும்',
       amount: '3200.00',
       icon: Icons.assignment_outlined,
     ),
@@ -128,12 +236,15 @@ class _PaymentsPageState extends State<PaymentsPage> {
       category: 'other',
       titleEn: 'Municipal Fines & Violations',
       titleSi: 'නගර සභා දඩ සහ උල්ලංඝනය කිරීම්',
+      titleTa: 'நகரசபை அபராதங்கள் மற்றும் மீறல்கள்',
       descriptionEn: 'Pay environmental, parking or administrative fines.',
       descriptionSi: 'පරිසර, වාහන නැවැත්වීමේ හෝ පරිපාලන දඩ මුදල් ගෙවන්න.',
+      descriptionTa: 'சுற்றுச்சூழல், வாகன நிறுத்தம் அல்லது நிர்வாக அபராதங்களை செலுத்துங்கள்.',
       referenceLabelEn: 'Account / Reference Number',
       referenceLabelSi: 'ගිණුම් / යොමු අංකය',
       hintEn: 'Enter fine or notice reference number',
       hintSi: 'දඩ හෝ දැන්වීම් යොමු අංකය ඇතුළත් කරන්න',
+      hintTa: 'அபராத அல்லது அறிவிப்பு குறிப்பு எண்ணை உள்ளிடவும்',
       amount: '0.00',
       icon: Icons.receipt_long_outlined,
     ),
@@ -318,6 +429,8 @@ class _PaymentsPageState extends State<PaymentsPage> {
                         final record = records[index];
                         return _PaymentHistoryRecordCard(
                           record: record,
+                          isSinhala: _isSinhala,
+                          isTamil: _isTamil,
                           onReceipt: () => _showReceipt(record),
                         );
                       },
@@ -347,12 +460,12 @@ class _PaymentsPageState extends State<PaymentsPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(record.service),
+            Text(_recordServiceName(record)),
             const SizedBox(height: 8),
             Text('${_text('Receipt', 'රිසිට්පත')}: ${record.receipt}'),
             Text('${_text('Account', 'ගිණුම')}: ${record.account}'),
             Text('${_text('Date', 'දිනය')}: ${record.date}'),
-            Text('LKR ${record.amount} • ${record.method}'),
+            Text('LKR ${record.amount} • ${_recordMethod(record.method)}'),
           ],
         ),
         actions: [
@@ -371,20 +484,22 @@ class _PaymentsPageState extends State<PaymentsPage> {
         final cards = [
           _PaymentServiceCard(
             icon: Icons.water_drop_outlined,
-            title: _text('Utility', 'පොදු සේවා බිල්පත්'),
+            title: _text('Utility', 'පොදු සේවා බිල්පත්', 'பொதுச் சேவை'),
             description: _text(
               'Pay water charges, assessment rates, and other recurring municipal utility bills.',
               'ජල ගාස්තු, වරිපනම් බදු සහ අනෙකුත් පොදු සේවා බිල්පත් ගෙවන්න.',
+              'குடிநீர் கட்டணங்கள், மதிப்பீட்டு வரிகள் மற்றும் பிற பொதுச் சேவை பில்களை செலுத்துங்கள்.',
             ),
             actionLabel: _text('Select', 'තෝරන්න'),
             onTap: () => _selectCategory('utility'),
           ),
           _PaymentServiceCard(
             icon: Icons.description_outlined,
-            title: _text('Miscellaneous', 'විවිධ ගෙවීම්'),
+            title: _text('Miscellaneous', 'විවිධ ගෙවීම්', 'இதர கட்டணங்கள்'),
             description: _text(
               'Settle one-off charges such as certificates, permits, fines, and other municipal fees.',
               'සහතික, බලපත්‍ර, දඩ සහ අනෙකුත් නගර සභා ගාස්තු ගෙවන්න.',
+              'சான்றிதழ்கள், அனுமதிகள், அபராதங்கள் மற்றும் பிற நகரசபை கட்டணங்களை செலுத்துங்கள்.',
             ),
             actionLabel: _text('Select', 'තෝරන්න'),
             onTap: () => _selectCategory('other'),
@@ -480,6 +595,7 @@ class _PaymentsPageState extends State<PaymentsPage> {
               child: _PaymentSubserviceCard(
                 service: service,
                 isSinhala: _isSinhala,
+                isTamil: _isTamil,
                 selected: service.id == _selectedServiceId,
                 onTap: () => _selectService(service),
               ),
@@ -492,7 +608,7 @@ class _PaymentsPageState extends State<PaymentsPage> {
   Widget _buildPaymentDetails(_PaymentService service) {
     return _PaymentPanel(
       title:
-          '${_text('2. Payment & billing details', '2. ගෙවීම් සහ බිල්පත් විස්තර')} — ${_isSinhala ? service.titleSi : service.titleEn}',
+          '${_text('2. Payment & billing details', '2. ගෙවීම් සහ බිල්පත් විස්තර', '2. கட்டண மற்றும் பில்லிங் விவரங்கள்')} — ${_isTamil ? (service.titleTa ?? service.titleEn) : (_isSinhala ? service.titleSi : service.titleEn)}',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -500,8 +616,12 @@ class _PaymentsPageState extends State<PaymentsPage> {
             controller: _accountController,
             label: _isSinhala
                 ? service.referenceLabelSi
-                : service.referenceLabelEn,
-            hint: _isSinhala ? service.hintSi : service.hintEn,
+                : (_isTamil
+                      ? (service.referenceLabelTa ?? service.referenceLabelEn)
+                      : service.referenceLabelEn),
+            hint: _isTamil
+                ? (service.hintTa ?? service.hintEn)
+                : (_isSinhala ? service.hintSi : service.hintEn),
             required: true,
           ),
           const SizedBox(height: 12),
@@ -665,12 +785,16 @@ class _PaymentService {
   final String category;
   final String titleEn;
   final String titleSi;
+  final String? titleTa;
   final String descriptionEn;
   final String descriptionSi;
+  final String? descriptionTa;
   final String referenceLabelEn;
   final String referenceLabelSi;
+  final String? referenceLabelTa;
   final String hintEn;
   final String hintSi;
+  final String? hintTa;
   final String amount;
   final IconData icon;
 
@@ -679,12 +803,16 @@ class _PaymentService {
     required this.category,
     required this.titleEn,
     required this.titleSi,
+    this.titleTa,
     required this.descriptionEn,
     required this.descriptionSi,
+    this.descriptionTa,
     required this.referenceLabelEn,
     required this.referenceLabelSi,
+    this.referenceLabelTa,
     required this.hintEn,
     required this.hintSi,
+    this.hintTa,
     required this.amount,
     required this.icon,
   });
@@ -831,12 +959,14 @@ class _PaymentMethodButton extends StatelessWidget {
 class _PaymentSubserviceCard extends StatelessWidget {
   final _PaymentService service;
   final bool isSinhala;
+  final bool isTamil;
   final bool selected;
   final VoidCallback onTap;
 
   const _PaymentSubserviceCard({
     required this.service,
     required this.isSinhala,
+    required this.isTamil,
     required this.selected,
     required this.onTap,
   });
@@ -865,7 +995,9 @@ class _PaymentSubserviceCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isSinhala ? service.titleSi : service.titleEn,
+                      isTamil
+                          ? (service.titleTa ?? service.titleEn)
+                          : (isSinhala ? service.titleSi : service.titleEn),
                       style: const TextStyle(
                         color: _textDark,
                         fontSize: 12,
@@ -874,7 +1006,11 @@ class _PaymentSubserviceCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      isSinhala ? service.descriptionSi : service.descriptionEn,
+                      isTamil
+                          ? (service.descriptionTa ?? service.descriptionEn)
+                          : (isSinhala
+                                ? service.descriptionSi
+                                : service.descriptionEn),
                       style: const TextStyle(
                         color: _textGrey,
                         fontSize: 10,
@@ -894,15 +1030,47 @@ class _PaymentSubserviceCard extends StatelessWidget {
 
 class _PaymentHistoryRecordCard extends StatelessWidget {
   final _PaymentRecord record;
+  final bool isSinhala;
+  final bool isTamil;
   final VoidCallback onReceipt;
 
   const _PaymentHistoryRecordCard({
     required this.record,
+    required this.isSinhala,
+    required this.isTamil,
     required this.onReceipt,
   });
 
   @override
   Widget build(BuildContext context) {
+    final serviceName = switch (record.service) {
+      'Water Charges & Assessment Rates' when isTamil =>
+        'குடிநீர் கட்டணங்கள் மற்றும் மதிப்பீட்டு வரிகள்',
+      'Environment & Health Certificate Fee' when isTamil =>
+        'சுற்றுச்சூழல் மற்றும் சுகாதாரச் சான்றிதழ் கட்டணம்',
+      'Property & Assessment Tax (Q1)' when isTamil =>
+        'சொத்து மற்றும் மதிப்பீட்டு வரி (Q1)',
+      'Building Permit Renewal Fee' when isTamil =>
+        'கட்டிட அனுமதி புதுப்பிப்பு கட்டணம்',
+      'Water Charges & Assessment Rates' when isSinhala =>
+        'ජල ගාස්තු සහ තක්සේරු ගෙවීම්',
+      'Environment & Health Certificate Fee' when isSinhala =>
+        'පරිසර සහ සෞඛ්‍ය සහතික ගාස්තුව',
+      'Property & Assessment Tax (Q1)' when isSinhala =>
+        'දේපළ සහ තක්සේරු බදු (Q1)',
+      'Building Permit Renewal Fee' when isSinhala =>
+        'ගොඩනැගිලි බලපත්‍ර නවීකරණ ගාස්තුව',
+      _ => record.service,
+    };
+    final methodName = switch (record.method) {
+      'Online Card' when isTamil => 'இணைய அட்டை',
+      'LankaQR' when isTamil => 'லங்கா QR',
+      'Bank Transfer' when isTamil => 'வங்கி பரிமாற்றம்',
+      'Online Card' when isSinhala => 'මාර්ගගත කාඩ්පත',
+      'LankaQR' when isSinhala => 'ලංකා QR',
+      'Bank Transfer' when isSinhala => 'බැංකු හරවා යැවීම',
+      _ => record.method,
+    };
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -917,7 +1085,7 @@ class _PaymentHistoryRecordCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  record.service,
+                  serviceName,
                   style: const TextStyle(
                     color: _textDark,
                     fontSize: 12,
@@ -926,8 +1094,8 @@ class _PaymentHistoryRecordCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              const Text(
-                'Paid',
+              Text(
+                isSinhala ? 'ගෙවා ඇත' : 'Paid',
                 style: TextStyle(
                   color: Color(0xFF16834A),
                   fontSize: 10,
@@ -938,20 +1106,23 @@ class _PaymentHistoryRecordCard extends StatelessWidget {
           ),
           const SizedBox(height: 7),
           Text(
-            'Receipt: ${record.receipt}',
+            '${isSinhala ? 'රිසිට්පත' : 'Receipt'}: ${record.receipt}',
             style: const TextStyle(fontSize: 10),
           ),
           Text(
-            'Account: ${record.account}',
+            '${isSinhala ? 'ගිණුම' : 'Account'}: ${record.account}',
             style: const TextStyle(fontSize: 10),
           ),
-          Text('Date: ${record.date}', style: const TextStyle(fontSize: 10)),
+          Text(
+            '${isSinhala ? 'දිනය' : 'Date'}: ${record.date}',
+            style: const TextStyle(fontSize: 10),
+          ),
           const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  'LKR ${record.amount} • ${record.method}',
+                  'LKR ${record.amount} • $methodName',
                   style: const TextStyle(
                     color: _textDark,
                     fontSize: 11,
@@ -959,7 +1130,10 @@ class _PaymentHistoryRecordCard extends StatelessWidget {
                   ),
                 ),
               ),
-              TextButton(onPressed: onReceipt, child: const Text('Receipt')),
+              TextButton(
+                onPressed: onReceipt,
+                child: Text(isSinhala ? 'රිසිට්පත' : 'Receipt'),
+              ),
             ],
           ),
         ],

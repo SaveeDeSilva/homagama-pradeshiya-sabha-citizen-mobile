@@ -521,9 +521,56 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
   ];
 
   bool get _isSinhala => widget.languageCode == 'si';
+  bool get _isTamil => widget.languageCode == 'ta';
 
-  String _text(String english, String sinhala) =>
-      _isSinhala ? sinhala : english;
+  String _text(String english, String sinhala, [String? tamil]) {
+    if (_isTamil) {
+      if (tamil != null) return tamil;
+      const translations = <String, String>{
+        'Portal Overview': 'நுழைவாயில் சுருக்கம்',
+        'My Bookings': 'எனது முன்பதிவுகள்',
+        'Schedule Appointment': 'நியமனம் முன்பதிவு செய்யவும்',
+        'Reserve Facility': 'வசதியை முன்பதிவு செய்யவும்',
+        'Citizen Appointments & Reservations':
+            'குடிமக்கள் நியமனங்கள் மற்றும் முன்பதிவுகள்',
+        'Quick Services': 'விரைவுச் சேவைகள்',
+        'Officer Consultations': 'அதிகாரி ஆலோசனைகள்',
+        'Facility Reservations': 'வசதி முன்பதிவுகள்',
+        'View All': 'அனைத்தையும் காண்க',
+        'Details': 'விவரங்கள்',
+        'Close': 'மூடு',
+        'Close Dossier': 'ஆவணத்தை மூடு',
+        'Cancel': 'ரத்து செய்',
+        'Approved': 'அங்கீகரிக்கப்பட்டது',
+        'Rescheduled': 'மறு நேரம் ஒதுக்கப்பட்டது',
+        'Rejected': 'நிராகரிக்கப்பட்டது',
+        'Completed': 'முடிந்தது',
+        'Pending': 'நிலுவையில்',
+        'No-show': 'வரவில்லை',
+        'Reference': 'குறிப்பு',
+        'Status': 'நிலை',
+        'Payment': 'கட்டணம்',
+        'Paid': 'செலுத்தப்பட்டது',
+        'Total': 'மொத்தம்',
+        'Attendance': 'பங்கேற்போர்',
+        'Date': 'தேதி',
+        'Time': 'நேரம்',
+        'Location': 'இடம்',
+        'Counter': 'கவுண்டர்',
+        'Citizen Name:': 'குடிமக்களின் பெயர்:',
+        'Contact Mobile:': 'தொடர்பு மொபைல்:',
+        'Allocated Date:': 'ஒதுக்கப்பட்ட தேதி:',
+        'Allocated Time:': 'ஒதுக்கப்பட்ட நேரம்:',
+        'Division:': 'அலகு:',
+        'New Booking': 'புதிய முன்பதிவு',
+        'No bookings found.': 'முன்பதிவுகள் எதுவும் கிடைக்கவில்லை.',
+        'My Bookings & Tracking Passes':
+            'எனது முன்பதிவுகள் மற்றும் கண்காணிப்பு அனுமதிகள்',
+      };
+      return translations[english] ?? english;
+    }
+    return _isSinhala ? sinhala : english;
+  }
 
   @override
   void dispose() {
@@ -808,8 +855,47 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
     );
   }
 
-  String _bookingValue(Map<String, String> booking, String field) =>
-      booking['$field${_isSinhala ? 'Si' : 'En'}'] ?? '';
+  String _bookingValue(Map<String, String> booking, String field) {
+    final explicit =
+        booking['$field${_isTamil ? 'Ta' : (_isSinhala ? 'Si' : 'En')}'];
+    if (explicit != null) return explicit;
+    final value =
+        booking['$field${_isSinhala ? 'Si' : 'En'}'] ??
+        booking['${field}En'] ??
+        '';
+    if (!_isTamil) return value;
+    return switch (value) {
+      'Building Plan Approvals & Site Inspections' =>
+        'கட்டிட திட்ட அனுமதி மற்றும் தள ஆய்வுகள்',
+      'Assessment Tax & Ownership Registration' =>
+        'மதிப்பீட்டு வரி மற்றும் உரிமைப் பதிவேடு',
+      'Trade, Liquor & Business Licensing' =>
+        'வர்த்தக, மதுபான மற்றும் வணிக உரிமங்கள்',
+      'Certificate of Conformance (COC)' => 'இணக்கச் சான்றிதழ் (COC)',
+      'Community & Cultural Events' => 'சமூக மற்றும் கலாசார நிகழ்வுகள்',
+      'Cremation & Funeral Services' => 'தகனம் மற்றும் இறப்பு சேவைகள்',
+      'Sports Tournament & Ground Booking' =>
+        'விளையாட்டுப் போட்டி மற்றும் மைதான முன்பதிவு',
+      'Community Welfare Services' => 'சமூக நல சேவைகள்',
+      'Chief Planning Engineer • Planning Dept, 1st Floor' =>
+        'தலைமை திட்டமிடல் பொறியாளர் • திட்டமிடல் துறை, முதல் தளம்',
+      'Chief Revenue Officer • Finance & Revenue Division' =>
+        'தலைமை வருமான அதிகாரி • நிதி மற்றும் வருமான பிரிவு',
+      'Deputy Licensing Officer • Trade Services Desk' =>
+        'உதவி உரிமம் அதிகாரி • வர்த்தக சேவை மேசை',
+      'Municipal Environmental Officer • Health Division' =>
+        'நகரசபை சுற்றுச்சூழல் அதிகாரி • சுகாதார பிரிவு',
+      'Homagama North' => 'ஹோமகம வடக்கு',
+      'Pitipana North' => 'பிட்டிபன வடக்கு',
+      'Approved' => 'அங்கீகரிக்கப்பட்டது',
+      'Rescheduled' => 'மறு நேரம் ஒதுக்கப்பட்டது',
+      'Rejected' => 'நிராகரிக்கப்பட்டது',
+      'Completed' => 'முடிந்தது',
+      'Pending' => 'நிலுவையில்',
+      'No-show' => 'வரவில்லை',
+      _ => value,
+    };
+  }
 
   String _statusLabel(String status) {
     switch (status) {

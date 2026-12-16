@@ -55,9 +55,55 @@ class _LettersPageState extends State<LettersPage> {
   PlatformFile? _letterAttachment;
 
   bool get _isSinhala => widget.languageCode == 'si';
+  bool get _isTamil => widget.languageCode == 'ta';
 
-  String _text(String english, String sinhala) =>
-      _isSinhala ? sinhala : english;
+  String _text(String english, String sinhala, [String? tamil]) {
+    if (_isTamil) {
+      if (tamil != null) return tamil;
+      const translations = <String, String>{
+        'Letter Requests & Official Correspondence':
+            'கடிதக் கோரிக்கைகள் மற்றும் அதிகாரப்பூர்வ தொடர்பு',
+        'Citizen letter requests and tracking':
+            'குடிமக்கள் கடிதக் கோரிக்கைகள் மற்றும் கண்காணிப்பு',
+        'Quick Services': 'விரைவுச் சேவைகள்',
+        'My Letter Requests': 'எனது கடிதக் கோரிக்கைகள்',
+        'New Letter Request': 'புதிய கடிதக் கோரிக்கை',
+        'View All': 'அனைத்தையும் காண்க',
+        'Search': 'தேடல்',
+        'All Categories': 'அனைத்து வகைகள்',
+        'All Status': 'அனைத்து நிலைகள்',
+        'Download': 'பதிவிறக்கு',
+        'Close': 'மூடு',
+        'Close Dossier': 'ஆவணத்தை மூடு',
+        'Submit': 'சமர்ப்பிக்கவும்',
+        'Cancel': 'ரத்து செய்',
+        'Pending': 'நிலுவையில்',
+        'Resolved': 'தீர்க்கப்பட்டது',
+        'In Transit': 'பரிமாற்றத்தில்',
+        'In Review': 'சீராய்வில்',
+      };
+      return translations[english] ?? english;
+    }
+    return _isSinhala ? sinhala : english;
+  }
+
+  String _letterText(String value) {
+    if (!_isTamil) return value;
+    return switch (value) {
+      'Building and planning' => 'கட்டிட மற்றும் திட்டமிடல்',
+      'Land and property' => 'நிலம் மற்றும் சொத்து',
+      'Water and utilities' => 'குடிநீர் மற்றும் பொதுச் சேவைகள்',
+      'Building Permit approval Letter' => 'கட்டிட அனுமதி ஒப்புதல் கடிதம்',
+      'Land ownership confirmation' => 'நில உரிமை உறுதிப்பத்திரம்',
+      'Property valuation notice' => 'சொத்து மதிப்பீட்டு அறிவிப்பு',
+      'Water connection inquiry response' => 'குடிநீர் இணைப்பு விசாரணை பதில்',
+      'IN REVIEW' => 'சீராய்வில்',
+      'IN TRANSIT' => 'பரிமாற்றத்தில்',
+      'RESOLVED' => 'தீர்க்கப்பட்டது',
+      'RETURNED' => 'திருப்பிய அனுப்பப்பட்டது',
+      _ => value,
+    };
+  }
 
   static const _pendingLetters = [
     (
@@ -571,11 +617,11 @@ class _LettersPageState extends State<LettersPage> {
           itemBuilder: (context, index) {
             final letter = letters[index];
             return _letterCard(
-              title: letter.title,
+              title: _letterText(letter.title),
               date: letter.date,
               reference: letter.reference,
-              department: letter.department,
-              status: letter.status,
+              department: _letterText(letter.department),
+              status: _letterText(letter.status),
               onTap: () {
                 final selected = _myLetters.firstWhere(
                   (record) => '#${record.id}' == letter.reference,
@@ -835,7 +881,7 @@ class _LettersPageState extends State<LettersPage> {
             ],
           ),
           Text(
-            letter.title,
+            _letterText(letter.title),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
@@ -1380,7 +1426,7 @@ class _LettersPageState extends State<LettersPage> {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    letter.status,
+                    _letterText(letter.status),
                     style: TextStyle(
                       color: statusColor,
                       fontSize: 7,
@@ -1445,7 +1491,7 @@ class _LettersPageState extends State<LettersPage> {
                           ),
                           _letterMetadata(
                             Icons.apartment_outlined,
-                            letter.department,
+                            _letterText(letter.department),
                           ),
                         ],
                       ),

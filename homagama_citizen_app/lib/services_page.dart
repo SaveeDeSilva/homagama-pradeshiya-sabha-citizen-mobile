@@ -28,17 +28,16 @@ class _ServicesPageState extends State<ServicesPage> {
           'description': 'எங்கள் ஒருங்கிணைந்த நுழைவாயில் மூலம் அத்தியாவசிய நகராட்சி சேவைகளை அணுகுங்கள், விண்ணப்பங்களை கண்காணியுங்கள் மற்றும் பிரதேச சபையுடன் இணையுங்கள்.',
           'searchLabel': 'சேவைகளை வடிகட்டு',
           'searchHint': 'சேவைகளைத் தேடுங்கள்...',
-          'noServices': 'No services found',
-          'trySearch': 'Try searching with a different keyword.',
+          'noServices': 'சேவைகள் எதுவும் கிடைக்கவில்லை',
+          'trySearch': 'வேறு சொல்லைப் பயன்படுத்தித் தேடுங்கள்.',
           'complaints': 'குடிமக்கள் முறைப்பாடுகள்',
           'complaintsDescription': 'சாலை பழுதுபார்க்கும் பணிகள், தெரு விளக்குகள் அல்லது கழிவுப் பிரச்சினைகளை நேரடியாக பிரதேச சபைக்குத் தெரியப்படுத்துங்கள்.',
-          'appointments': 'Appointments & Reservations',
-          'appointmentsDescription':
-              'Schedule appointments with officials and reserve facilities offered by the Pradeshiya Sabha.',
+          'appointments': 'நியமனங்கள் மற்றும் முன்பதிவுகள்',
+          'appointmentsDescription': 'அதிகாரிகளுடன் நியமனங்களை ஏற்பாடு செய்து பிரதேச சபை வழங்கும் வசதிகளை முன்பதிவு செய்யுங்கள்.',
           'letters': 'கடிதக் கோரிக்கைகள்',
           'lettersDescription': 'நன்னடத்தைச் சான்றிதழ்கள், வசிப்பிடச் சான்றிதழ்கள் மற்றும் அதிகாரபூர்வ ஆவணங்களுக்கு விண்ணப்பிக்கவும்.',
           'services': 'சேவைகள்',
-          'selected': 'selected',
+          'selected': 'தேர்ந்தெடுக்கப்பட்டது',
         }
       : widget.languageCode == 'si'
       ? {
@@ -302,99 +301,6 @@ class _ServicesPageState extends State<ServicesPage> {
     );
   }
 
-<<<<<<< HEAD
-  Widget _buildHeader(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          color: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            runSpacing: 8,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    'assets/logo.png',
-                    width: 42,
-                    height: 42,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.account_balance,
-                      color: maroon,
-                      size: 38,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    widget.languageCode == 'ta'
-                        ? 'ஹோமகம பிரதேச சபை'
-                        : 'Homagama Pradeshiya Sabha',
-                    style: const TextStyle(
-                      color: Color(0xFF374151),
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              const Text(
-                '+94 11 285 5230',
-                style: TextStyle(
-                  color: Color(0xFF4B5563),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Container(
-          width: double.infinity,
-          color: maroon,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          child: Row(
-            children: [
-              IconButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: const Icon(Icons.arrow_back, color: Colors.white),
-                tooltip: 'Back to dashboard',
-              ),
-              Expanded(
-                child: Text(
-                  copy['services']!,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const Icon(Icons.verified_user, color: Colors.white, size: 18),
-              const SizedBox(width: 8),
-              Text(
-                widget.languageCode == 'ta'
-                    ? 'சரிபார்க்கப்பட்ட குடிமகன்'
-                    : 'Verified Citizen',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-=======
->>>>>>> 810715d (Modified)
   Widget _buildEmptyState() {
     return Container(
       width: double.infinity,

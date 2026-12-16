@@ -147,9 +147,31 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
   bool _agreedToTerms = false;
 
   bool get _isSinhala => widget.languageCode == 'si';
+  bool get _isTamil => widget.languageCode == 'ta';
 
-  String _text(String english, String sinhala) =>
-      _isSinhala ? sinhala : english;
+  String _text(String english, String sinhala, [String? tamil]) {
+    if (_isTamil) {
+      if (tamil != null) return tamil;
+      return switch (english) {
+        'Facility Reservation Catalog' => 'வசதி முன்பதிவு பட்டியல்',
+        'Search facilities...' => 'வசதிகளைத் தேடுங்கள்...',
+        'Facility' => 'வசதி',
+        'Category' => 'வகை',
+        'Capacity' => 'திறன்',
+        'Price' => 'கட்டணம்',
+        'Book Now' => 'இப்போது முன்பதிவு செய்யவும்',
+        'Next' => 'அடுத்து',
+        'Back' => 'பின்செல்',
+        'Submit' => 'சமர்ப்பிக்கவும்',
+        'Cancel' => 'ரத்து செய்',
+        'Time' => 'நேரம்',
+        'Date' => 'தேதி',
+        'Applicant name' => 'விண்ணப்பதாரர் பெயர்',
+        _ => english,
+      };
+    }
+    return _isSinhala ? sinhala : english;
+  }
 
   @override
   void initState() {
@@ -601,7 +623,20 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
                   const SizedBox(width: 5),
                   Expanded(
                     child: Text(
-                      _isSinhala ? category.si : category.en,
+                      _isTamil
+                          ? switch (category.en) {
+                              'Event Halls' => 'நிகழ்வு மண்டபங்கள்',
+                              'Sports Grounds' => 'விளையாட்டு மைதானங்கள்',
+                              'Community Centers' => 'சமூக மையங்கள்',
+                              'Public Parks' => 'பொது பூங்காக்கள்',
+                              'Crematoriums' => 'தகன மண்டபங்கள்',
+                              'Funeral Parlours' => 'இறப்பு சடங்கு மண்டபங்கள்',
+                              'Gully Bowser' => 'குளி பவுசர்',
+                              'Vehicles & Machinery' =>
+                                'வாகனங்களும் இயந்திரங்களும்',
+                              _ => category.en,
+                            }
+                          : (_isSinhala ? category.si : category.en),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 9, color: _facilityText),
@@ -794,7 +829,11 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
-                      (_isSinhala ? asset.categorySi : asset.categoryEn)
+                      (_isTamil
+                              ? asset.categoryTa
+                              : (_isSinhala
+                                    ? asset.categorySi
+                                    : asset.categoryEn))
                           .toUpperCase(),
                       style: const TextStyle(
                         color: _facilityText,
@@ -814,7 +853,9 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _isSinhala ? asset.nameSi : asset.nameEn,
+                    _isTamil
+                        ? asset.nameTa
+                        : (_isSinhala ? asset.nameSi : asset.nameEn),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -825,7 +866,11 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    _isSinhala ? asset.descriptionSi : asset.descriptionEn,
+                    _isTamil
+                        ? asset.descriptionTa
+                        : (_isSinhala
+                              ? asset.descriptionSi
+                              : asset.descriptionEn),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -1007,7 +1052,21 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
       'නොවැම්බර්',
       'දෙසැම්බර්',
     ];
-    return (_isSinhala ? sinhala : english)[month - 1];
+    const tamil = [
+      'ஜனவரி',
+      'பிப்ரவரி',
+      'மார்ச்',
+      'ஏப்ரல்',
+      'மே',
+      'ஜூன்',
+      'ஜூலை',
+      'ஆகஸ்ட்',
+      'செப்டம்பர்',
+      'அக்டோபர்',
+      'நவம்பர்',
+      'டிசம்பர்',
+    ];
+    return (_isTamil ? tamil : (_isSinhala ? sinhala : english))[month - 1];
   }
 
   Widget _buildWizard() {
@@ -1098,7 +1157,11 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _text(facility.categoryEn, facility.categorySi),
+                  _text(
+                    facility.categoryEn,
+                    facility.categorySi,
+                    facility.categoryTa,
+                  ),
                   style: const TextStyle(
                     color: _facilityMaroon,
                     fontSize: 9,
@@ -1107,7 +1170,7 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  _text(facility.nameEn, facility.nameSi),
+                  _text(facility.nameEn, facility.nameSi, facility.nameTa),
                   style: const TextStyle(
                     color: _facilityText,
                     fontSize: 13,
@@ -1115,7 +1178,11 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
                   ),
                 ),
                 Text(
-                  _text(facility.descriptionEn, facility.descriptionSi),
+                  _text(
+                    facility.descriptionEn,
+                    facility.descriptionSi,
+                    facility.descriptionTa,
+                  ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -1233,9 +1300,11 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
     );
     final maxMonth = DateTime(_today.year, _today.month + 6);
     final minMonth = DateTime(_today.year, _today.month);
-    final dayNames = _isSinhala
-        ? const ['ඉ', 'ස', 'අ', 'බ', 'බ්‍ර', 'සි', 'සෙ']
-        : const ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    final dayNames = _isTamil
+        ? const ['ஞா', 'தி', 'செ', 'பு', 'வி', 'வெ', 'சனி']
+        : (_isSinhala
+              ? const ['ඉ', 'ස', 'අ', 'බ', 'බ්‍ර', 'සි', 'සෙ']
+              : const ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -1471,7 +1540,14 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
   Widget _timeSlot(int index, DateTime date, String dateStatus) {
     final booked = dateStatus == 'limited' && (date.day + index) % 3 == 0;
     final selected = _selectedSlot == index;
-    final label = _isSinhala ? _timeSlots[index].si : _timeSlots[index].en;
+    final label = _isTamil
+        ? switch (index) {
+            0 => 'மு.ப. 08:30 - மு.ப. 10:30',
+            1 => 'மு.ப. 10:30 - பி.ப. 12:30',
+            2 => 'பி.ப. 01:30 - பி.ப. 03:30',
+            _ => 'பி.ப. 03:30 - பி.ப. 05:30',
+          }
+        : (_isSinhala ? _timeSlots[index].si : _timeSlots[index].en);
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: OutlinedButton(
@@ -1545,7 +1621,12 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
                 style: const TextStyle(fontSize: 10),
               ),
               Text(
-                '${_text('Time', 'වේලාව')}: ${_isSinhala ? _timeSlots[_selectedSlot!].si : _timeSlots[_selectedSlot!].en}',
+                '${_text('Time', 'වේලාව', 'நேரம்')}: ${_isTamil ? switch (_selectedSlot!) {
+                        0 => 'மு.ப. 08:30 - மு.ப. 10:30',
+                        1 => 'மு.ப. 10:30 - பி.ப. 12:30',
+                        2 => 'பி.ப. 01:30 - பி.ப. 03:30',
+                        _ => 'பி.ப. 03:30 - பி.ப. 05:30',
+                      } : (_isSinhala ? _timeSlots[_selectedSlot!].si : _timeSlots[_selectedSlot!].en)}',
                 style: const TextStyle(fontSize: 10),
               ),
             ],
@@ -1790,4 +1871,35 @@ class _FacilityAsset {
     required this.icon,
     required this.imageAsset,
   });
+
+  String get nameTa => switch (id) {
+    'central-town-hall' => 'மத்திய நகர மண்டபம்',
+    'sports-ground' => 'ஹோமகம பொது விளையாட்டு மைதானம்',
+    'crematorium' => 'ஹோமகம தகன மண்டபம்',
+    'water-bowser' => 'நகரசபை குடிநீர் பவுசர் (6000L)',
+    'avamangala-hall' => 'அவமங்கல உத்சவ சாலா',
+    'gully-bowser' => 'குளி பவுசர் சேவை (6000L)',
+    _ => nameEn,
+  };
+
+  String get categoryTa => switch (categoryEn) {
+    'Community Centers' => 'சமூக மையங்கள்',
+    'Sports Grounds' => 'விளையாட்டு மைதானங்கள்',
+    'Crematoriums' => 'தகன மண்டபங்கள்',
+    'Vehicles & Machinery' => 'வாகனங்களும் இயந்திரங்களும்',
+    'Funeral Parlours' => 'இறப்பு சடங்கு மண்டபங்கள்',
+    'Gully Bowser' => 'குளி பவுசர்',
+    _ => categoryEn,
+  };
+
+  String get descriptionTa => switch (id) {
+    'central-town-hall' => 'ஒலி/ஒளி வசதிகளுடன் மக்களின் கூட்டங்கள், மாநாடுகள் மற்றும் விழாக்களுக்கான முக்கிய மண்டபம்.',
+    'sports-ground' => 'விளக்கு மற்றும் பார்வையாளர் மண்டபத்துடன் கூடிய கிரிக்கெட் மற்றும் தடகள மைதானம்.',
+    'crematorium' =>
+      'அர்ச்சனை மண்டபம் மற்றும் விழா மண்டபத்துடன் நவீன LP எரிவாயு தகன மண்டபம்.',
+    'water-bowser' => 'சமூக நிகழ்வுகள் அல்லது வீட்டு குடிநீர் தட்டுப்பாட்டுக்கு நகரசபை குடிநீர் வழங்கும் சேவை.',
+    'avamangala-hall' => 'குளிர்சாதன மற்றும் குளிர்சாதன வசதி இல்லாத முன்பதிவு விருப்பங்களுடன் இறப்பு மண்டபம்.',
+    'gully-bowser' => 'நகரசபை வாகனம் மற்றும் இயக்குனருடன் கழிவுநீர் குளங்கள் மற்றும் கழிவறை தொட்டி சுத்தம் செய்யும் சேவை.',
+    _ => descriptionEn,
+  };
 }

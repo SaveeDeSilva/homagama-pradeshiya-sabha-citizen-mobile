@@ -28,9 +28,40 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
   String _selectedTab = 'overview';
   String _complaintReturnTab = 'overview';
   bool get _isSinhala => widget.languageCode == 'si';
+  bool get _isTamil => widget.languageCode == 'ta';
 
-  String _text(String english, String sinhala) =>
-      _isSinhala ? sinhala : english;
+  String _text(String english, String sinhala, [String? tamil]) {
+    if (_isTamil) {
+      if (tamil != null) return tamil;
+      const translations = <String, String>{
+        'Citizen Complaints & Grievance Support':
+            'குடிமக்கள் முறைப்பாடுகள் மற்றும் நிவாரண ஆதரவு',
+        'Active complaints and inquiries':
+            'செயலில் உள்ள முறைப்பாடுகள் மற்றும் விசாரணைகள்',
+        'Complaints Summary': 'முறைப்பாட்டு சுருக்கம்',
+        'View complaints': 'முறைப்பாடுகளைக் காண்க',
+        'Report Online': 'இணையத்தில் தெரிவிக்கவும்',
+        'Submit a complaint': 'முறைப்பாட்டை சமர்ப்பிக்கவும்',
+        'My Complaints': 'எனது முறைப்பாடுகள்',
+        'File a new complaint': 'புதிய முறைப்பாட்டை பதிவு செய்யவும்',
+        'Lodge a Request': 'கோரிக்கையை சமர்ப்பிக்கவும்',
+        'Pending Review': 'சீராய்வில் நிலுவையில்',
+        'In Progress': 'செயல்பாட்டில்',
+        'Resolved': 'தீர்க்கப்பட்டது',
+        'All Status': 'அனைத்து நிலைகள்',
+        'All Categories': 'அனைத்து வகைகள்',
+        'Close': 'மூடு',
+        'Cancel': 'ரத்து செய்',
+        'Download Tracking Slip': 'கண்காணிப்பு சீட்டை பதிவிறக்கவும்',
+        'Download Officer Tracking Slip':
+            'அதிகாரி கண்காணிப்பு சீட்டை பதிவிறக்கவும்',
+        'Applicant name': 'விண்ணப்பதாரர் பெயர்',
+        'Complaint details': 'முறைப்பாட்டு விவரங்கள்',
+      };
+      return translations[english] ?? english;
+    }
+    return _isSinhala ? sinhala : english;
+  }
 
   final List<Map<String, dynamic>> complaints = [
     {
@@ -145,6 +176,30 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
   ];
 
   String _complaintValue(Map<String, dynamic> complaint, String field) {
+    if (_isTamil) {
+      final explicit = complaint['${field}Ta'];
+      if (explicit != null) return explicit.toString();
+      final value = complaint[field].toString();
+      return switch (value) {
+        'Cracked municipal retaining wall near bus halt' =>
+          'பேருந்து நிறுத்தத்திற்கு அருகிலுள்ள நகரசபை சுவர் விரிசல்',
+        'Garbage compactor missed commercial lane collection' =>
+          'வணிகத் தெரு கழிவு சேகரிப்பு வாகனம் வரவில்லை',
+        'Building Maintenance & Public Safety' =>
+          'கட்டிட பராமரிப்பு மற்றும் பொதுப் பாதுகாப்பு',
+        'Waste Collection & Garbage' => 'கழிவு சேகரிப்பு',
+        'Road Damage & Potholes' => 'சாலை சேதமும் குழிகளும்',
+        'Street Lighting Failure' => 'தெரு விளக்கு பழுது',
+        'Zonal Intake Officer' => 'மண்டல வரவேற்பு அதிகாரி',
+        'Sanitation Overseer' => 'சுகாதார மேற்பார்வையாளர்',
+        'Applicant name' => 'விண்ணப்பதாரர் பெயர்',
+        'View Details' => 'விவரங்களை காண்க',
+        'Close Details' => 'விவரங்களை மூடு',
+        'Download Officer Tracking Slip' =>
+          'அதிகாரி கண்காணிப்பு சீட்டை பதிவிறக்கு',
+        _ => value,
+      };
+    }
     if (_isSinhala) {
       return (complaint['${field}Si'] ?? complaint[field]).toString();
     }
@@ -152,6 +207,20 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
   }
 
   String _statusLabel(String status) {
+    if (_isTamil) {
+      switch (status) {
+        case 'PENDING':
+          return 'சீராய்வில்';
+        case 'IN PROGRESS':
+          return 'செயல்பாட்டில்';
+        case 'RESOLVED':
+          return 'தீர்க்கப்பட்டது';
+        case 'REJECTED':
+          return 'நிராகரிக்கப்பட்டது';
+        default:
+          return 'அனைத்து நிலைகள்';
+      }
+    }
     if (!_isSinhala) {
       switch (status) {
         case 'PENDING':
@@ -181,6 +250,16 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
   }
 
   String _categoryLabelForFilter(String category) {
+    if (_isTamil) {
+      return switch (category) {
+        'Building Maintenance' => 'கட்டிட பராமரிப்பு',
+        'Waste Collection' => 'கழிவு சேகரிப்பு',
+        'Road Damage' => 'சாலை சேதம்',
+        'Street Lighting' => 'தெரு ஒளி',
+        'Water Supply' => 'குடிநீர் விநியோகமும் வடிகால்களும்',
+        _ => 'அனைத்து வகைகள்',
+      };
+    }
     return switch (category) {
       'Building Maintenance' => _text(
         'Building Maintenance',
@@ -2627,11 +2706,39 @@ class _ComplaintFormState extends State<ComplaintForm> {
   ];
 
   bool get _isSinhala => widget.languageCode == 'si';
+  bool get _isTamil => widget.languageCode == 'ta';
 
-  String _text(String english, String sinhala) =>
-      _isSinhala ? sinhala : english;
+  String _text(String english, String sinhala, [String? tamil]) {
+    if (_isTamil) {
+      if (tamil != null) return tamil;
+      return switch (english) {
+        'Complaint Form' => 'முறைப்பாட்டு படிவம்',
+        'Submit Complaint' => 'முறைப்பாட்டை சமர்ப்பிக்கவும்',
+        'Cancel' => 'ரத்து செய்',
+        'Full Name' => 'முழு பெயர்',
+        'Mobile Number' => 'மொபைல் எண்',
+        'Category' => 'வகை',
+        'Location' => 'இடம்',
+        'Description' => 'விளக்கம்',
+        'Incident Date' => 'சம்பவ தேதி',
+        _ => english,
+      };
+    }
+    return _isSinhala ? sinhala : english;
+  }
 
   String _categoryLabel(String category) {
+    if (_isTamil) {
+      return switch (category) {
+        'Water Supply & Drainage' => 'குடிநீர் வழங்கல் மற்றும் வடிகால்',
+        'Waste Collection & Garbage' => 'கழிவு சேகரிப்பு',
+        'Road Damage & Potholes' => 'சாலை சேதமும் குழிகளும்',
+        'Street Lighting Failure' => 'தெரு விளக்கு பழுது',
+        'Building Maintenance & Public Safety' =>
+          'கட்டிட பராமரிப்பு மற்றும் பொதுப் பாதுகாப்பு',
+        _ => category,
+      };
+    }
     if (!_isSinhala) return category;
 
     return switch (category) {

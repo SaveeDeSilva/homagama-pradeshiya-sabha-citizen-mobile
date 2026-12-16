@@ -125,11 +125,17 @@ class PortalHeader extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(isSinhala ? 'උදව් සහ නිතර අසන ප්‍රශ්න' : 'Help & FAQ'),
+        title: Text(
+          isTamil
+              ? 'உதவி மற்றும் கேள்விகள்'
+              : (isSinhala ? 'උදව් සහ නිතර අසන ප්‍රශ්න' : 'Help & FAQ'),
+        ),
         content: Text(
           isSinhala
               ? 'පුරවැසි සේවා, අයදුම්පත් හෝ ගෙවීම් පිළිබඳ සහාය සඳහා +94 11 285 5230 අමතන්න.'
-              : 'For support with citizen services, applications or payments, call +94 11 285 5230.',
+              : (isTamil
+                    ? 'குடிமக்கள் சேவைகள், விண்ணப்பங்கள் அல்லது கட்டணங்களுக்கு +94 11 285 5230 அழைக்கவும்.'
+                    : 'For support with citizen services, applications or payments, call +94 11 285 5230.'),
         ),
         actions: [
           TextButton(
@@ -147,11 +153,17 @@ class PortalHeader extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(isSinhala ? 'සත්‍යාපිත පුරවැසියා' : 'Verified Citizen'),
+        title: Text(
+          isTamil
+              ? 'சரிபார்க்கப்பட்ட குடிமகன்'
+              : (isSinhala ? 'සත්‍යාපිත පුරවැසියා' : 'Verified Citizen'),
+        ),
         content: Text(
           isSinhala
               ? 'ජාතික හැඳුනුම්පත් අංකය: 199012345678\nදුරකථන අංකය: +94 71 234 5678'
-              : 'NIC: 199012345678\n+94 71 234 5678',
+              : (isTamil
+                    ? 'தேசிய அடையாள அட்டை: 199012345678\nதொலைபேசி: +94 71 234 5678'
+                    : 'NIC: 199012345678\n+94 71 234 5678'),
         ),
         actions: [
           TextButton(
@@ -253,7 +265,11 @@ class PortalHeader extends StatelessWidget {
                                 ),
                               ),
                               IconButton(
-                                tooltip: 'Help & FAQ',
+                                tooltip: languageCode == 'si'
+                                    ? 'උදව් සහ නිතර අසන ප්‍රශ්න'
+                                    : (languageCode == 'ta'
+                                          ? 'உதவி மற்றும் கேள்விகள்'
+                                          : 'Help & FAQ'),
                                 onPressed: () => _showHelp(context),
                                 icon: const Icon(
                                   Icons.help_outline,
@@ -456,7 +472,11 @@ class PortalHeader extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Help & FAQ',
+                    tooltip: languageCode == 'si'
+                        ? 'උදව් සහ නිතර අසන ප්‍රශ්න'
+                        : (languageCode == 'ta'
+                              ? 'உதவி மற்றும் கேள்விகள்'
+                              : 'Help & FAQ'),
                     onPressed: () => _showHelp(context),
                     visualDensity: VisualDensity.compact,
                     icon: const Icon(
@@ -570,7 +590,7 @@ class HeroBanner extends StatelessWidget {
             'pending': 'Pending Appointment',
           },
           'si': {
-            'greeting': 'සාදරයෙන් පිළිගනිමු, Verified Citizen',
+            'greeting': 'සාදරයෙන් පිළිගනිමු, සත්‍යාපිත පුරවැසියා',
             'description': 'අපගේ ඒකාබද්ධ ඩිජිටල් ද්වාරය වෙත සාදරයෙන් පිළිගනිමු. සියලුම පුරවැසියන් සඳහා විනිවිදභාවයෙන් යුත් කාර්යක්ෂම පරිපාලන සේවාවක් ලබා දීමට අපි කැපවී සිටිමු.',
             'active': 'සක්‍රිය පැමිණිලි',
             'pending': 'පොරොත්තු හමුවීම',
@@ -690,6 +710,16 @@ class HeroBanner extends StatelessWidget {
                     child: HeroStatisticCard(
                       number: '1',
                       label: copy['pending']!,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => appointments.AppointmentsPage(
+                              languageCode: languageCode,
+                              openMyBookings: true,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -1073,6 +1103,64 @@ class StatusUpdatesSection extends StatelessWidget {
     },
   ];
 
+  String _localizedUpdate(int index, String field) {
+    final english = updates[index][field]!;
+    if (languageCode != 'ta') {
+      if (languageCode == 'si') {
+        const sinhala = [
+          [
+            'අද, පෙ.ව. 09:45',
+            'අයදුම්පත #HMG-4521 අනුමත කරන ලදී',
+            'ඔබගේ ගොඩනැගිලි බලපත්‍ර ඉල්ලීම ඉංජිනේරු අංශය විසින් සමාලෝචනය කර අනුමත කරන ලදී.',
+          ],
+          [
+            'ඊයේ, ප.ව. 04:20',
+            'කසළ එකතු කිරීමේ යාවත්කාලීනය',
+            'අධික වැස්ස හේතුවෙන් 04 කලාපයේ සම්මත මාර්ගය පැය 2කින් ප්‍රමාද වී ඇත.',
+          ],
+          [
+            'දින 2කට පෙර',
+            'හමුවීම් මතක් කිරීම',
+            'සභාපතිගේ ලේකම් සමඟ හමුව බදාදා පෙ.ව. 10:30 ට තහවුරු කර ඇත.',
+          ],
+          [
+            'දින 3කට පෙර',
+            'විමසුම විසඳා ඇත',
+            'ටිකට් #CR-882: හතරවන මංතීරු තීරයේ වීදි පහන් පහළ ගාල් කර ඇත.',
+          ],
+        ];
+        return sinhala[index][_fieldIndex(field)];
+      }
+      return english;
+    }
+    const tamil = [
+      [
+        'இன்று, மு.ப. 09:45',
+        'விண்ணப்பம் #HMG-4521 அங்கீகரிக்கப்பட்டது',
+        'உங்கள் கட்டிட அனுமதி கோரிக்கை பொறியியல் துறையால் மதிப்பாய்வு செய்யப்பட்டு அங்கீகரிக்கப்பட்டது.',
+      ],
+      [
+        'நேற்று, பி.ப. 04:20',
+        'கழிவு சேகரிப்பு புதுப்பிப்பு',
+        'கடுமையான மழை காரணமாக 04 வது மண்டலத்தில் வழக்கமான சேகரிப்பு 2 மணி நேரம் தாமதமாக உள்ளது.',
+      ],
+      [
+        '2 நாட்களுக்கு முன்பு',
+        'நியமன நினைவூட்டல்',
+        'தலைவரின் செயலாளர் சந்திப்பு புதன்கிழமை மு.ப. 10:30க்கு உறுதிசெய்யப்பட்டுள்ளது.',
+      ],
+      [
+        '3 நாட்களுக்கு முன்பு',
+        'விசாரணை தீர்க்கப்பட்டது',
+        'டிக்கெட் #CR-882: 4வது குறுக்குத் தெருவின் தெரு விளக்கு மாற்றப்பட்டுள்ளது.',
+      ],
+    ];
+    return tamil[index][_fieldIndex(field)];
+  }
+
+  int _fieldIndex(String field) =>
+      field == 'time' ? 0 : (field == 'title' ? 1 : 2);
+
   @override
   Widget build(BuildContext context) {
     final labels =
@@ -1126,9 +1214,9 @@ class StatusUpdatesSection extends StatelessWidget {
               children: List.generate(
                 updates.length,
                 (index) => StatusTimelineItem(
-                  time: updates[index]['time']!,
-                  title: updates[index]['title']!,
-                  description: updates[index]['description']!,
+                  time: _localizedUpdate(index, 'time'),
+                  title: _localizedUpdate(index, 'title'),
+                  description: _localizedUpdate(index, 'description'),
                   isLast: index == updates.length - 1,
                 ),
               ),
@@ -1137,8 +1225,12 @@ class StatusUpdatesSection extends StatelessWidget {
           InkWell(
             onTap: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Showing full notification history...'),
+                SnackBar(
+                  content: Text(
+                    languageCode == 'si'
+                        ? 'සම්පූර්ණ දැනුම්දීම් ඉතිහාසය පෙන්වමින්.'
+                        : 'Showing full notification history...',
+                  ),
                 ),
               );
             },
@@ -1285,7 +1377,7 @@ class _NewsSectionState extends State<NewsSection> {
       'en': 'Latest Announcements',
       'si': 'නවීනතම නිවේදන',
       'ta': 'குடிமக்கள் செய்திகள் மற்றும் அறிவிப்புகள்',
-    }[languageCode]!;
+    }[widget.languageCode]!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1334,6 +1426,7 @@ class _NewsSectionState extends State<NewsSection> {
               itemBuilder: (context, index) {
                 return NewsCard(
                   item: _news[(_newsOffset + index) % _news.length],
+                  languageCode: widget.languageCode,
                 );
               },
             );
@@ -1388,11 +1481,78 @@ class NewsItemData {
 // NEWS CARD
 class NewsCard extends StatelessWidget {
   final NewsItemData item;
+  final String languageCode;
 
-  const NewsCard({super.key, required this.item});
+  const NewsCard({super.key, required this.item, required this.languageCode});
 
   @override
   Widget build(BuildContext context) {
+    final isSinhala = languageCode == 'si';
+    final isTamil = languageCode == 'ta';
+    final localizedTag = isTamil
+        ? switch (item.tag) {
+            'Development' => 'மேம்பாடு',
+            'Public Notice' => 'பொது அறிவிப்பு',
+            'Sustainability' => 'நிலைத்தன்மை',
+            _ => item.tag,
+          }
+        : isSinhala
+        ? switch (item.tag) {
+            'Development' => 'සංවර්ධනය',
+            'Public Notice' => 'පොදු දැනුම්දීම',
+            'Sustainability' => 'තිරසාරත්වය',
+            _ => item.tag,
+          }
+        : item.tag;
+    final localizedTitle = isTamil
+        ? switch (item.title) {
+            'New Community Center Opening' => 'புதிய சமூக மைய திறப்பு',
+            'Town Hall Meeting: Road Planning' =>
+              'நகர மன்ற கூட்டம்: சாலை திட்டமிடல்',
+            'Solar Initiative Phase 1' => 'சூரியத் திட்டம் - கட்டம் 1',
+            _ => item.title,
+          }
+        : isSinhala
+        ? switch (item.title) {
+            'New Community Center Opening' =>
+              'නව ප්‍රජා මධ්‍යස්ථානය විවෘත කිරීම',
+            'Town Hall Meeting: Road Planning' =>
+              'නගර ශාලා රැස්වීම: මාර්ග සැලසුම් කිරීම',
+            'Solar Initiative Phase 1' =>
+              'සූර්ය බලශක්ති සංවර්ධන ව්‍යාපාරය - 1 වටය',
+            _ => item.title,
+          }
+        : item.title;
+    final localizedDescription = isTamil
+        ? switch (item.title) {
+            'New Community Center Opening' => 'ஹோமகம டிஜிட்டல் மையத்தின் இரண்டாம் கட்ட விரிவாக்கம் முடிந்து அனைவருக்கும் திறக்கப்பட்டுள்ளது.',
+            'Town Hall Meeting: Road Planning' => 'முன்மொழியப்பட்ட மாற்றுப் பாதை குறித்து விவாதிக்கவும் உங்கள் கருத்துகளை வழங்கவும் வெள்ளிக்கிழமை மைய மண்டபத்தில் சேருங்கள்.',
+            'Solar Initiative Phase 1' => '15 நகரசபை அலுவலகங்களில் சூரியப் பலகைகள் நிறுவப்பட்டு ஹோமகம பச்சையான எதிர்காலத்தை நோக்கி நகருகிறது.',
+            _ => item.description,
+          }
+        : isSinhala
+        ? switch (item.title) {
+            'New Community Center Opening' => 'හෝමාගම ඩිජිටල් කේන්ද්‍රයේ දෙවන අදියර පුළුල් කිරීම සම්පූර්ණ වී සියලුම පුරවැසියන් සඳහා විවෘත කර ඇත.',
+            'Town Hall Meeting: Road Planning' => 'යෝජිත මංතීරු මාර්ගය සාකච්ඡා කිරීමට සහ ප්‍රජා අදහස් ලබා දීමට සිකුරාදා ප්‍රධාන ශාලාවේදී එක්වන්න.',
+            'Solar Initiative Phase 1' => 'නාගරික කාර්යාල ගොඩනැගිලි 15ක් පුරා සූර්ය පැනල සවිකිරීමෙන් හෝමාගම වඩා හරිත අනාගතයක් කරා ගමන් කරයි.',
+            _ => item.description,
+          }
+        : item.description;
+    final localizedLink = isTamil
+        ? switch (item.linkText) {
+            'Read Full Story' => 'முழு செய்தியைக் காண்க',
+            'Register Attendance' => 'பங்கேற்பை பதிவு செய்யவும்',
+            'View Roadmap' => 'திட்ட வரைபடத்தை காண்க',
+            _ => item.linkText,
+          }
+        : isSinhala
+        ? switch (item.linkText) {
+            'Read Full Story' => 'සම්පූර්ණ කතාව කියවන්න',
+            'Register Attendance' => 'සහභාගීත්වය ලියාපදිංචි කරන්න',
+            'View Roadmap' => 'සැලසුම් සිතියම බලන්න',
+            _ => item.linkText,
+          }
+        : item.linkText;
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -1425,7 +1585,7 @@ class NewsCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: Text(
-                      item.tag,
+                      localizedTag,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 9,
@@ -1444,7 +1604,7 @@ class NewsCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.title,
+                    localizedTitle,
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
@@ -1454,7 +1614,7 @@ class NewsCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Expanded(
                     child: Text(
-                      item.description,
+                      localizedDescription,
                       style: const TextStyle(
                         fontSize: 10,
                         height: 1.45,
@@ -1465,18 +1625,28 @@ class NewsCard extends StatelessWidget {
                   InkWell(
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Reading story: ${item.title}')),
+                        SnackBar(
+                          content: Text(
+                            languageCode == 'si'
+                                ? '$localizedTitle කියවමින්'
+                                : 'Reading story: $localizedTitle',
+                          ),
+                        ),
                       );
                     },
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          item.linkText,
-                          style: const TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.bold,
-                            color: maroon,
+                        Expanded(
+                          child: Text(
+                            localizedLink,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: maroon,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 4),
@@ -1506,11 +1676,18 @@ class FooterSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isSinhala = languageCode == 'si';
+    final isTamil = languageCode == 'ta';
     final headingColor = Colors.white;
     final detailColor = const Color(0xFFD1D5DB);
-    final headings = isSinhala
-        ? const ['සම්බන්ධීකරණ තොරතුරු', 'ක්ෂණික පිවිසුම්', 'වැදගත් සබැඳි']
-        : const ['Contact Information', 'Quick Links', 'Important Links'];
+    final headings = isTamil
+        ? const ['தொடர்பு தகவல்', 'விரைவுச் சுட்டிகள்', 'முக்கிய சுட்டிகள்']
+        : (isSinhala
+              ? const ['සම්බන්ධීකරණ තොරතුරු', 'ක්ෂණික පිවිසුම්', 'වැදගත් සබැඳි']
+              : const [
+                  'Contact Information',
+                  'Quick Links',
+                  'Important Links',
+                ]);
 
     return Container(
       width: double.infinity,
@@ -1531,32 +1708,61 @@ class FooterSection extends StatelessWidget {
                         title: headings[0],
                         headingColor: headingColor,
                         detailColor: detailColor,
+                        isSinhala: isSinhala,
+                        isTamil: isTamil,
                       ),
                       _footerLinkColumn(
                         context,
                         title: headings[1],
-                        links: const [
-                          'Home',
-                          'Introduction',
-                          'RTI Officers',
-                          'Gallery',
-                          'Downloads',
-                          'Contact Us',
-                        ],
+                        links: isTamil
+                            ? const [
+                                'முகப்பு',
+                                'அறிமுகம்',
+                                'RTI அதிகாரிகள்',
+                                'காட்சியகம்',
+                                'பதிவிறக்கங்கள்',
+                                'தொடர்பு',
+                              ]
+                            : (isSinhala
+                                  ? const [
+                                      'මුල් පිටුව',
+                                      'හැඳින්වීම',
+                                      'RTI නිලධාරීන්',
+                                      'ගැලරිය',
+                                      'බාගත කිරීම්',
+                                      'සම්බන්ධ වන්න',
+                                    ]
+                                  : const [
+                                      'Home',
+                                      'Introduction',
+                                      'RTI Officers',
+                                      'Gallery',
+                                      'Downloads',
+                                      'Contact Us',
+                                    ]),
                         headingColor: headingColor,
                         detailColor: detailColor,
                       ),
                       _footerLinkColumn(
                         context,
                         title: headings[2],
-                        links: const [
-                          'ශ්‍රී ලංකා රජයේ නිල අන්තර්ජාල බිහිදොර',
-                          'නාගරික සංවර්ධන අධිකාරිය',
-                          'රාජ්‍ය තොරතුරු කේන්ද්‍රය',
-                          'ආරක්ෂක අමාත්‍යාංශය',
-                          'පළාත් පාලන හා පළාත් සභා අමාත්‍යාංශය',
-                          'රාජ්‍ය පරිපාලන, පළාත් පාලන හා ප්‍රජාතන්ත්‍රීය පාලනය පිළිබඳ අමාත්‍යාංශය',
-                        ],
+                        links: isTamil
+                            ? const [
+                                'இலங்கை அரசு இணைய தளம்',
+                                'நகர அபிவிருத்தி அதிகாரசபை',
+                                'Government Information Center',
+                                'பாதுகாப்பு அமைச்சு',
+                                'தேசிய மற்றும் பிராந்திய அமைச்சகம்',
+                                'ஆளுகை அமைச்சகம்',
+                              ]
+                            : const [
+                                'ශ්‍රී ලංකා රජයේ නිල අන්තර්ජාල බිහිදොර',
+                                'නාගරික සංවර්ධන අධිකාරිය',
+                                'රාජ්‍ය තොරතුරු කේන්ද්‍රය',
+                                'ආරක්ෂක අමාත්‍යාංශය',
+                                'පළාත් පාලන හා පළාත් සභා අමාත්‍යාංශය',
+                                'රාජ්‍ය පරිපාලන, පළාත් පාලන හා ප්‍රජාතන්ත්‍රීය පාලනය පිළිබඳ අමාත්‍යාංශය',
+                              ],
                         headingColor: headingColor,
                         detailColor: detailColor,
                       ),
@@ -1627,6 +1833,8 @@ class FooterSection extends StatelessWidget {
     required String title,
     required Color headingColor,
     required Color detailColor,
+    required bool isSinhala,
+    required bool isTamil,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1639,13 +1847,16 @@ class FooterSection extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Phone: +94 11 285 5230 / +94 11 275 5108',
+          '${isTamil ? 'தொலைபேசி' : (isSinhala ? 'දුරකථනය' : 'Phone')}: +94 11 285 5230 / +94 11 275 5108',
           style: TextStyle(color: detailColor, fontSize: 10),
         ),
         const SizedBox(height: 5),
         Wrap(
           children: [
-            Text('Email: ', style: TextStyle(color: detailColor, fontSize: 10)),
+            Text(
+              '${isTamil ? 'மின்னஞ்சல்' : (isSinhala ? 'විද්‍යුත් තැපෑල' : 'Email')}: ',
+              style: TextStyle(color: detailColor, fontSize: 10),
+            ),
             Text(
               'homagamapradeshiyasabawa@gmail.com',
               style: TextStyle(color: detailColor, fontSize: 10),
