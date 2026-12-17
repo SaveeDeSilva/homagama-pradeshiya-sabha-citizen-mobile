@@ -695,7 +695,10 @@ class _PaymentsPageState extends State<PaymentsPage> {
       body: SafeArea(
         child: Column(
           children: [
-            portal.PortalHeader(languageCode: widget.languageCode),
+            portal.PortalHeader(
+              languageCode: widget.languageCode,
+              currentSection: 'payments',
+            ),
             Expanded(
               child: SingleChildScrollView(
                 child: Column(

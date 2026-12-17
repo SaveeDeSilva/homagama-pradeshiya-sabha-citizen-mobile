@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'main.dart'
-    show HomePage, borderGrey, maroon, pageBackground, textDark, textGrey;
+    show
+        HomePage,
+        PortalHeader,
+        maroon,
+        pageBackground,
+        textDark,
+        textGrey;
 
 class LanguageSelectionPage extends StatelessWidget {
   const LanguageSelectionPage({super.key});
@@ -21,7 +27,7 @@ class LanguageSelectionPage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            _buildTopBar(),
+            const PortalHeader(),
             Expanded(
               child: Center(
                 child: SingleChildScrollView(
@@ -109,70 +115,6 @@ class LanguageSelectionPage extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildTopBar() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
-      ),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 12,
-        runSpacing: 10,
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(
-                'assets/logo.png',
-                width: 40,
-                height: 40,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) =>
-                    const Icon(Icons.account_balance, color: maroon, size: 36),
-              ),
-              const SizedBox(width: 10),
-              const Text(
-                'Homagama Pradeshiya Sabha',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: maroon,
-                ),
-              ),
-            ],
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF9FAFB),
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: borderGrey),
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.verified_user, color: maroon, size: 16),
-                SizedBox(width: 6),
-                Text(
-                  'Verified Citizen',
-                  style: TextStyle(
-                    color: maroon,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }

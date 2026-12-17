@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'main.dart'
-    show HomePage, maroon, pageBackground, textDark, textGrey, borderGrey;
+    show
+        HomePage,
+        PortalHeader,
+        maroon,
+        pageBackground,
+        textDark,
+        textGrey,
+        borderGrey;
 import 'otp_verification_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -75,119 +82,50 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       backgroundColor: pageBackground,
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isWide = constraints.maxWidth >= 900;
-            final horizontalPadding = isWide ? 32.0 : 20.0;
-
-            return SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(
-                horizontalPadding,
-                20,
-                horizontalPadding,
-                24,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1120),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _buildBrandHeader(),
-                      const SizedBox(height: 20),
-                      isWide
-                          ? Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(child: _buildHeroPanel()),
-                                const SizedBox(width: 24),
-                                Expanded(child: _buildFormCard()),
-                              ],
-                            )
-                          : Column(
-                              children: [
-                                _buildHeroPanel(compact: true),
-                                const SizedBox(height: 20),
-                                _buildFormCard(),
-                              ],
-                            ),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBrandHeader() {
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 12,
-      runSpacing: 12,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
+        child: Column(
           children: [
-            Image.asset(
-              'assets/logo.png',
-              width: 44,
-              height: 44,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) =>
-                  const Icon(Icons.account_balance, color: maroon, size: 40),
-            ),
-            const SizedBox(width: 10),
-            const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'හෝමාගම ප්‍රාදේශීය සභාව',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: textGrey,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                Text(
-                  'Homagama Pradeshiya Sabha',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: textDark,
-                  ),
-                ),
-              ],
+            const PortalHeader(),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final isWide = constraints.maxWidth >= 900;
+                  final horizontalPadding = isWide ? 32.0 : 20.0;
+
+                  return SingleChildScrollView(
+                    padding: EdgeInsets.fromLTRB(
+                      horizontalPadding,
+                      20,
+                      horizontalPadding,
+                      24,
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1120),
+                        child: isWide
+                            ? Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(child: _buildHeroPanel()),
+                                  const SizedBox(width: 24),
+                                  Expanded(child: _buildFormCard()),
+                                ],
+                              )
+                            : Column(
+                                children: [
+                                  _buildHeroPanel(compact: true),
+                                  const SizedBox(height: 20),
+                                  _buildFormCard(),
+                                ],
+                              ),
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
           ],
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: borderGrey),
-          ),
-          child: const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.phone_in_talk_outlined, size: 16, color: maroon),
-              SizedBox(width: 8),
-              Text(
-                '+94 11 285 5230',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: textDark,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+      ),
     );
   }
 

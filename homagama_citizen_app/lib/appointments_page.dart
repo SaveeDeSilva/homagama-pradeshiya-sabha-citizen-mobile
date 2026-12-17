@@ -2446,8 +2446,7 @@ class _AppointmentsPageState extends State<AppointmentsPage> {
             ),
             const SizedBox(width: 10),
             FilledButton.icon(
-              onPressed: () =>
-                  _selectTab(isFacility ? 'facility' : 'appointment'),
+              onPressed: () => _selectTab('appointment'),
               style: FilledButton.styleFrom(
                 backgroundColor: appointmentMaroon,
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),

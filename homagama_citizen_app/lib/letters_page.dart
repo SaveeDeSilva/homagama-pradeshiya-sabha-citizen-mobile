@@ -1291,6 +1291,399 @@ class _LettersPageState extends State<LettersPage> {
     );
   }
 
+  void _showOfficialLetter(_LetterRecord letter) {
+    final size = MediaQuery.sizeOf(context);
+    final dialogHeight = size.height - 40 < 650 ? size.height - 40 : 650.0;
+    showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      barrierColor: Colors.transparent,
+      transitionDuration: const Duration(milliseconds: 180),
+      pageBuilder: (context, animation, secondaryAnimation) => Stack(
+        children: [
+          Positioned.fill(
+            child: ClipRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                child: Container(color: const Color(0x99000000)),
+              ),
+            ),
+          ),
+          Center(
+            child: Dialog(
+              insetPadding: const EdgeInsets.symmetric(
+                horizontal: 18,
+                vertical: 20,
+              ),
+              backgroundColor: Colors.white,
+              elevation: 18,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 650),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: dialogHeight,
+                  child: Column(
+                    children: [
+                      _officialLetterHeader(letter),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(34, 24, 34, 16),
+                          child: _officialLetterContent(letter),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.97, end: 1).animate(curved),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _officialLetterHeader(_LetterRecord letter) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 14, 14, 14),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [_lettersMaroon, Color(0xFF5C0D27)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _text('Official Letter Format', 'නිල ලිපි ආකෘතිය'),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  _text(
+                    'Homagama Pradeshiya Sabha Official Record Copy',
+                    'හෝමාගම ප්‍රාදේශීය සභා නිල වාර්තා පිටපත',
+                  ),
+                  style: const TextStyle(color: Colors.white70, fontSize: 8),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Text(
+              '#${letter.id}',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 8,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).pop();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    _text(
+                      'Printing is not available in this demo.',
+                      'මෙම ආදර්ශයේ මුද්‍රණය ලබා ගත නොහැක.',
+                    ),
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.print_outlined, size: 12),
+            label: Text(
+              _text('Print', 'මුද්‍රණය'),
+              style: const TextStyle(fontSize: 8),
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.white,
+              side: const BorderSide(color: Colors.white70),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+              minimumSize: const Size(0, 28),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+          ),
+          const SizedBox(width: 6),
+          IconButton(
+            key: const ValueKey('close-official-letter'),
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.close, color: Colors.white, size: 16),
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _officialLetterContent(_LetterRecord letter) {
+    final dateAndTime = letter.dateTime.split(' • ');
+    final date = dateAndTime.first;
+    final time = dateAndTime.length > 1 ? dateAndTime.last : '';
+    final isResolved = letter.status == 'RESOLVED';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _officialLetterBrand(),
+        const SizedBox(height: 18),
+        Divider(height: 1, color: _lettersMaroon.withValues(alpha: 0.55)),
+        const SizedBox(height: 18),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _officialLetterField(
+                _text('My No:', 'මගේ අංකය:'),
+                letter.id,
+              ),
+            ),
+            Expanded(
+              child: _officialLetterField(
+                _text('Date:', 'දිනය:'),
+                date,
+                alignRight: true,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        _officialLetterField(_text('Category:', 'වර්ගය:'), letter.category),
+        const SizedBox(height: 18),
+        _officialLetterField(
+          _text('To:', 'වෙත:'),
+          'The Applicant / Relevant Authority',
+        ),
+        _officialLetterField('', 'Homagama'),
+        const SizedBox(height: 16),
+        Text(
+          _text('Subject: ', 'විෂයය: ') + _letterText(letter.title),
+          style: const TextStyle(
+            color: _lettersText,
+            fontSize: 10,
+            fontWeight: FontWeight.bold,
+            decoration: TextDecoration.underline,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          _text('Dear Sir/Madam,', 'මහත්වරු/මහත්මියනි,'),
+          style: const TextStyle(color: _lettersText, fontSize: 9),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          _text(
+            'This is to acknowledge the receipt of your request regarding the above-mentioned subject on $date at $time.',
+            'ඉහත සඳහන් විෂයයට අදාළ ඔබගේ ඉල්ලීම $date දින $time වේලාවට ලැබුණු බව මෙයින් දැනුම් දෙමි.',
+          ),
+          style: const TextStyle(color: _lettersText, fontSize: 9, height: 1.5),
+        ),
+        const SizedBox(height: 14),
+        _officialLetterSection(
+          _text('DESCRIPTION / REQUEST DETAILS:', 'විස්තර / ඉල්ලීම්:'),
+          letter.description,
+        ),
+        const SizedBox(height: 12),
+        _officialLetterSection(
+          _text('CURRENT STATUS:', 'වර්තමාන තත්ත්වය:'),
+          isResolved
+              ? _text('Resolved', 'විසඳා ඇත')
+              : _text('In review', 'සමාලෝචනය වෙමින්'),
+        ),
+        const SizedBox(height: 12),
+        _officialLetterSection(
+          _text('ADDITIONAL NOTES:', 'අමතර සටහන්:'),
+          isResolved
+              ? _text(
+                  'Approved. The certificate has been issued and is available for download.',
+                  'අනුමත කර ඇත. සහතිකය නිකුත් කර බාගත කිරීමට ලබා දී ඇත.',
+                )
+              : _text(
+                  'Awaiting site inspection from the planning department officer.',
+                  'සැලසුම් අංශ නිලධාරියාගෙන් ස්ථාන පරීක්ෂාව අපේක්ෂාවෙන්.',
+                ),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          _text(
+            'Please note that this is an electronically generated official correspondence record from the Homagama Pradeshiya Sabha Digital Citizen.',
+            'මෙය හෝමාගම ප්‍රාදේශීය සභා ඩිජිටල් පුරවැසි ද්වාරයෙන් නිපදවන ලද ඉලෙක්ට්‍රොනික නිල ලිපි වාර්තාවක් බව කරුණාවෙන් සලකන්න.',
+          ),
+          style: const TextStyle(color: _lettersGrey, fontSize: 8, height: 1.4),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          _text('Thank you.', 'ස්තුතියි.'),
+          style: const TextStyle(color: _lettersText, fontSize: 9),
+        ),
+        const SizedBox(height: 26),
+        Row(
+          children: [
+            Expanded(
+              child: _officialLetterSignature(
+                _text('Prepared By', 'සකස් කළේ'),
+                _text('Citizen: Chaminda Perera', 'පුරවැසියා: චමින්ද පෙරේරා'),
+              ),
+            ),
+            const SizedBox(width: 24),
+            Expanded(
+              child: _officialLetterSignature(
+                _text('Authorized Officer', 'අනුමත නිලධාරියා'),
+                _text('Homagama Pradeshiya Sabha', 'හෝමාගම ප්‍රාදේශීය සභාව'),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _officialLetterBrand() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              'assets/logo.png',
+              width: 54,
+              height: 54,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(width: 10),
+            const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'HOMAGAMA PRADESHIYA SABHA',
+                  style: TextStyle(
+                    color: _lettersMaroon,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'Court Road, Homagama, Sri Lanka',
+                  style: TextStyle(color: _lettersGrey, fontSize: 8),
+                ),
+                Text(
+                  'Tel: +94 11 285 5230 | Email: homagamapradeshiya@gmail.com',
+                  style: TextStyle(color: _lettersGrey, fontSize: 7),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _officialLetterField(
+    String label,
+    String value, {
+    bool alignRight = false,
+  }) {
+    return Column(
+      crossAxisAlignment: alignRight
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
+      children: [
+        if (label.isNotEmpty)
+          Text(
+            label,
+            style: const TextStyle(
+              color: _lettersText,
+              fontSize: 9,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        Text(
+          value,
+          textAlign: alignRight ? TextAlign.right : TextAlign.left,
+          style: const TextStyle(color: _lettersText, fontSize: 9),
+        ),
+      ],
+    );
+  }
+
+  Widget _officialLetterSection(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            color: _lettersText,
+            fontSize: 8,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          value,
+          style: const TextStyle(color: _lettersText, fontSize: 9, height: 1.4),
+        ),
+      ],
+    );
+  }
+
+  Widget _officialLetterSignature(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(height: 1, color: const Color(0xFFD0D5DD)),
+        const SizedBox(height: 5),
+        Text(
+          label,
+          style: const TextStyle(
+            color: _lettersText,
+            fontSize: 8,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(value, style: const TextStyle(color: _lettersGrey, fontSize: 8)),
+      ],
+    );
+  }
+
   Widget _buildLetterStatusFilter(String value, String label) {
     final selected = _letterStatusFilter == value;
     return InkWell(
@@ -1510,7 +1903,10 @@ class _LettersPageState extends State<LettersPage> {
                     _letterActionButton(
                       icon: Icons.description_outlined,
                       label: _text('Letter', 'ලිපිය'),
-                      onPressed: _showLetterUnavailable,
+                      onPressed:
+                          letter.id == 'LTR-2267' || letter.id == 'LTR-2260'
+                          ? () => _showOfficialLetter(letter)
+                          : _showLetterUnavailable,
                     ),
                   ],
                 ),

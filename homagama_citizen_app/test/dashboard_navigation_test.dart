@@ -1,12 +1,18 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:homagama_citizen_app/applications_page.dart';
 import 'package:homagama_citizen_app/appointments_page.dart';
 import 'package:homagama_citizen_app/complaints_page.dart';
 import 'package:homagama_citizen_app/language_selection_page.dart';
-import 'package:homagama_citizen_app/main.dart' show HomePage;
+import 'package:homagama_citizen_app/login_page.dart';
+import 'package:homagama_citizen_app/main.dart' show HomePage, PortalHeader;
+import 'package:homagama_citizen_app/otp_verification_page.dart';
 import 'package:homagama_citizen_app/payments_page.dart';
+import 'package:homagama_citizen_app/registration_documents_page.dart';
 import 'package:homagama_citizen_app/services_page.dart';
 
 void main() {
@@ -42,6 +48,26 @@ void main() {
     );
   });
 
+  testWidgets('New Booking opens Schedule Appointment', (tester) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: AppointmentsPage(languageCode: 'en', openMyBookings: true),
+      ),
+    );
+    await tester.tap(find.text('New Booking'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Schedule an Appointment'), findsOneWidget);
+    expect(find.text('STEP 1: SELECT DEPARTMENT'), findsOneWidget);
+    expect(find.text('Reserve Community Facilities'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('English dashboard matches the portal page structure', (
     tester,
   ) async {
@@ -66,6 +92,7 @@ void main() {
     expect(find.text('Contact Information'), findsOneWidget);
     expect(find.text('Quick Links'), findsOneWidget);
     expect(find.text('Important Links'), findsOneWidget);
+    expect(find.byIcon(Icons.camera_alt_outlined), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -552,6 +579,47 @@ void main() {
       findsOneWidget,
     );
 
+    final buildingPermitRecord = find.byKey(
+      const ValueKey('letter-record-LTR-2267'),
+    );
+    await tester.tap(
+      find.descendant(of: buildingPermitRecord, matching: find.text('Letter')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Official Letter Format'), findsOneWidget);
+    expect(find.text('My No:'), findsOneWidget);
+    expect(find.text('LTR-2267'), findsWidgets);
+    expect(find.text('Building Permit approval Letter'), findsWidgets);
+    expect(find.text('DESCRIPTION / REQUEST DETAILS:'), findsOneWidget);
+    expect(find.text('CURRENT STATUS:'), findsOneWidget);
+    expect(find.text('ADDITIONAL NOTES:'), findsOneWidget);
+    expect(find.text('Citizen: Chaminda Perera'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const ValueKey('close-official-letter')));
+    await tester.pumpAndSettle();
+
+    final waterLetterRecord = find.byKey(
+      const ValueKey('letter-record-LTR-2260'),
+    );
+    await tester.tap(
+      find.descendant(of: waterLetterRecord, matching: find.text('Letter')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Official Letter Format'), findsOneWidget);
+    expect(find.text('LTR-2260'), findsWidgets);
+    expect(find.text('Water connection inquiry response'), findsWidgets);
+    expect(find.text('Water and utilities'), findsWidgets);
+    expect(find.text('Resolved'), findsWidgets);
+    expect(
+      find.text(
+        'Approved. The certificate has been issued and is available for download.',
+      ),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const ValueKey('close-official-letter')));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Resolved').first);
     await tester.pumpAndSettle();
     expect(
@@ -704,7 +772,19 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: AppointmentsPage(languageCode: 'en')),
     );
-    await tester.tap(find.text('RESERVE FACILITY'));
+    final reserveFacility = find.text('RESERVE FACILITY');
+    final horizontalScrollable = find.byWidgetPredicate(
+      (widget) =>
+          widget is Scrollable &&
+          (widget.axisDirection == AxisDirection.right ||
+              widget.axisDirection == AxisDirection.left),
+    );
+    await tester.dragUntilVisible(
+      reserveFacility,
+      horizontalScrollable,
+      const Offset(-300, 0),
+    );
+    await tester.tap(reserveFacility);
     await tester.pumpAndSettle();
 
     expect(find.text('FILTER ASSETS'), findsOneWidget);
@@ -746,6 +826,49 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Mobile reserve facility filter includes clear all filters', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(500, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: AppointmentsPage(languageCode: 'en')),
+    );
+    final reserveFacility = find.text('RESERVE FACILITY');
+    final horizontalScrollable = find.byWidgetPredicate(
+      (widget) =>
+          widget is Scrollable &&
+          (widget.axisDirection == AxisDirection.right ||
+              widget.axisDirection == AxisDirection.left),
+    );
+    await tester.dragUntilVisible(
+      reserveFacility,
+      horizontalScrollable,
+      const Offset(-300, 0),
+    );
+    await tester.tap(reserveFacility);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Filter assets'));
+    await tester.pumpAndSettle();
+
+    final clearButton = find.byKey(const ValueKey('clear-facility-filters'));
+    expect(clearButton, findsOneWidget);
+    expect(find.text('Clear All Filters'), findsOneWidget);
+
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Checkbox>(find.byType(Checkbox).first).value, isTrue);
+
+    await tester.tap(clearButton);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Checkbox>(find.byType(Checkbox).first).value, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('English services page matches the portal and filters services', (
     tester,
   ) async {
@@ -779,6 +902,154 @@ void main() {
       find.text('Citizen Letters & Correspondence Portal'),
       findsOneWidget,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Compact portal header shows the selected section name', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(500, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: ServicesPage(languageCode: 'en')),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(PortalHeader),
+        matching: find.text('Services'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(home: ApplicationsPage(languageCode: 'en')),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(PortalHeader),
+        matching: find.text('Applications'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(home: PaymentsPage(languageCode: 'en')),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(PortalHeader),
+        matching: find.text('Payments'),
+      ),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Social header icons use brand glyphs and hover animation', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(500, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: PortalHeader())),
+    );
+    final header = find.byType(PortalHeader);
+    final instagram = find.descendant(
+      of: header,
+      matching: find.byKey(const ValueKey('social-instagram')),
+    );
+
+    expect(instagram, findsOneWidget);
+    expect(
+      find.descendant(
+        of: header,
+        matching: find.byKey(const ValueKey('social-facebook')),
+      ),
+      findsOneWidget,
+    );
+    final faIcons = tester.widgetList<FaIcon>(find.byType(FaIcon));
+    expect(
+      faIcons.any(
+        (icon) => icon.icon?.codePoint == FontAwesomeIcons.whatsapp.codePoint,
+      ),
+      isTrue,
+    );
+    expect(
+      find.descendant(
+        of: header,
+        matching: find.byKey(const ValueKey('social-youtube')),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: header,
+        matching: find.byIcon(Icons.camera_alt_outlined),
+      ),
+      findsNothing,
+    );
+
+    final scaleFinder = find.descendant(
+      of: instagram,
+      matching: find.byType(AnimatedScale),
+    );
+    expect(tester.widget<AnimatedScale>(scaleFinder).scale, 1);
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    await gesture.moveTo(tester.getCenter(instagram));
+    await tester.pumpAndSettle();
+    expect(tester.widget<AnimatedScale>(scaleFinder).scale, 1.12);
+    await gesture.removePointer();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Login page uses the shared portal header', (tester) async {
+    tester.view.physicalSize = const Size(500, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+    expect(find.byType(PortalHeader), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(PortalHeader),
+        matching: find.text('Dashboard'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Civilian Login'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Standalone account pages use the shared portal header', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(500, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: RegistrationDocumentsPage()),
+    );
+    expect(find.byType(PortalHeader), findsOneWidget);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: OtpVerificationPage(contact: '+94 71 234 5678')),
+    );
+    expect(find.byType(PortalHeader), findsOneWidget);
+
+    await tester.pumpWidget(const MaterialApp(home: LanguageSelectionPage()));
+    expect(find.byType(PortalHeader), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -956,11 +1227,16 @@ void main() {
   testWidgets('Dashboard menu opens the Sinhala applications page', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(500, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       const MaterialApp(home: HomePage(languageCode: 'si')),
     );
 
-    await tester.tap(find.byIcon(Icons.menu));
+    await tester.tap(find.byIcon(Icons.menu_rounded));
     await tester.pumpAndSettle();
     await tester.tap(find.text('අයදුම්පත්'));
     await tester.pumpAndSettle();
@@ -973,11 +1249,16 @@ void main() {
   });
 
   testWidgets('Dashboard menu opens the Sinhala payments page', (tester) async {
+    tester.view.physicalSize = const Size(500, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       const MaterialApp(home: HomePage(languageCode: 'si')),
     );
 
-    await tester.tap(find.byIcon(Icons.menu));
+    await tester.tap(find.byIcon(Icons.menu_rounded));
     await tester.pumpAndSettle();
     await tester.tap(find.text('ගෙවීම්'));
     await tester.pumpAndSettle();

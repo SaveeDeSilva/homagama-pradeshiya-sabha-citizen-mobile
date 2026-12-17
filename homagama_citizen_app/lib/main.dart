@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'appointments_page.dart' as appointments;
 import 'applications_page.dart' as applications;
@@ -116,8 +117,13 @@ class HomePage extends StatelessWidget {
 // HEADER
 class PortalHeader extends StatelessWidget {
   final String languageCode;
+  final String currentSection;
 
-  const PortalHeader({super.key, this.languageCode = 'en'});
+  const PortalHeader({
+    super.key,
+    this.languageCode = 'en',
+    this.currentSection = 'dashboard',
+  });
 
   void _showHelp(BuildContext context) {
     final isSinhala = languageCode == 'si';
@@ -313,11 +319,28 @@ class PortalHeader extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _socialIcon(Icons.facebook),
+        _socialIcon(
+          FontAwesomeIcons.facebookF,
+          const Color(0xFF1877F2),
+          'social-facebook',
+        ),
         const SizedBox(width: 6),
-        _socialIcon(Icons.smart_display_outlined),
+        _socialIcon(
+          FontAwesomeIcons.youtube,
+          const Color(0xFFFF0000),
+          'social-youtube',
+        ),
         const SizedBox(width: 6),
-        _socialIcon(Icons.camera_alt_outlined),
+        _socialIcon(
+          FontAwesomeIcons.instagram,
+          const Color(0xFFE1306C),
+          'social-instagram',
+          gradient: const LinearGradient(
+            colors: [Color(0xFFFEDA75), Color(0xFFD62976), Color(0xFF4F5BD5)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
         const SizedBox(width: 12),
         Container(width: 1, height: 24, color: borderGrey),
         const SizedBox(width: 8),
@@ -330,18 +353,18 @@ class PortalHeader extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
           decoration: BoxDecoration(
-            color: const Color(0xFFF3F4F6),
+            color: const Color(0xFF6B7280),
             borderRadius: BorderRadius.circular(20),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.chat_outlined, color: textGrey, size: 16),
+              FaIcon(FontAwesomeIcons.whatsapp, color: Colors.white, size: 16),
               SizedBox(width: 5),
               Text(
                 '+94 11 285 5230',
                 style: TextStyle(
-                  color: textDark,
+                  color: Colors.white,
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                 ),
@@ -353,15 +376,17 @@ class PortalHeader extends StatelessWidget {
     );
   }
 
-  Widget _socialIcon(IconData icon) {
-    return Container(
-      width: 28,
-      height: 28,
-      decoration: const BoxDecoration(
-        color: Color(0xFF6B7280),
-        shape: BoxShape.circle,
-      ),
-      child: Icon(icon, color: Colors.white, size: 16),
+  Widget _socialIcon(
+    FaIconData icon,
+    Color brandColor,
+    String key, {
+    Gradient? gradient,
+  }) {
+    return _AnimatedSocialIcon(
+      key: ValueKey(key),
+      icon: icon,
+      brandColor: brandColor,
+      gradient: gradient,
     );
   }
 
@@ -514,31 +539,13 @@ class PortalHeader extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: Row(
         children: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.menu, color: Colors.white),
+          _AnimatedNavigationMenu(
+            labels: labels,
             onSelected: (value) => _openDestination(context, value),
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: 'Dashboard',
-                child: Text(labels['dashboard']!),
-              ),
-              PopupMenuItem(
-                value: 'Services',
-                child: Text(labels['services']!),
-              ),
-              PopupMenuItem(
-                value: 'Applications',
-                child: Text(labels['applications']!),
-              ),
-              PopupMenuItem(
-                value: 'Payments',
-                child: Text(labels['payments']!),
-              ),
-            ],
           ),
           Expanded(
             child: Text(
-              labels['dashboard']!,
+              labels[currentSection] ?? labels['dashboard']!,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 13,
@@ -570,6 +577,192 @@ class PortalHeader extends StatelessWidget {
     } else {
       Navigator.of(context).push(route);
     }
+  }
+}
+
+class _AnimatedSocialIcon extends StatefulWidget {
+  final FaIconData icon;
+  final Color brandColor;
+  final Gradient? gradient;
+
+  const _AnimatedSocialIcon({
+    super.key,
+    required this.icon,
+    required this.brandColor,
+    this.gradient,
+  });
+
+  @override
+  State<_AnimatedSocialIcon> createState() => _AnimatedSocialIconState();
+}
+
+class _AnimatedSocialIconState extends State<_AnimatedSocialIcon> {
+  bool _hovered = false;
+  bool _pressed = false;
+
+  void _setHovered(bool hovered) {
+    if (_hovered == hovered) return;
+    setState(() => _hovered = hovered);
+  }
+
+  void _setPressed(bool pressed) {
+    if (_pressed == pressed) return;
+    setState(() => _pressed = pressed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final active = _hovered || _pressed;
+    return MouseRegion(
+      onEnter: (_) => _setHovered(true),
+      onExit: (_) => _setHovered(false),
+      child: GestureDetector(
+        onTapDown: (_) => _setPressed(true),
+        onTapUp: (_) => _setPressed(false),
+        onTapCancel: () => _setPressed(false),
+        child: AnimatedScale(
+          scale: active ? 1.12 : 1,
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOutBack,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            width: 28,
+            height: 28,
+            decoration: BoxDecoration(
+              color: active ? widget.brandColor : const Color(0xFF6B7280),
+              gradient: active ? widget.gradient : null,
+              shape: BoxShape.circle,
+              boxShadow: active
+                  ? [
+                      BoxShadow(
+                        color: widget.brandColor.withValues(alpha: 0.34),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3),
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Center(
+              child: FaIcon(widget.icon, color: Colors.white, size: 15),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AnimatedNavigationMenu extends StatefulWidget {
+  final Map<String, String> labels;
+  final ValueChanged<String> onSelected;
+
+  const _AnimatedNavigationMenu({
+    required this.labels,
+    required this.onSelected,
+  });
+
+  @override
+  State<_AnimatedNavigationMenu> createState() =>
+      _AnimatedNavigationMenuState();
+}
+
+class _AnimatedNavigationMenuState extends State<_AnimatedNavigationMenu> {
+  bool _isOpen = false;
+
+  void _closeMenu() {
+    if (_isOpen) {
+      setState(() => _isOpen = false);
+    }
+  }
+
+  PopupMenuItem<String> _menuItem(String value, String label, IconData icon) {
+    return PopupMenuItem<String>(
+      value: value,
+      height: 48,
+      padding: EdgeInsets.zero,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Row(
+          children: [
+            Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: maroon.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(icon, size: 17, color: maroon),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  color: textDark,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<String>(
+      tooltip: widget.labels['dashboard'],
+      color: Colors.white,
+      elevation: 10,
+      shadowColor: Colors.black.withValues(alpha: 0.25),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: const BorderSide(color: borderGrey),
+      ),
+      offset: const Offset(0, 8),
+      onOpened: () => setState(() => _isOpen = true),
+      onCanceled: _closeMenu,
+      onSelected: (value) {
+        _closeMenu();
+        widget.onSelected(value);
+      },
+      icon: AnimatedScale(
+        scale: _isOpen ? 0.88 : 1,
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        child: AnimatedRotation(
+          turns: _isOpen ? 0.25 : 0,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          child: const Icon(Icons.menu_rounded, color: Colors.white),
+        ),
+      ),
+      itemBuilder: (context) => [
+        _menuItem(
+          'Dashboard',
+          widget.labels['dashboard']!,
+          Icons.dashboard_rounded,
+        ),
+        _menuItem(
+          'Services',
+          widget.labels['services']!,
+          Icons.design_services_rounded,
+        ),
+        _menuItem(
+          'Applications',
+          widget.labels['applications']!,
+          Icons.assignment_rounded,
+        ),
+        _menuItem(
+          'Payments',
+          widget.labels['payments']!,
+          Icons.payments_rounded,
+        ),
+      ],
+    );
   }
 }
 
@@ -1866,11 +2059,11 @@ class FooterSection extends StatelessWidget {
         const SizedBox(height: 12),
         Row(
           children: [
-            _footerSocialIcon(Icons.people_outline),
+            _footerSocialIcon(FontAwesomeIcons.facebookF),
             const SizedBox(width: 8),
-            _footerSocialIcon(Icons.play_circle_outline),
+            _footerSocialIcon(FontAwesomeIcons.youtube),
             const SizedBox(width: 8),
-            _footerSocialIcon(Icons.camera_alt_outlined),
+            _footerSocialIcon(FontAwesomeIcons.instagram),
           ],
         ),
       ],
@@ -1908,7 +2101,7 @@ class FooterSection extends StatelessWidget {
     );
   }
 
-  Widget _footerSocialIcon(IconData icon) {
+  Widget _footerSocialIcon(FaIconData icon) {
     return Container(
       width: 30,
       height: 30,
@@ -1916,7 +2109,7 @@ class FooterSection extends StatelessWidget {
         border: Border.all(color: const Color(0xFF374151)),
         borderRadius: BorderRadius.circular(5),
       ),
-      child: Icon(icon, color: const Color(0xFFD1D5DB), size: 16),
+      child: FaIcon(icon, color: const Color(0xFFD1D5DB), size: 16),
     );
   }
 }

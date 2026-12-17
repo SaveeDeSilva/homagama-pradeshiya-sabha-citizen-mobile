@@ -152,7 +152,10 @@ class _ServicesPageState extends State<ServicesPage> {
       body: SafeArea(
         child: Column(
           children: [
-            portal.PortalHeader(languageCode: widget.languageCode),
+            portal.PortalHeader(
+              languageCode: widget.languageCode,
+              currentSection: 'services',
+            ),
             Expanded(
               child: SingleChildScrollView(
                 child: Column(

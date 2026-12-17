@@ -531,7 +531,11 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
         title: Text(_text('Filter assets', 'පහසුකම් පෙරහන')),
         leading: const Icon(Icons.tune, color: _facilityMaroon),
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        children: [_buildCategoryOptions()],
+        children: [
+          _buildCategoryOptions(),
+          const SizedBox(height: 12),
+          _buildClearAllFiltersButton(),
+        ],
       ),
     );
   }
@@ -569,27 +573,30 @@ class _FacilityReservationsPageState extends State<FacilityReservationsPage> {
           const SizedBox(height: 5),
           _buildCategoryOptions(),
           const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            height: 26,
-            child: FilledButton(
-              onPressed: _clearFilters,
-              style: FilledButton.styleFrom(
-                backgroundColor: _facilityMaroon,
-                padding: EdgeInsets.zero,
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(5),
-                ),
-              ),
-              child: Text(
-                _text('Clear All Filters', 'සියලු පෙරහන් ඉවත් කරන්න'),
-                style: const TextStyle(fontSize: 9),
-              ),
-            ),
-          ),
+          _buildClearAllFiltersButton(),
         ],
+      ),
+    );
+  }
+
+  Widget _buildClearAllFiltersButton() {
+    return SizedBox(
+      width: double.infinity,
+      height: 26,
+      child: FilledButton(
+        key: const ValueKey('clear-facility-filters'),
+        onPressed: _clearFilters,
+        style: FilledButton.styleFrom(
+          backgroundColor: _facilityMaroon,
+          padding: EdgeInsets.zero,
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+        ),
+        child: Text(
+          _text('Clear All Filters', 'සියලු පෙරහන් ඉවත් කරන්න'),
+          style: const TextStyle(fontSize: 9),
+        ),
       ),
     );
   }

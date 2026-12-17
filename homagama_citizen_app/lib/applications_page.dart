@@ -429,7 +429,10 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
       body: SafeArea(
         child: Column(
           children: [
-            portal.PortalHeader(languageCode: widget.languageCode),
+            portal.PortalHeader(
+              languageCode: widget.languageCode,
+              currentSection: 'applications',
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(
