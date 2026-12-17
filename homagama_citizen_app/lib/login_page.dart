@@ -84,7 +84,7 @@ class _LoginPageState extends State<LoginPage> {
       body: SafeArea(
         child: Column(
           children: [
-            const PortalHeader(),
+            const PortalHeader(showNavigation: false),
             Expanded(
               child: LayoutBuilder(
                 builder: (context, constraints) {

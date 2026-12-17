@@ -620,7 +620,77 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('close-official-letter')));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Resolved').first);
+    final landOwnershipRecord = find.byKey(
+      const ValueKey('letter-record-LTR-2249'),
+    );
+    await tester.tap(
+      find.descendant(of: landOwnershipRecord, matching: find.text('Letter')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Official Letter Format'), findsOneWidget);
+    expect(find.text('LTR-2249'), findsWidgets);
+    expect(find.text('Land ownership confirmation'), findsWidgets);
+    expect(find.text('Land and property'), findsWidgets);
+    expect(find.text('In Transit'), findsWidgets);
+    expect(
+      find.text(
+        'Documents verified. Hard copy has been dispatched to applicant.',
+      ),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const ValueKey('close-official-letter')));
+    await tester.pumpAndSettle();
+
+    final taxExemptionRecord = find.byKey(
+      const ValueKey('letter-record-LTR-2230'),
+    );
+    await tester.ensureVisible(taxExemptionRecord);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(of: taxExemptionRecord, matching: find.text('Letter')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Official Letter Format'), findsOneWidget);
+    expect(find.text('LTR-2230'), findsWidgets);
+    expect(find.text('Tax exemption request'), findsWidgets);
+    expect(find.text('Tax and finance'), findsWidgets);
+    expect(find.text('Returned'), findsWidgets);
+    expect(
+      find.text(
+        'Please attach a valid income declaration statement certified by your Grama Niladhari.',
+      ),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const ValueKey('close-official-letter')));
+    await tester.pumpAndSettle();
+
+    final valuationNoticeRecord = find.byKey(
+      const ValueKey('letter-record-LTR-2229'),
+    );
+    await tester.ensureVisible(valuationNoticeRecord);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(of: valuationNoticeRecord, matching: find.text('Letter')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Official Letter Format'), findsOneWidget);
+    expect(find.text('LTR-2229'), findsWidgets);
+    expect(find.text('Property valuation notice'), findsWidgets);
+    expect(find.text('Land and property'), findsWidgets);
+    expect(find.text('In review'), findsWidgets);
+    expect(
+      find.text('Awaiting valuation officer visit to local property area.'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const ValueKey('close-official-letter')));
+    await tester.pumpAndSettle();
+
+    final resolvedFilter = find.text('Resolved').first;
+    await tester.ensureVisible(resolvedFilter);
+    await tester.tap(resolvedFilter);
     await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey('letter-record-LTR-2260')),
@@ -1010,7 +1080,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Login page uses the shared portal header', (tester) async {
+  testWidgets('Login page uses header without dashboard navigation', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(500, 768);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -1019,13 +1091,8 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
     expect(find.byType(PortalHeader), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byType(PortalHeader),
-        matching: find.text('Dashboard'),
-      ),
-      findsOneWidget,
-    );
+    expect(find.byType(PopupMenuButton<String>), findsNothing);
+    expect(find.text('Dashboard'), findsNothing);
     expect(find.text('Civilian Login'), findsWidgets);
     expect(tester.takeException(), isNull);
   });

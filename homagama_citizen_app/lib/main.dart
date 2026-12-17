@@ -12,7 +12,6 @@ import 'services_page.dart' as services;
 void main() {
   runApp(const HomagamaApp());
 }
-
 const Color maroon = Color(0xFF8C1538);
 const Color pageBackground = Color(0xFFF8F7FA);
 const Color textDark = Color(0xFF111827);
@@ -118,11 +117,13 @@ class HomePage extends StatelessWidget {
 class PortalHeader extends StatelessWidget {
   final String languageCode;
   final String currentSection;
+  final bool showNavigation;
 
   const PortalHeader({
     super.key,
     this.languageCode = 'en',
     this.currentSection = 'dashboard',
+    this.showNavigation = true,
   });
 
   void _showHelp(BuildContext context) {
@@ -302,10 +303,11 @@ class PortalHeader extends StatelessWidget {
                       ),
               ),
             ),
-            if (isWide)
-              _buildDesktopNavigation(context, labels)
-            else
-              _buildCompactNavigation(context, labels),
+            if (showNavigation)
+              if (isWide)
+                _buildDesktopNavigation(context, labels)
+              else
+                _buildCompactNavigation(context, labels),
           ],
         );
       },

@@ -1459,6 +1459,8 @@ class _LettersPageState extends State<LettersPage> {
     final date = dateAndTime.first;
     final time = dateAndTime.length > 1 ? dateAndTime.last : '';
     final isResolved = letter.status == 'RESOLVED';
+    final isInTransit = letter.status == 'IN TRANSIT';
+    final isReturned = letter.status == 'RETURNED';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1525,6 +1527,10 @@ class _LettersPageState extends State<LettersPage> {
           _text('CURRENT STATUS:', 'වර්තමාන තත්ත්වය:'),
           isResolved
               ? _text('Resolved', 'විසඳා ඇත')
+              : isInTransit
+              ? _text('In Transit', 'පරිවරණය වෙමින්')
+              : isReturned
+              ? _text('Returned', 'ආපසු යවන ලදී')
               : _text('In review', 'සමාලෝචනය වෙමින්'),
         ),
         const SizedBox(height: 12),
@@ -1534,6 +1540,21 @@ class _LettersPageState extends State<LettersPage> {
               ? _text(
                   'Approved. The certificate has been issued and is available for download.',
                   'අනුමත කර ඇත. සහතිකය නිකුත් කර බාගත කිරීමට ලබා දී ඇත.',
+                )
+              : isInTransit
+              ? _text(
+                  'Documents verified. Hard copy has been dispatched to applicant.',
+                  'ලේඛන තහවුරු කර ඇත. දෘඩ පිටපත අයදුම්කරු වෙත යොමු කර ඇත.',
+                )
+              : isReturned
+              ? _text(
+                  'Please attach a valid income declaration statement certified by your Grama Niladhari.',
+                  'ඔබගේ ග්‍රාම නිලධාරියා විසින් සහතික කරන ලද වලංගු ආදායම් ප්‍රකාශන පත්‍රයක් අමුණන්න.',
+                )
+              : letter.id == 'LTR-2229'
+              ? _text(
+                  'Awaiting valuation officer visit to local property area.',
+                  'ස්ථानीय දේපල ප්‍රදේශයට තක්සේරු නිලධාරියා පැමිණීම අපේක්ෂාවෙන්.',
                 )
               : _text(
                   'Awaiting site inspection from the planning department officer.',
@@ -1904,7 +1925,11 @@ class _LettersPageState extends State<LettersPage> {
                       icon: Icons.description_outlined,
                       label: _text('Letter', 'ලිපිය'),
                       onPressed:
-                          letter.id == 'LTR-2267' || letter.id == 'LTR-2260'
+                          letter.id == 'LTR-2267' ||
+                              letter.id == 'LTR-2260' ||
+                              letter.id == 'LTR-2249' ||
+                              letter.id == 'LTR-2230' ||
+                              letter.id == 'LTR-2229'
                           ? () => _showOfficialLetter(letter)
                           : _showLetterUnavailable,
                     ),
